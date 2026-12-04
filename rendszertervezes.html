@@ -21,7 +21,7 @@
 <h2>Verziótörténet</h2>
 <table>
 <tr><th>Verzió</th><th>Leírás</th><th>Szerző</th></tr>
-<tr><td>1.0</td><td>Rendszerterv: felhasználói felület terve, perzisztencia terv, adatmodellek, funkcionális modell kiegészítése, SRS-visszakövethetőség és megvalósítási sorrend.</td><td>Szevasztopol Szoftverek</td></tr>
+<tr><td>1.0</td><td>Rendszerterv: felhasználói felület terve, pályák és adatok tárolásának módja, perzisztencia terv, adatmodellek, képernyőtervek és működtető osztályok, funkcionális modell kiegészítése, SRS-visszakövethetőség és megvalósítási sorrend.</td><td>Szevasztopol Szoftverek</td></tr>
 </table>
 
 <h2>Tartalomjegyzék</h2>
@@ -31,27 +31,31 @@
   <ul>
   <li><a href="#f21">2.1 Navigáció és képernyőállapotok</a></li>
   <li><a href="#f22">2.2 Képernyőtervek</a></li>
-  <li><a href="#f23">2.3 Vezérlés és akadálymentesítés</a></li>
-  <li><a href="#f24">2.4 UI-komponensek és felelősségek</a></li>
+  <li><a href="#f23">2.3 Képernyőtervek és működtető osztályok</a></li>
+  <li><a href="#f24">2.4 Vezérlés és akadálymentesítés</a></li>
+  <li><a href="#f25">2.5 UI-komponensek és felelősségek</a></li>
   </ul>
 </li>
-<li><a href="#adatmodellek">3. Adatmodellek</a>
+<li><a href="#adatmodellek">3. Adatmodellek és adattárolás</a>
   <ul>
-  <li><a href="#d31">3.1 Adatbázis kezelő kiválasztása</a></li>
-  <li><a href="#d32">3.2 Szemantikai adatmodell</a></li>
-  <li><a href="#d33">3.3 Relációs adatmodell</a></li>
-  <li><a href="#d34">3.4 Az adatbázis kezelővel kapcsolatot tartó osztályok</a></li>
+  <li><a href="#d31">3.1 Adattárolási rétegek áttekintése</a></li>
+  <li><a href="#d32">3.2 Pályák és statikus tartalom tárolása</a></li>
+  <li><a href="#d33">3.3 Adatbázis kezelő kiválasztása</a></li>
+  <li><a href="#d34">3.4 Szemantikai adatmodell</a></li>
+  <li><a href="#d35">3.5 Relációs adatmodell</a></li>
+  <li><a href="#d36">3.6 Az adatbázis kezelővel kapcsolatot tartó osztályok</a></li>
   </ul>
 </li>
 <li><a href="#funkcionalis">4. A funkcionális modell kiegészítése</a>
   <ul>
   <li><a href="#k41">4.1 Mentés folyamat</a></li>
   <li><a href="#k42">4.2 Betöltés folyamat</a></li>
-  <li><a href="#k43">4.3 Beállítások módosítása</a></li>
-  <li><a href="#k44">4.4 Lény-MI és rendező-MI adatáramlása</a></li>
-  <li><a href="#k45">4.5 Térbeli hang és vizuális megfelelő</a></li>
-  <li><a href="#k46">4.6 SRS-követelmények visszakövethetősége</a></li>
-  <li><a href="#k47">4.7 Megvalósítási sorrend</a></li>
+  <li><a href="#k43">4.3 Pálya betöltése és állapot-összefésülése</a></li>
+  <li><a href="#k44">4.4 Beállítások módosítása</a></li>
+  <li><a href="#k45">4.5 Lény-MI és rendező-MI adatáramlása</a></li>
+  <li><a href="#k46">4.6 Térbeli hang és vizuális megfelelő</a></li>
+  <li><a href="#k47">4.7 SRS-követelmények visszakövethetősége</a></li>
+  <li><a href="#k48">4.8 Megvalósítási sorrend</a></li>
   </ul>
 </li>
 <li><a href="#osszefoglalas">5. Összefoglalás</a></li>
@@ -61,7 +65,7 @@
 
 <p>Jelen dokumentum a <strong>Visszhang (Echo)</strong> című, egyjátékos, lopakodásra és túlélésre építő horrorjáték rendszerterve. A játékos egy elhagyatott űrállomáson rekedt szerelőt irányít, a környezet feltárásával, tárgyak gyűjtésével, feladatok végrehajtásával és a lény elkerülésével próbál kijutni. A dokumentum a H4 rendszertervezési feladatához tartozik, és a tantárgyi rendszerterv-minta fejezetcímeit és sorrendjét alkalmazza.</p>
 
-<p>A tervezés alapja az SRS (FR-01–FR-39, UC-01–UC-16), a felhasználói dokumentáció, a projektterv, a vízió, a szótár és az analízis modell. Utóbbi hét logikai alrendszert és 31 analízisosztályt különít el; a jelen dokumentum ezekhez rendeli a kezelőfelületi, adatmegőrzési és együttműködési megoldásokat.</p>
+<p>A tervezés alapja az SRS (FR-01–FR-39, UC-01–UC-16), a felhasználói dokumentáció, a projektterv, a vízió, a szótár és az analízis modell. Utóbbi hét logikai alrendszert és 31 analízisosztályt különít el; a jelen dokumentum ezekhez rendeli a kezelőfelületi, adattárolási és együttműködési megoldásokat.</p>
 
 <p><strong>Tervezési feltételezések:</strong> asztali, helyben futó, egyjátékos játék; nincs kötelező online fiók vagy szerverkapcsolat. Az SQLite és az adatbázist használó osztályok a jelen dokumentumban rögzített tervezési döntések, nem az SRS által előírt technológiák. A tényleges játékfejlesztő motor, programnyelv és végleges grafikai dizájn a megvalósítás során rögzíthető.</p>
 
@@ -159,7 +163,73 @@ Fő folyosó • 48%
 <div style="font-size:smaller">Művelet visszajelzése / hibaüzenet / megerősítés. A példában szereplő adatok illusztratívak.</div>
 </div>
 
-<h3 id="f23">2.3 Vezérlés és akadálymentesítés</h3>
+<h4>Készlet és napló</h4>
+<div style="border:1px solid #777;padding:8px;max-width:720px;margin:10px 0">
+<div style="border:1px solid #999;padding:6px;text-align:center;font-weight:bold">KÉSZLET ÉS NAPLÓ</div>
+<div style="display:flex;gap:8px;margin-top:8px">
+<div style="flex:1;border:1px solid #999;padding:8px">
+<strong>Készlet</strong><br>
+Tárgy 01 • db: 2<br>
+Tárgy 02 • db: 1<br>
+Tárgy 03 • db: 1
+</div>
+<div style="flex:2;border:1px solid #999;padding:8px">
+<strong>Kiválasztott tárgy</strong>
+<p>Leírás, használati feltétel</p>
+<hr>
+<strong>Aktív feladatok</strong>
+<p>Feladat rövid leírása</p>
+</div>
+</div>
+<div style="display:inline-block;border:1px solid #777;padding:4px 10px;margin:3px">Használat</div>
+<div style="display:inline-block;border:1px solid #777;padding:4px 10px;margin:3px">Napló</div>
+<div style="display:inline-block;border:1px solid #777;padding:4px 10px;margin:3px">Vissza</div>
+</div>
+
+<h3 id="f23">2.3 Képernyőtervek és működtető osztályok</h3>
+
+<p>Az alábbi táblázat minden képernyőhöz megadja, mely analízis- és tervezési osztályok működtetik. A megnevezések a rendszerterv 3.6 fejezetében és az analízis modellben is szereplő osztályokra utalnak. A képernyő nem tartalmaz játékszabályt: állapotot jelenít meg, és bemenetet továbbít a Játékfolyamat felé.</p>
+
+<table>
+<tr><th>Képernyő</th><th>Működtető osztályok</th><th>Művelet és adatforrás</th></tr>
+<tr>
+<td>Főmenü</td>
+<td>FelhasználóiFelület, Játékfolyamat, MentésKezelő, SaveService</td>
+<td>Játékfolyamat.újJátékIndítása(); MentésKezelő.mentésekListázása() a Folytatás aktiválásához.</td>
+</tr>
+<tr>
+<td>Játékmenet / HUD</td>
+<td>FelhasználóiFelület, Játékállapot, Játékoskarakter, Feladat, Hangmegjelenítés</td>
+<td>Aktuális cél és állapot a Játékállapotból; a készlet- és rejtettségi jelzés a Játékoskarakterből; a hang a Hangmegjelenítésből.</td>
+</tr>
+<tr>
+<td>Szünet</td>
+<td>FelhasználóiFelület, Játékfolyamat, Játékállapot</td>
+<td>Játékfolyamat.szünetVáltása(); a szünet alatt a játékidő és az MI-időzítők nem haladnak.</td>
+</tr>
+<tr>
+<td>Készlet és napló</td>
+<td>FelhasználóiFelület, Készlet, Napló, Feladat</td>
+<td>Készlet.listáz(), Készlet.keres(); Napló.felfedezettBejegyzések(); Feladat állapotának megjelenítése.</td>
+</tr>
+<tr>
+<td>Mentés / Betöltés</td>
+<td>FelhasználóiFelület, MentésKezelő, SaveService, SaveRepository, MentésAdat</td>
+<td>MentésKezelő.mentés(); MentésKezelő.betöltés(); a listázás a SaveRepository.listSlotMetadata() segítségével történik.</td>
+</tr>
+<tr>
+<td>Beállítások</td>
+<td>FelhasználóiFelület, Beállítások, SettingsRepository, Hangmegjelenítés</td>
+<td>Beállítások.betölt(), Beállítások.mentés(); a hangerő- és feliratváltozás a Hangmegjelenítést is érinti.</td>
+</tr>
+<tr>
+<td>Befejezés / Halál</td>
+<td>FelhasználóiFelület, Játékfolyamat, Befejezés, Döntés, TörténetÁllapot</td>
+<td>A teljesült feltételek alapján a Befejezés aktiválódik; a Döntések határozzák meg, melyik lezárás jelenik meg.</td>
+</tr>
+</table>
+
+<h3 id="f24">2.4 Vezérlés és akadálymentesítés</h3>
 
 <table>
 <tr><th>Funkció</th><th>Billentyűzet/egér</th><th>Kontroller</th><th>Megjegyzés</th></tr>
@@ -174,7 +244,7 @@ Fő folyosó • 48%
 
 <p>A kiosztás javaslat: a felhasználó átállíthatja (FR-37). A beállítások között külön főhangerő, effekt-hangerő, felirat- és vizuális hangjelzés, színlátást segítő mód, felbontás és UI-méretezés található (FR-36–FR-39). Feliratokban a beszéd és fontos környezeti események forrása megkülönböztethető; az esetleges színkódok szöveggel vagy ikonnal is támogatottak.</p>
 
-<h3 id="f24">2.4 UI-komponensek és felelősségek</h3>
+<h3 id="f25">2.5 UI-komponensek és felelősségek</h3>
 
 <table>
 <tr><th>Komponens</th><th>Feladat</th><th>Kapcsolódó analízisosztály / szolgáltatás</th></tr>
@@ -187,11 +257,70 @@ Fő folyosó • 48%
 <tr><td>EndingView</td><td>Lezárás vagy újrakezdés</td><td>TörténetÁllapot, Befejezés</td></tr>
 </table>
 
-<h2 id="adatmodellek">3. Adatmodellek</h2>
+<h2 id="adatmodellek">3. Adatmodellek és adattárolás</h2>
 
-<p>Az alkalmazás helyi perzisztens adatokat kezel: mentési helyek és állapot-pillanatképek, valamint felhasználói beállítások. A világ statikus tartalma (pályadefiníciók, feladat- és tárgysablonok, hangadatok) verziózott játékerőforrásként érkezik; az adatbázisban ezekre azonosítóval hivatkozó állapot tárolódik. Az MI pillanatnyi döntési állapotát is a mentési csomag tartalmazza, de sem érzékelési, sem rendező-MI naplózás nem használható illegitim játékoskoordináta átadására.</p>
+<p>Az alkalmazás kétféle adatot kezel. A <strong>statikus tartalom</strong> a világ felépítését írja le: pályák, területek, interakciós elemek, feladat- és tárgysablonok, hangadatok. Ez a játék megjelenésekor már adott, és a játékos előrehaladása nem változtatja meg. A <strong>dinamikus állapot</strong> a játékos futás közbeni helyzete: karakter, készlet, feladatok, MI-állapotok, beállítások. A rendszerterv ezt a két réteget külön kezeli, mert eltérő az életciklusuk, a méretük és a verziózási igényük.</p>
 
-<h3 id="d31">3.1 Adatbázis kezelő kiválasztása</h3>
+<h3 id="d31">3.1 Adattárolási rétegek áttekintése</h3>
+
+<table>
+<tr><th>Adatréteg</th><th>Tartalom</th><th>Tárolási hely</th><th>Verziózás</th></tr>
+<tr>
+<td>Statikus pályatartalom</td>
+<td>Területek, átjárók, interakciós objektumok, rejtekhelyek, feladat- és tárgysablonok</td>
+<td>Verziózott játék-erőforrásfájlok a telepítési csomagban</td>
+<td>Erőforrás-verzió, stabil objektumazonosítókkal</td>
+</tr>
+<tr>
+<td>Hang- és média-erőforrások</td>
+<td>Hangeffektek, zenék, feliratszövegek</td>
+<td>Erőforrásfájlok</td>
+<td>Erőforrás-verzió</td>
+</tr>
+<tr>
+<td>Dinamikus játékállapot</td>
+<td>Karakter, készlet, feladatok, napló, MI-állapotok, feszültségprofil</td>
+<td>Mentési pillanatkép az SQLite adatbázisban</td>
+<td>Sémaverzió (schema_version)</td>
+</tr>
+<tr>
+<td>Felhasználói beállítások</td>
+<td>Hangerő, feliratok, irányítás, hozzáférhetőség, grafika</td>
+<td>SQLite adatbázis (USER_SETTINGS tábla)</td>
+<td>Beállítás-sémaverzió</td>
+</tr>
+<tr>
+<td>Mentési metaadatok</td>
+<td>Mentési helyek neve, időbélyeg, előrehaladás, scene_id</td>
+<td>SQLite adatbázis (SAVE_SNAPSHOT tábla)</td>
+<td>Sémaverzió</td>
+</tr>
+</table>
+
+<p><strong>Miért nem kerül a statikus tartalom az adatbázisba?</strong> A pályadefiníciók mérete és szerkezete jóval nagyobb, mint a dinamikus állapoté. A telepítési csomagban verziózott erőforrásként tárolva egyszerűen frissíthetők, visszaállíthatók és tesztelhetők, és nem növelik minden mentési tranzakció költségét. Az adatbázis csak a dinamikus állapotot tárolja, stabil objektumazonosítókon keresztül hivatkozva a statikus tartalomra.</p>
+
+<h3 id="d32">3.2 Pályák és statikus tartalom tárolása</h3>
+
+<p><strong>Pályadefiníció tartalma.</strong> Egy pálya verziózott erőforrás, amely a következő elemeket tartalmazza:</p>
+
+<ul>
+<li><strong>Pálya-azonosító és verzió:</strong> a pálya egyedi azonosítója (scene_id) és verziószáma, amelyre a mentés hivatkozik.</li>
+<li><strong>Területek:</strong> azonosítóval és névvel ellátott logikai egységek, amelyek bejárhatósági és topológiai adatokat hordoznak.</li>
+<li><strong>Átjárók:</strong> két területet összekötő kapcsolatok, a hozzáférési feltételre mutató hivatkozással.</li>
+<li><strong>Interakciós objektumok:</strong> ajtók, terminálok, kapcsolók és rejtekhelyek, stabil azonosítóval, típussal és aktiválási feltétellel.</li>
+<li><strong>Feladatsablonok:</strong> a feladat azonosítója, neve és teljesítési feltételei, a feltételekben hivatkozott objektumazonosítókkal.</li>
+<li><strong>Tárgy-sablonok:</strong> a felvehető tárgyak azonosítója, neve, típusa és alapvető viselkedése.</li>
+<li><strong>Spawn pontok:</strong> a karakter, a lény és az interakciós elemek kezdőpozíciói.</li>
+<li><strong>Erőforrás-hivatkozások:</strong> a pályához tartozó hang-, felirat- és modell-erőforrások azonosítói.</li>
+</ul>
+
+<p><strong>Formátum és betöltés.</strong> A pályadefiníció szerkezetét a megvalósítás során rögzítjük; a rendszerterv szintjén a tartalmi szerkezet és a hivatkozási modell a releváns. A betöltés folyamata: a pálya-azonosító alapján az erőforrás betöltődik, a Terület, Átjáró, InterakciósObjektum és Feladat objektumok létrejönnek a definíció alapján, majd a játékállapot ráépül a pályára (karakterpozíció, készlet, feladatállapot, MI-állapotok).</p>
+
+<p><strong>Hivatkozási modell.</strong> A mentési pillanatkép nem tartalmazza a teljes pályát, csak a <code>scene_id</code> mezőt és a dinamikus állapotot. A betöltéskor a pályadefiníció az erőforrásból töltődik be, majd a mentés dinamikus állapota ráépül. Ez biztosítja, hogy a pálya statikus tartalmát egyszer kelljen tárolni, és minden mentés csak a változásokat rögzítse.</p>
+
+<p><strong>Konzisztencia.</strong> A mentés betöltésekor ellenőrizni kell, hogy a hivatkozott objektumazonosítók léteznek-e a betöltött pályadefinícióban. Ha egy objektum-azonosító nem található (például a pálya frissítése miatt), a betöltés kontrollált hibát ad, és nem állítja vissza részlegesen a játékvilágot.</p>
+
+<h3 id="d33">3.3 Adatbázis kezelő kiválasztása</h3>
 
 <p><strong>Tervezési döntés:</strong> a kliensgépbe ágyazott SQLite adatbázis használata. Indoklás: egyjátékos alkalmazás, offline működés, tranzakciók, egyszerű telepítés, táblás sémával ellenőrizhető mentési metaadatok; nem szükséges külön adatbázisszerver. Ez nem ütközik az SRS-sel, amely technológiát nem köt meg. A motor és a programnyelv kiválasztásától függően szabványos SQLite driver vagy adapter biztosítja az elérést.</p>
 
@@ -206,7 +335,7 @@ Fő folyosó • 48%
 
 <p>Hibabiztonság: az új állapotot egy tranzakcióban kell rögzíteni; előbb ellenőrzött állapotcsomag készül, és csak sikeres INSERT/UPDATE + COMMIT után jelölhető aktívként. Sikertelen műveletkor ROLLBACK, az utolsó ellenőrzött mentés megmarad. Az adatbázis integritását idegen kulcsok és ellenőrzőösszeg támogatják. A biztonsági mentés nem azonos a játékbeli mentési hellyel.</p>
 
-<h3 id="d32">3.2 Szemantikai adatmodell</h3>
+<h3 id="d34">3.4 Szemantikai adatmodell</h3>
 
 <p>A mentés egy adott játékfutás meghatározott pillanatának konzisztens állapotát tartalmazza. Az egyszerű kezelhetőség érdekében a dinamikus részrendszer-állapotokat egyetlen, szerializált és verziózott payload pillanatképben tároljuk. A fejlécek, mentési helyek és játékosbeállítások relációs mezőkkel is lekérdezhetők. Ez a hibrid modell logikailag külön kezeli a tartalmi entitásokat, de nem kényszeríti az MI-változókat tucatnyi szorosan csatolt táblába.</p>
 
@@ -227,22 +356,22 @@ SAVE_SLOT 1 -- N SAVE_SNAPSHOT
 <tr><td>SAVE_SNAPSHOT</td><td>save_id</td><td>Pillanatkép-metaadat, blob, ellenőrzőösszeg, séma verzió.</td><td>Pontosan egy futás és egy hely</td></tr>
 </table>
 
-<h4>3.2.1 A mentési pillanatkép logikai felépítése</h4>
+<h4>3.4.1 A mentési pillanatkép logikai felépítése</h4>
 
 <table>
 <tr><th>Logikai blokk</th><th>Tartalom</th><th>Analízismodell-eredet</th><th>Visszaállítási szabály</th></tr>
 <tr><td>session</td><td>Játékállapot, idő, szünet és aktuális terület.</td><td>Játékfolyamat, Játékállapot</td><td>Érvényes futási állapotból indul</td></tr>
 <tr><td>player</td><td>Pozíció, orientáció, mozgásállapot, túlélési állapot.</td><td>Játékoskarakter</td><td>Pályahatárokon belül ellenőrizendő</td></tr>
-<tr><td>world</td><td>Aktivált ajtók, hozzáférések, pályaobjektum-állapotok.</td><td>Terület, Ajtó, Rejtekhely</td><td>Ismert statikus ID-kre hivatkozik</td></tr>
-<tr><td>inventory</td><td>Tárgyazonosítók, mennyiségek, használat.</td><td>Készlet, Tárgy, Eszköz</td><td>Kapacitás és mennyiség érvényes</td></tr>
-<tr><td>quests</td><td>Feladatállapotok, hozzáférési feltételek.</td><td>Feladat, FeladatKezelő</td><td>A teljesítési függőségek konzisztensen állnak</td></tr>
-<tr><td>story</td><td>Naplóbejegyzések, döntések, végkimeneti jelzők.</td><td>Napló, TörténetÁllapot, Befejezés</td><td>Ismeretlen tartalom-ID kontrollált hibát ad</td></tr>
+<tr><td>world</td><td>Aktivált ajtók, hozzáférések, pályaobjektum-állapotok.</td><td>Terület, InterakciósObjektum, Rejtekhely</td><td>Ismert statikus ID-kre hivatkozik</td></tr>
+<tr><td>inventory</td><td>Tárgyazonosítók, mennyiségek, használat.</td><td>Készlet, Tárgy, Készlettétel</td><td>Kapacitás és mennyiség érvényes</td></tr>
+<tr><td>quests</td><td>Feladatállapotok, hozzáférési feltételek.</td><td>Feladat, TeljesítésiFeltétel</td><td>A teljesítési függőségek konzisztensen állnak</td></tr>
+<tr><td>story</td><td>Naplóbejegyzések, döntések, végkimeneti jelzők.</td><td>Napló, Döntés, Befejezés</td><td>Ismeretlen tartalom-ID kontrollált hibát ad</td></tr>
 <tr><td>creature_ai</td><td>Lény fizikai pozíciója, érvényes észlelési nyom, viselkedési állapot.</td><td>Lény, LényMI, ÉszlelésiEsemény</td><td>Nem generálható igazolatlan játékoskoordináta</td></tr>
-<tr><td>director_ai</td><td>Feszültségérték, időzítők, esemény-hűtési idők, véletlenmag.</td><td>RendezőMI, FeszültségModell</td><td>Külön marad a lény észlelési memóriájától</td></tr>
+<tr><td>director_ai</td><td>Feszültségérték, időzítők, esemény-hűtési idők, véletlenmag.</td><td>RendezőMI, FeszültségProfil</td><td>Külön marad a lény észlelési memóriájától</td></tr>
 <tr><td>audio_world</td><td>Aktív térbeli hangforrások és események, ha releváns.</td><td>Hangmegjelenítés</td><td>Forrásazonosító és pozíció alapján újraépíthető</td></tr>
 </table>
 
-<h3 id="d33">3.3 Relációs adatmodell</h3>
+<h3 id="d35">3.5 Relációs adatmodell</h3>
 
 <p>Az ER-modellből öt tábla lesz. A kapcsolatok kulcsokkal és megszorításokkal rögzítettek. A save_snapshot sorok verziózott pillanatképei lehetővé teszik, hogy egy felülírt mentési hely korábbi érvényes állapota megmaradjon. A képernyő alapértelmezés szerint az adott mentési hely legfrissebb érvényes pillanatképét mutatja.</p>
 
@@ -296,9 +425,11 @@ CREATE INDEX idx_game_run_profile ON game_run(profile_id);
 
 <p><strong>Konverzió:</strong> a PLAYER_PROFILE–GAME_RUN és PLAYER_PROFILE–SAVE_SLOT 1:N kapcsolatok idegen kulcsként szerepelnek a gyermektáblákban; a USER_SETTINGS 1:0..1 kapcsolat a profilazonosítót közös elsődleges és idegen kulcsként használja; a GAME_RUN–SAVE_SNAPSHOT és SAVE_SLOT–SAVE_SNAPSHOT kapcsolatok két kötelező idegen kulccsal reprezentáltak. A mezők azonosítói stabilan tárolt UUID-k lehetnek; az időpontok UTC ISO 8601 karakterláncok.</p>
 
+<p><strong>A scene_id és a pályadefiníció kapcsolata.</strong> A save_snapshot.scene_id mező a pályadefiníció azonosítójára hivatkozik. Betöltéskor a rendszer először a scene_id alapján betölti a pályadefiníciót az erőforrásból, majd a payload_json alapján ráépíti a dinamikus állapotot. Ha a scene_id nem található az erőforrásban, a betöltés kontrollált hibát ad.</p>
+
 <p><strong>Integritási többletszabály:</strong> egy mentés run_id és slot_id értéke csak azonos profilhoz tartozhat; ezt a SaveRepository ellenőrzi ugyanabban a tranzakcióban. A checksum_sha256 a kanonizált payload_json bájtjaira vonatkozik; a hash nem titkosítás vagy hitelesítés. Beolvasáskor a tartalmi séma és a hivatkozott játékerőforrások érvényességét is ellenőrizni kell.</p>
 
-<h4>3.3.1 Példák a lekérdezésekre</h4>
+<h4>3.5.1 Példák a lekérdezésekre</h4>
 
 <pre>
 -- A kiválasztott mentési hely legfrissebb érvényes állapota:
@@ -319,7 +450,7 @@ LEFT JOIN save_snapshot v ON v.save_id = (
 WHERE s.profile_id = :profile_id;
 </pre>
 
-<h3 id="d34">3.4 Az adatbázis kezelővel kapcsolatot tartó osztályok</h3>
+<h3 id="d36">3.6 Az adatbázis kezelővel kapcsolatot tartó osztályok</h3>
 
 <pre>
 Játékfolyamat --> SaveService
@@ -376,11 +507,26 @@ SchemaMigrator --> DatabaseConnection
 
 <p>Kapcsolódás: FR-32–FR-33, UC-01 és UC-08.</p>
 
-<h3 id="k43">4.3 Beállítások módosítása</h3>
+<h3 id="k43">4.3 Pálya betöltése és állapot-összefésülése</h3>
+
+<p>A pálya betöltése két forrásból dolgozik: a statikus pályadefinícióból és a dinamikus mentési állapotból. A folyamat lépései:</p>
+
+<ol>
+<li>A mentés <code>scene_id</code> mezője alapján a rendszer azonosítja a betöltendő pályát.</li>
+<li>A pályadefiníció betöltődik az erőforrásból; a Terület, Átjáró, InterakciósObjektum, Rejtekhely, Feladat és tárgysablon objektumok létrejönnek.</li>
+<li>A rendszer ellenőrzi, hogy a mentésben hivatkozott összes objektumazonosító megtalálható-e a pályadefinícióban.</li>
+<li>Ha az ellenőrzés sikeres, a rendszer ráépíti a dinamikus állapotot a pályára: a karakterpozíciót, a készletet, a feladatállapotokat, a naplót, valamint a lény és a rendező-MI állapotát.</li>
+<li>A hangforrások és a vizuális állapot a betöltött pálya és a mentés alapján újraépülnek.</li>
+<li>Ha a pályadefiníció nem található, vagy egy hivatkozott objektumazonosító hiányzik, a betöltés kontrollált hibát ad, és nem állítja vissza részlegesen a játékvilágot.</li>
+</ol>
+
+<p><strong>Miért különül el a pálya és az állapot?</strong> A pálya statikus tartalma minden mentésben azonos; a dinamikus állapot viszont mentésenként változik. A szétválasztás lehetővé teszi, hogy a pálya egy verziózott erőforrás legyen, a mentés pedig csak a dinamikus állapotot rögzítse. Ez a mentési fájl méretét és a betöltési időt is csökkenti.</p>
+
+<h3 id="k44">4.4 Beállítások módosítása</h3>
 
 <p>A beállítási felület szerkeszthető munkapéldányt tart fenn. Mentéskor ellenőrzi a határértékeket, a kötelező vezérlési műveletek kiosztását és a képernyőn elérhető UI-elemeket. A sikeres adatbázis-tranzakció után alkalmazza a hang-, vezérlés-, felirat- és méretezési beállításokat. Ha bármelyik alkalmazási lépés sikertelen, visszaállítja a korábbi, működő konfigurációt, és érthető hibaüzenetet ad. A felbontásváltozás csak visszaigazolás után válhat véglegessé. Kapcsolódás: FR-36–FR-39, UC-10.</p>
 
-<h3 id="k44">4.4 Lény-MI és rendező-MI adatáramlása</h3>
+<h3 id="k45">4.5 Lény-MI és rendező-MI adatáramlása</h3>
 
 <pre>
 Világbeli események (zaj, fény, mozgás)
@@ -398,41 +544,42 @@ Világállapot --> Világbeli események : fizikai esemény
 
 <p>A rendező-MI világállapotból és eseménystatisztikákból feszültséget becsül, és lehetséges környezeti történéseket kér. Nem adhat át közvetlen, a lény számára nem észlelt játékospozíciót, nem állíthatja át a lény célpontját kikerülve az érzékelési logikát. Ha a rendező zajt generál, a lény kizárólag a ténylegesen létrejött, hallható zajt észlelheti, és annak helye felé vizsgálódhat. A világ fizikai korlátait a mozgás- és útkereső rendszer végig érvényesíti. Kapcsolódás: FR-16–FR-27; UC-11–UC-16.</p>
 
-<h3 id="k45">4.5 Térbeli hang és vizuális megfelelő</h3>
+<h3 id="k46">4.6 Térbeli hang és vizuális megfelelő</h3>
 
 <p>Minden releváns hang eseményként érkezik a hangrétegbe: sourceId, forráspozíció, típus, erősség, időbélyeg és opcionális feliratszöveg. A játékos és a kamera transzformációjából kiszámítható a relatív irány és távolság, majd ebből a hangerő, panoráma és az elérhető audioeszközzel a térbeli leképezés. A kritikus hangokhoz felirat és választható irányjelzés is társul. Mentés után az egyszeri hangokat nem feltétlenül kell újra lejátszani; a folyamatos források és a hangkörnyezet állapota rekonstruálandó. Kapcsolódás: FR-35 és FR-38.</p>
 
-<h3 id="k46">4.6 SRS-követelmények visszakövethetősége</h3>
+<h3 id="k47">4.7 SRS-követelmények visszakövethetősége</h3>
 
 <table>
 <tr><th>SRS-csoport</th><th>Jelen terv helye</th><th>Ellenőrzési szempont</th></tr>
-<tr><td>FR-01–FR-03</td><td>2.1–2.2, 4.1–4.2</td><td>Indítás, főmenü, szünet alatti időmegállás</td></tr>
-<tr><td>FR-04–FR-10</td><td>2.2–2.3, 3.2</td><td>Karakter, rejtekhely, pályakapcsolatok, célok állapotának megőrzése</td></tr>
-<tr><td>FR-11–FR-15</td><td>2.1–2.4, 3.2</td><td>Készlet, feladat és eszközök konzisztenciája</td></tr>
-<tr><td>FR-16–FR-21</td><td>3.2, 4.2, 4.4</td><td>Legitim érzékelés és fizikai mozgási korlátok</td></tr>
-<tr><td>FR-22–FR-27</td><td>3.2, 4.4</td><td>Rendező-MI külön feszültségmodell; nincs koordináta-szivárgás</td></tr>
-<tr><td>FR-28–FR-31</td><td>2.1–2.2, 3.2</td><td>Napló, történeti döntések, befejezési feltételek</td></tr>
-<tr><td>FR-32–FR-34</td><td>2.2, 3.1–3.4, 4.1–4.2</td><td>Konzisztens mentés, hibavédelem, azonosítható helyek</td></tr>
-<tr><td>FR-35–FR-39</td><td>2.2–2.4, 4.3, 4.5</td><td>Hangirány, felirat, kontroller, felbontás és skálázás</td></tr>
+<tr><td>FR-01–FR-03</td><td>2.1–2.3, 4.1–4.2</td><td>Indítás, főmenü, szünet alatti időmegállás</td></tr>
+<tr><td>FR-04–FR-10</td><td>2.2–2.3, 3.2, 3.4</td><td>Karakter, rejtekhely, pályakapcsolatok, célok állapotának megőrzése</td></tr>
+<tr><td>FR-11–FR-15</td><td>2.2–2.5, 3.4</td><td>Készlet, feladat és eszközök konzisztenciája</td></tr>
+<tr><td>FR-16–FR-21</td><td>3.4, 4.2, 4.5</td><td>Legitim érzékelés és fizikai mozgási korlátok</td></tr>
+<tr><td>FR-22–FR-27</td><td>3.4, 4.5</td><td>Rendező-MI külön feszültségmodell; nincs koordináta-szivárgás</td></tr>
+<tr><td>FR-28–FR-31</td><td>2.1–2.3, 3.4</td><td>Napló, történeti döntések, befejezési feltételek</td></tr>
+<tr><td>FR-32–FR-34</td><td>2.2–2.3, 3.3–3.6, 4.1–4.3</td><td>Konzisztens mentés, hibavédelem, azonosítható helyek</td></tr>
+<tr><td>FR-35–FR-39</td><td>2.2–2.5, 4.4, 4.6</td><td>Hangirány, felirat, kontroller, felbontás és skálázás</td></tr>
 </table>
 
-<h3 id="k47">4.7 Megvalósítási sorrend és ellenőrzési esetek</h3>
+<h3 id="k48">4.8 Megvalósítási sorrend</h3>
 
 <table>
 <tr><th>Sorrend</th><th>Tervezett rész</th><th>Ellenőrzés</th></tr>
 <tr><td>1</td><td>Játékállapot és UI-állapotgép</td><td>Szünetben nem telik a szimulációs idő</td></tr>
-<tr><td>2</td><td>SnapshotCodec és SQLite repository</td><td>Mentés és betöltés ugyanabba a logikai állapotba vezet</td></tr>
-<tr><td>3</td><td>Mentési tranzakció és visszaállítás</td><td>Megszakított íráskor a korábbi állapot olvasható</td></tr>
-<tr><td>4</td><td>Lény-MI és rendező-MI kommunikáció</td><td>Észlelés nélküli koordinátaátadás kizárt</td></tr>
-<tr><td>5</td><td>Hangréteg és hozzáférhetőség</td><td>Forrásirány változtatásakor a hang és a vizuális jel is követi</td></tr>
-<tr><td>6</td><td>Sémafrissítés és kompatibilitás</td><td>Régi állomány támogatott migrációja vagy adatvesztés nélküli elutasítása</td></tr>
+<tr><td>2</td><td>Pályadefiníció betöltése és objektumazonosítók ellenőrzése</td><td>Ismeretlen scene_id vagy objektumazonosító kontrollált hibát ad</td></tr>
+<tr><td>3</td><td>SnapshotCodec és SQLite repository</td><td>Mentés és betöltés ugyanabba a logikai állapotba vezet</td></tr>
+<tr><td>4</td><td>Mentési tranzakció és visszaállítás</td><td>Megszakított íráskor a korábbi állapot olvasható</td></tr>
+<tr><td>5</td><td>Lény-MI és rendező-MI kommunikáció</td><td>Észlelés nélküli koordinátaátadás kizárt</td></tr>
+<tr><td>6</td><td>Hangréteg és hozzáférhetőség</td><td>Forrásirány változtatásakor a hang és a vizuális jel is követi</td></tr>
+<tr><td>7</td><td>Sémafrissítés és kompatibilitás</td><td>Régi állomány támogatott migrációja vagy adatvesztés nélküli elutasítása</td></tr>
 </table>
 
 <h2 id="osszefoglalas">5. Összefoglalás</h2>
 
-<p>Jelen dokumentum a Visszhang (Echo) játék rendszertervét mutatta be. A felhasználói felület fejezet a navigációt, a képernyőterveket, a vezérlést és a UI-komponensek felelősségét tartalmazza. Az adatmodellek fejezet az SQLite-alapú perzisztencia megoldást, a szemantikai adatmodellt, a relációs adatmodellt és a kapcsolódó osztályokat írja le. A funkcionális modell kiegészítése a mentés és betöltés folyamatát, a beállítások módosítását, az MI-adatáramlást, a térbeli hangkezelést, az SRS-visszakövethetőséget és a megvalósítási sorrendet rögzíti.</p>
+<p>Jelen dokumentum a Visszhang (Echo) játék rendszertervét mutatta be. A felhasználói felület fejezet a navigációt, a képernyőterveket, a képernyőtervek és működtető osztályok kapcsolatát, a vezérlést és a UI-komponensek felelősségét tartalmazza. Az adatmodellek fejezet az adattárolási rétegeket, a pályák és statikus tartalom tárolásának módját, az SQLite-alapú perzisztencia megoldást, a szemantikai adatmodellt, a relációs adatmodellt és a kapcsolódó osztályokat írja le. A funkcionális modell kiegészítése a mentés, a betöltés, a pálya-összefésülés, a beállítások módosítása, az MI-adatáramlás, a térbeli hangkezelés, az SRS-visszakövethetőség és a megvalósítási sorrend folyamatát rögzíti.</p>
 
-<p>A rendszerterv az analízis modell osztályaira épül, és a H5 objektumtervezési fázis kiindulópontja. A dokumentum a tantárgyi rendszerterv-minta fejezetsorrendjét követi, a rendszer sajátosságaihoz igazított tartalommal.</p>
+<p>A rendszerterv az analízis modell osztályaira épül, és a későbbi objektumtervezési fázis kiindulópontja. A dokumentum a tantárgyi rendszerterv-minta fejezetsorrendjét követi, a rendszer sajátosságaihoz igazított tartalommal.</p>
 
 <p>Vissza a lap tetejére: <a href="#top">ugrás a címlapra</a>.</p>
 

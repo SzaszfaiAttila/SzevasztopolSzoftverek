@@ -22,7 +22,7 @@
 <h2>Verziótörténet</h2>
 <table>
 <tr><th>Verzió</th><th>Leírás</th><th>Szerző</th></tr>
-<tr><td>1.0</td><td>A H4 analízismodell és rendszerterv alapján frissített felhasználói kézikönyv: felületi állapotok, mentési és betöltési folyamat, MI-viselkedés, beállítások, hibakezelés és kapcsolódó dokumentumok.</td><td>Szevasztopol Szoftverek</td></tr>
+<tr><td>1.0</td><td>A H4 analízismodell és rendszerterv alapján frissített felhasználói kézikönyv: felületi állapotok, képernyőtervek felhasználói szemszögből, mentési és betöltési folyamat, MI-viselkedés, beállítások, hibakezelés és kapcsolódó dokumentumok.</td><td>Szevasztopol Szoftverek</td></tr>
 </table>
 
 <h2>Tartalomjegyzék</h2>
@@ -30,11 +30,46 @@
 <li><a href="#bevezetes">1. Bevezetés</a></li>
 <li><a href="#attekintes">2. A játék áttekintése</a></li>
 <li><a href="#rendszer">3. Rendszerkövetelmények és telepítés</a></li>
-<li><a href="#inditas">4. Indítás, főmenü és szünet</a></li>
-<li><a href="#vezerles">5. Irányítás és kezelőfelület</a></li>
+<li><a href="#inditas">4. Indítás, főmenü és szünet</a>
+  <ul>
+  <li><a href="#i41">4.1 A főmenü tervezett elemei</a></li>
+  <li><a href="#i42">4.2 Új játék indítása</a></li>
+  <li><a href="#i43">4.3 Korábbi játék folytatása</a></li>
+  <li><a href="#i44">4.4 Szünet és visszatérés</a></li>
+  <li><a href="#i45">4.5 A felület állapotai és navigációja</a></li>
+  <li><a href="#i46">4.6 A főmenü felülete</a></li>
+  </ul>
+</li>
+<li><a href="#vezerles">5. Irányítás és kezelőfelület</a>
+  <ul>
+  <li><a href="#v51">5.1 Alapműveletek</a></li>
+  <li><a href="#v52">5.2 A játék közbeni kijelzés</a></li>
+  <li><a href="#v53">5.3 Interakciók</a></li>
+  <li><a href="#v54">5.4 Képernyők közötti navigáció</a></li>
+  <li><a href="#v55">5.5 A játékképernyő felülete</a></li>
+  </ul>
+</li>
 <li><a href="#tuleles">6. Túlélés, lopakodás és a lény</a></li>
-<li><a href="#felfedezes">7. Felfedezés, feladatok, készlet és napló</a></li>
-<li><a href="#mentes">8. Mentés és betöltés</a></li>
+<li><a href="#felfedezes">7. Felfedezés, feladatok, készlet és napló</a>
+  <ul>
+  <li><a href="#f71">7.1 Tájékozódás az űrállomáson</a></li>
+  <li><a href="#f72">7.2 Feladatok teljesítése</a></li>
+  <li><a href="#f73">7.3 Tárgyak és erőforrások</a></li>
+  <li><a href="#f74">7.4 Figyelemelterelés, akadályok és csapdák</a></li>
+  <li><a href="#f75">7.5 Történeti információk és napló</a></li>
+  <li><a href="#f76">7.6 Az előrehaladás összhangja</a></li>
+  <li><a href="#f77">7.7 A készlet és napló felülete</a></li>
+  </ul>
+</li>
+<li><a href="#mentes">8. Mentés és betöltés</a>
+  <ul>
+  <li><a href="#m81">8.1 Mentés</a></li>
+  <li><a href="#m82">8.2 Betöltés</a></li>
+  <li><a href="#m83">8.3 Sikertelen mentés és sérült mentés</a></li>
+  <li><a href="#m84">8.4 Mentések és beállítások elkülönítése</a></li>
+  <li><a href="#m85">8.5 A mentés és betöltés felülete</a></li>
+  </ul>
+</li>
 <li><a href="#beallitasok">9. Beállítások és akadálymentesítés</a></li>
 <li><a href="#pelda">10. Példa egy első játékmenetre</a></li>
 <li><a href="#hiba">11. Hibaelhárítás és gyakori kérdések</a></li>
@@ -98,7 +133,7 @@
 
 <h2 id="inditas">4. Indítás, főmenü és szünet</h2>
 
-<h3>4.1 A főmenü tervezett elemei</h3>
+<h3 id="i41">4.1 A főmenü tervezett elemei</h3>
 <table>
 <tr><th>Menüpont</th><th>Feladat</th></tr>
 <tr><td>Új játék</td><td>Új végigjátszás és kezdőállapot létrehozása.</td></tr>
@@ -107,7 +142,7 @@
 <tr><td>Kilépés</td><td>Az alkalmazás lezárása.</td></tr>
 </table>
 
-<h3>4.2 Új játék indítása</h3>
+<h3 id="i42">4.2 Új játék indítása</h3>
 <ol>
 <li>Indítsa el az alkalmazást a végleges kiadásban meghatározott módon.</li>
 <li>Válassza az <strong>Új játék</strong> lehetőséget.</li>
@@ -115,22 +150,54 @@
 <li>Tekintse meg az aktuális célt és az elérhető súgójelzéseket.</li>
 </ol>
 
-<h3>4.3 Korábbi játék folytatása</h3>
+<h3 id="i43">4.3 Korábbi játék folytatása</h3>
 <ol>
 <li>Válassza a <strong>Folytatás / Betöltés</strong> menüpontot.</li>
 <li>Válasszon a rendelkezésre álló, érvényes mentések közül.</li>
 <li>A betöltés visszaállítja a kompatibilis játékállapotot; hibás mentésnél üzenet jelenik meg.</li>
 </ol>
 
-<h3>4.4 Szünet és visszatérés</h3>
+<h3 id="i44">4.4 Szünet és visszatérés</h3>
 <p>A szünetmenü a játék folytatását, a beállításokat és a főmenübe visszatérést teszi lehetővé. A H4 felületterv külön állapotként kezeli a főmenüt, a futó játékot és a szünetet. A szünetben a szimulált idő és az MI-döntések nem haladnak előre.</p>
 
-<h3>4.5 A felület állapotai és navigációja</h3>
+<h3 id="i45">4.5 A felület állapotai és navigációja</h3>
 <p>A H4 rendszerterv a következő képernyőállapotokat különíti el: főmenü, játékmenet, szünet, készlet és napló, mentés és betöltés, beállítások, valamint befejezés vagy halál. A navigáció minden esetben a játékfolyamat fázisváltásain keresztül történik; közvetlen képernyőváltás nem megengedett. A képernyőváltás nem jelentheti a készlet, a feladat vagy a történet állapotának elvesztését.</p>
+
+<h3 id="i46">4.6 A főmenü felülete</h3>
+
+<p>A főmenü az alkalmazás indítása után jelenik meg. A képernyő a játék legfontosabb belépési pontjait tartalmazza; innen indul az új játék, a korábbi mentés folytatása, a beállítások elérése és a kilépés.</p>
+
+<div style="border:1px solid #777;padding:8px;max-width:720px;margin:10px 0">
+<div style="border:1px solid #999;padding:6px;text-align:center;font-weight:bold">VISSZHANG – FŐMENÜ</div>
+<div style="text-align:center;padding:14px 0">
+<div style="display:inline-block;border:1px solid #777;padding:4px 12px;margin:3px">Új játék</div>
+<div style="display:inline-block;border:1px solid #777;padding:4px 12px;margin:3px">Folytatás / Betöltés</div>
+<div style="display:inline-block;border:1px solid #777;padding:4px 12px;margin:3px">Beállítások</div>
+<div style="display:inline-block;border:1px solid #777;padding:4px 12px;margin:3px">Kilépés</div>
+</div>
+<div style="font-size:smaller">Választás: egér, billentyűzet vagy kontroller • Verzió és súgó elérhető</div>
+</div>
+
+<h4>Mi látható a képernyőn</h4>
+<ul>
+<li><strong>Cím:</strong> a játék neve a képernyő tetején.</li>
+<li><strong>Négy menüpont:</strong> Új játék, Folytatás / Betöltés, Beállítások, Kilépés.</li>
+<li><strong>Állapotsor:</strong> a képernyő alján a választási mód (egér, billentyűzet vagy kontroller) és a verzióinformáció.</li>
+</ul>
+<p>A <strong>Folytatás / Betöltés</strong> menüpont csak akkor választható, ha létezik érvényes mentés. Ha nincs mentés, a menüpont inaktívként jelenik meg, és nem indít hibás betöltést.</p>
+
+<h4>Műveletek a képernyőn</h4>
+<ol>
+<li><strong>Új játék indítása:</strong> válassza az <strong>Új játék</strong> menüpontot. A rendszer létrehozza a kezdőállapotot, és a játékképernyőre vált.</li>
+<li><strong>Korábbi játék folytatása:</strong> válassza a <strong>Folytatás / Betöltés</strong> menüpontot. Ekkor a mentés- és betöltésképernyő nyílik meg, ahol kiválaszthatja a folytatni kívánt mentést.</li>
+<li><strong>Beállítások megnyitása:</strong> válassza a <strong>Beállítások</strong> menüpontot. A beállítások képernyőjén módosíthatja a hangot, a feliratokat, a vezérlést és a hozzáférhetőségi opciókat.</li>
+<li><strong>Kilépés:</strong> válassza a <strong>Kilépés</strong> menüpontot. Az alkalmazás bezárul.</li>
+</ol>
+<p>A menüben a navigáció egérrel kattintással, billentyűzettel nyílbillentyűkkel és Enterrel, kontrollerrel az analóg karral és a megfelelő gombbal történik. A kiválasztott menüpont vizuálisan kiemelkedik.</p>
 
 <h2 id="vezerles">5. Irányítás és kezelőfelület</h2>
 
-<h3>5.1 Alapműveletek</h3>
+<h3 id="v51">5.1 Alapműveletek</h3>
 <table>
 <tr><th>Művelet</th><th>Hatás</th><th>Javasolt alapértelmezés</th></tr>
 <tr><td>Mozgás</td><td>Járás az állomáson</td><td>W/A/S/D</td></tr>
@@ -145,10 +212,10 @@
 </table>
 <p>A kiosztás a beállításokban átállítható. A kontrolleres megfeleltetés a rendszertervben rögzített javaslat szerint történik; a végleges kiosztás a megvalósítás során ellenőrizhető.</p>
 
-<h3>5.2 A játék közbeni kijelzés</h3>
+<h3 id="v52">5.2 A játék közbeni kijelzés</h3>
 <p>A tervezett HUD az aktuális célt, a közelben használható objektumokat, a releváns állapotokat és indokolt esetben a kiválasztott eszköz adatait mutatja. A H4 felületterv a HUD-ot elkülöníti a készlet-, napló- és mentési képernyőktől. A lény rejtett belső MI-állapota és a rendező-MI belső feszültségértéke nem része a játékosnak közvetlenül látható információnak.</p>
 
-<h3>5.3 Interakciók</h3>
+<h3 id="v53">5.3 Interakciók</h3>
 <ol>
 <li>Közelítsen meg egy ajtót, terminált vagy felvehető tárgyat.</li>
 <li>Várja meg a használhatóságot jelző visszajelzést.</li>
@@ -157,8 +224,51 @@
 </ol>
 <p>Az interakció hatótávolsághoz és feladatfeltételhez kötött lehet. Sikertelen művelet esetén a felület egyértelmű jelzést ad.</p>
 
-<h3>5.4 Képernyők közötti navigáció</h3>
+<h3 id="v54">5.4 Képernyők közötti navigáció</h3>
 <p>A H4 rendszerterv főmenü, játék, szünet, készlet, napló, beállítások és mentés/betöltés képernyőállapotokat különít el. A képernyőváltás nem jelentheti a készlet, feladat vagy történet állapotának elvesztését.</p>
+
+<h3 id="v55">5.5 A játékképernyő felülete</h3>
+
+<p>A játékképernyő a játékmenet alatt végig látható. A 3D világképet veszi körül a minimális HUD, amely a legfontosabb információkat jeleníti meg anélkül, hogy elfedné a játék világát.</p>
+
+<div style="border:1px solid #777;padding:8px;max-width:720px;margin:10px 0">
+<div style="border:1px solid #999;padding:6px;text-align:center;font-weight:bold">JÁTÉKMENET – 3D VILÁGKÉP</div>
+<div style="display:flex;gap:8px;margin-top:8px">
+<div style="flex:3;border:1px solid #999;min-height:150px;padding:8px;text-align:center">
+Űrállomás – látómező<br><small>Középpont: kontextusérzékeny interakció</small>
+</div>
+<div style="flex:1;border:1px solid #999;padding:8px">
+Aktuális cél<br><small>Rövid, nem zavaró visszajelzés</small>
+</div>
+</div>
+<div style="display:flex;gap:8px;margin-top:8px">
+<div style="flex:1;border:1px solid #999;padding:8px">Állapot / zaj-visszajelzés</div>
+<div style="flex:1;border:1px solid #999;padding:8px">Eszköz / készletparancs</div>
+<div style="flex:1;border:1px solid #999;padding:8px">Felirat / vizuális hangjelzés</div>
+</div>
+</div>
+
+<h4>Mi látható a képernyőn</h4>
+<ul>
+<li><strong>3D világkép:</strong> az űrállomás látómezeje, amely a játék elsődleges vizuális felülete.</li>
+<li><strong>Középpont:</strong> a képernyő közepén elhelyezkedő interakciós jelzés. Ha a karakter közel áll egy használható objektumhoz, a jelzés aktívvá válik, és megjeleníti az elvégezhető műveletet.</li>
+<li><strong>Aktuális cél:</strong> a jobb felső sarokban a jelenlegi feladat rövid leírása.</li>
+<li><strong>Állapot és zaj-visszajelzés:</strong> a képernyő alján a karakter állapota (életerő, rejtettségi szint) és a zajszint jelzése.</li>
+<li><strong>Eszköz és készletparancs:</strong> a gyorsan elérhető eszköz vagy készletparancs jelzése.</li>
+<li><strong>Felirat és vizuális hangjelzés:</strong> a fontos hangok szöveges vagy ikonikus megjelenítése.</li>
+</ul>
+<p>A lény pontos pozíciója és a rendező-MI belső feszültségértéke nem jelenik meg a HUD-on. A játékos csak a saját érzékelésére és a látható-hallható jelekre támaszkodhat.</p>
+
+<h4>Műveletek a képernyőn</h4>
+<ol>
+<li><strong>Mozgás:</strong> a W/A/S/D billentyűkkel (vagy a bal analóg karral) irányíthatja a karaktert. A kamera az egérrel (vagy a jobb analóg karral) fordítható.</li>
+<li><strong>Interakció indítása:</strong> közelítsen meg egy használható objektumot. Amikor a középpont jelzése aktívvá válik, nyomja meg az <strong>Interakció</strong> billentyűt (alapértelmezésben E).</li>
+<li><strong>Cél megtekintése:</strong> a jobb felső sarokban látható az aktuális feladat. A részletes cél- és naplóinformáció a naplónézetben érhető el (J billentyű).</li>
+<li><strong>Készlet megnyitása:</strong> nyomja meg a <strong>Készlet</strong> billentyűt (alapértelmezésben Tab).</li>
+<li><strong>Szünet:</strong> nyomja meg az <strong>Esc</strong> billentyűt. A szünet alatt a játékidő és az MI-döntések nem haladnak.</li>
+<li><strong>Hangjelzés értelmezése:</strong> a feliratok és a vizuális hangjelzések segítenek azonosítani a fontos hangokat és azok irányát.</li>
+</ol>
+<p>A HUD elemei nem takarhatják el a játék lényeges részeit. A képernyő elrendezése a különböző felbontásokhoz és képarányokhoz alkalmazkodik; a felület méretezése a beállításokban módosítható.</p>
 
 <h2 id="tuleles">6. Túlélés, lopakodás és a lény</h2>
 
@@ -185,10 +295,10 @@
 
 <h2 id="felfedezes">7. Felfedezés, feladatok, készlet és napló</h2>
 
-<h3>7.1 Tájékozódás az űrállomáson</h3>
+<h3 id="f71">7.1 Tájékozódás az űrállomáson</h3>
 <p>Az állomás egymással összekapcsolt területekből áll. Az átjárók megnyitását feladatok, tárgyak vagy állomásrendszerek működése korlátozhatja.</p>
 
-<h3>7.2 Feladatok teljesítése</h3>
+<h3 id="f72">7.2 Feladatok teljesítése</h3>
 <ol>
 <li>Olvassa el az aktuális célt.</li>
 <li>Vizsgálja meg a kapcsolódó területet és interaktív objektumokat.</li>
@@ -196,21 +306,66 @@
 <li>Ellenőrizze a teljesítési visszajelzést és a következő célt.</li>
 </ol>
 
-<h3>7.3 Tárgyak és erőforrások</h3>
+<h3 id="f73">7.3 Tárgyak és erőforrások</h3>
 <p>A készletben a tárgyak és darabszámaik nyilvántartása történik. Az egyes eszközök felvehetők, használhatók, és ahol engedélyezett, eldobhatók. Nulla darabszám esetén a fogyóeszköz használata nem hajtható végre. A H4 analízis a készletet és a tárgyhasználatot külön, a feladat- és pályarendszerrel együttműködő alrendszerként kezeli.</p>
 
-<h3>7.4 Figyelemelterelés, akadályok és csapdák</h3>
+<h3 id="f74">7.4 Figyelemelterelés, akadályok és csapdák</h3>
 <p>Zajt keltő eszközök elterelhetik a lény figyelmét, bizonyos akadályok vagy csapdák pedig ideiglenesen lassíthatják. Az alkalmazható eszközök neve, használati korlátja és hatótávolsága a megvalósítás során rögzíthető.</p>
 
-<h3>7.5 Történeti információk és napló</h3>
+<h3 id="f75">7.5 Történeti információk és napló</h3>
 <p>Feljegyzések, termináladatok és más történeti források új információkat nyithatnak meg. A napló a már megismert tartalmat tartja elérhetővé. A döntések és az információk a befejezésre hatással lehetnek; a kézikönyv nem árulja el előre a konkrét feltételeket.</p>
 
-<h3>7.6 Az előrehaladás összhangja</h3>
+<h3 id="f76">7.6 Az előrehaladás összhangja</h3>
 <p>A H4 modell szerint a feladat- és történetállapot, a hozzáférési jogosultságok és a készlet összefüggenek. Emiatt egy tárgy megszerzése vagy egy cél teljesítése később másik állomásterületen is változást eredményezhet.</p>
+
+<h3 id="f77">7.7 A készlet és napló felülete</h3>
+
+<p>A készlet- és naplóképernyő a játékmenet alatt bármikor megnyitható. A képernyő két fő részből áll: a bal oldalon a készlet tételei, a jobb oldalon a kiválasztott tárgy részletei és az aktív feladatok.</p>
+
+<div style="border:1px solid #777;padding:8px;max-width:720px;margin:10px 0">
+<div style="border:1px solid #999;padding:6px;text-align:center;font-weight:bold">KÉSZLET ÉS NAPLÓ</div>
+<div style="display:flex;gap:8px;margin-top:8px">
+<div style="flex:1;border:1px solid #999;padding:8px">
+<strong>Készlet</strong><br>
+Tárgy 01 • db: 2<br>
+Tárgy 02 • db: 1<br>
+Tárgy 03 • db: 1
+</div>
+<div style="flex:2;border:1px solid #999;padding:8px">
+<strong>Kiválasztott tárgy</strong>
+<p>Leírás, használati feltétel</p>
+<hr>
+<strong>Aktív feladatok</strong>
+<p>Feladat rövid leírása</p>
+</div>
+</div>
+<div style="display:inline-block;border:1px solid #777;padding:4px 10px;margin:3px">Használat</div>
+<div style="display:inline-block;border:1px solid #777;padding:4px 10px;margin:3px">Napló</div>
+<div style="display:inline-block;border:1px solid #777;padding:4px 10px;margin:3px">Vissza</div>
+</div>
+
+<h4>Mi látható a képernyőn</h4>
+<ul>
+<li><strong>Bal oldali panel (Készlet):</strong> a karakter által hordozott tárgyak listája, minden tételnél a tárgy neve és darabszáma.</li>
+<li><strong>Jobb oldali felső panel (Kiválasztott tárgy):</strong> a kiválasztott tárgy leírása és használati feltétele. Ha a tárgy használható, itt jelenik meg a használat lehetősége.</li>
+<li><strong>Jobb oldali alsó panel (Aktív feladatok):</strong> a jelenleg aktív feladatok rövid leírása.</li>
+<li><strong>Alsó gombsor:</strong> Használat, Napló, Vissza gombok.</li>
+</ul>
+<p>A nem használható tárgyak halványabban jelennek meg, és a Használat gomb inaktív. A napló gomb a naplónézetre vált, ahol a felfedezett bejegyzések olvashatók.</p>
+
+<h4>Műveletek a képernyőn</h4>
+<ol>
+<li><strong>Készlet megnyitása:</strong> a játékmenet alatt nyomja meg a <strong>Készlet</strong> billentyűt (alapértelmezésben Tab).</li>
+<li><strong>Tárgy kiválasztása:</strong> kattintson a bal oldali listában a kívánt tárgyra, vagy navigáljon rá a nyílbillentyűkkel. A jobb oldali panelen megjelennek a tárgy részletei.</li>
+<li><strong>Tárgy használata:</strong> ha a tárgy használható, kattintson a <strong>Használat</strong> gombra, vagy nyomja meg a kijelölt használatbillentyűt. A tárgy használata a tárgy típusától függ: a fogyóeszköz elfogy, a figyelemelterelő hangot kelt, a csapda elhelyezésre kerül.</li>
+<li><strong>Napló megtekintése:</strong> kattintson a <strong>Napló</strong> gombra. A naplónézet a felfedezett bejegyzéseket mutatja; a nem felfedezett bejegyzések nem jelennek meg.</li>
+<li><strong>Visszatérés a játékhoz:</strong> kattintson a <strong>Vissza</strong> gombra, vagy nyomja meg az Esc billentyűt. A játékmenet onnan folytatódik, ahol abbamaradt.</li>
+</ol>
+<p>A készlet és a napló megnyitása nem állítja meg a játékidőt; a játék továbbra is fut. A szünet bekapcsolásához külön szünetmenü szükséges.</p>
 
 <h2 id="mentes">8. Mentés és betöltés</h2>
 
-<h3>8.1 Mentés</h3>
+<h3 id="m81">8.1 Mentés</h3>
 <p>A mentési rendszer a karakter, az állomástér, a készlet, a feladatok, a történet és a releváns MI-állapotok <strong>összehangolt pillanatképét</strong> őrzi meg. A H4 rendszerterv helyi, SQLite-alapú adatkezelést rögzít, de a felhasználónak nem kell közvetlenül adatbázist kezelnie. A mentési pontok és az automatikus mentés szabályai a megvalósítás során rögzíthetők.</p>
 <ol>
 <li>A mentés engedélyezésekor nyissa meg a megfelelő menüt vagy érje el a mentési pontot.</li>
@@ -219,7 +374,7 @@
 <li>Kilépés előtt győződjön meg arról, hogy a mentés érvényesen létrejött.</li>
 </ol>
 
-<h3>8.2 Betöltés</h3>
+<h3 id="m82">8.2 Betöltés</h3>
 <ol>
 <li>A főmenüben vagy a játékban nyissa meg a <strong>Betöltés</strong> lehetőséget.</li>
 <li>Válassza ki a kívánt érvényes mentést az elérhető azonosító, időpont vagy előrehaladási adat alapján.</li>
@@ -227,11 +382,54 @@
 <li>Siker esetén ellenőrizze a karakter helyzetét, készletét és célállapotát.</li>
 </ol>
 
-<h3>8.3 Sikertelen mentés és sérült mentés</h3>
+<h3 id="m83">8.3 Sikertelen mentés és sérült mentés</h3>
 <p>A H4 rendszerterv tranzakcióval és konzisztencia-ellenőrzéssel védi az állományokat. Sikertelen mentéskor a korábbi érvényes állapot megőrzése és világos hibaüzenet az elvárt viselkedés. Sérült, hiányos vagy nem kompatibilis mentés esetén nem szabad a játékvilágot csak részben visszaállítani. Válasszon korábbi érvényes mentést, ha van ilyen.</p>
 
-<h3>8.4 Mentések és beállítások elkülönítése</h3>
+<h3 id="m84">8.4 Mentések és beállítások elkülönítése</h3>
 <p>A H4 modell a játék előrehaladásának mentését és az általános felhasználói beállításokat fogalmilag külön kezeli. A beállítások tárolásának módja és a mentési helyek száma a megvalósítás során rögzíthető.</p>
+
+<h3 id="m85">8.5 A mentés és betöltés felülete</h3>
+
+<p>A mentés- és betöltésképernyő a főmenüből és a szünetmenüből egyaránt elérhető. A bal oldali panelen a rendelkezésre álló mentések listája, a jobb oldalon a kiválasztott mentés részletei és a műveleti gombok találhatók.</p>
+
+<div style="border:1px solid #777;padding:8px;max-width:720px;margin:10px 0">
+<div style="border:1px solid #999;padding:6px;text-align:center;font-weight:bold">MENTÉS / BETÖLTÉS</div>
+<div style="display:flex;gap:8px;margin-top:8px">
+<div style="flex:1;border:1px solid #999;padding:8px">
+Mentés 01 • példa időpont<br>
+Gépészeti szint • 42%
+<hr>
+Mentés 02 • példa időpont<br>
+Fő folyosó • 48%
+</div>
+<div style="flex:1;border:1px solid #999;padding:8px">
+<strong>Kiválasztott mentés</strong>
+<p>Terület, játékidő, utolsó fő cél</p>
+<div style="display:inline-block;border:1px solid #777;padding:4px 10px;margin:3px">Betöltés</div>
+<div style="display:inline-block;border:1px solid #777;padding:4px 10px;margin:3px">Mentés / felülírás</div>
+<div style="display:inline-block;border:1px solid #777;padding:4px 10px;margin:3px">Vissza</div>
+</div>
+</div>
+<div style="font-size:smaller">Művelet visszajelzése / hibaüzenet / megerősítés. A példában szereplő adatok illusztratívak.</div>
+</div>
+
+<h4>Mi látható a képernyőn</h4>
+<ul>
+<li><strong>Bal oldali panel (mentések listája):</strong> a rendelkezésre álló mentések listája. Minden bejegyzésnél a mentés azonosítója, a létrehozás időpontja (illusztratív), az aktuális terület neve és az előrehaladás százaléka.</li>
+<li><strong>Jobb oldali panel (kiválasztott mentés):</strong> a kiválasztott mentés részletei: a terület, a játékidő és az utolsó fő cél.</li>
+<li><strong>Műveleti gombok:</strong> Betöltés, Mentés / felülírás, Vissza.</li>
+<li><strong>Állapotsor:</strong> a képernyő alján a művelet visszajelzése, hibaüzenet vagy megerősítés.</li>
+</ul>
+<p>A Betöltés gomb csak érvényes mentés kiválasztásakor aktív. A Mentés / felülírás gomb csak akkor jelenik meg, ha a képernyő a szünetmenüből nyílt meg; a főmenüből nyitott képernyőn csak a Betöltés és a Vissza gomb érhető el.</p>
+
+<h4>Műveletek a képernyőn</h4>
+<ol>
+<li><strong>Mentés készítése:</strong> a szünetmenüből nyissa meg a <strong>Mentés / Betöltés</strong> lehetőséget. Válasszon egy mentési helyet a bal oldali listából, majd kattintson a <strong>Mentés / felülírás</strong> gombra. A rendszer ellenőrzi a mentés épségét, és csak sikeres ellenőrzés után jelzi a mentés sikerességét.</li>
+<li><strong>Mentés betöltése:</strong> válasszon egy érvényes mentést a bal oldali listából. A jobb oldali panelen megjelennek a mentés részletei. Kattintson a <strong>Betöltés</strong> gombra. A rendszer ellenőrzi a mentés kompatibilitását; siker esetén a játék az adott állapotból folytatódik.</li>
+<li><strong>Mentés felülírása:</strong> ha a kiválasztott mentési helyen már van mentés, a Mentés / felülírás gomb felülírja a meglévőt. A korábbi érvényes állapot védve van; a felülírás csak sikeres tranzakció után történik meg.</li>
+<li><strong>Visszatérés:</strong> kattintson a <strong>Vissza</strong> gombra. A képernyő visszatér a főmenübe vagy a szünetmenübe attól függően, hogy honnan nyílt meg.</li>
+<li><strong>Hiba esetén:</strong> ha a mentés vagy a betöltés sikertelen, az állapotsor hibaüzenetet jelenít meg. Próbáljon meg egy másik mentést, vagy ellenőrizze a szabad tárhelyet.</li>
+</ol>
 
 <h2 id="beallitasok">9. Beállítások és akadálymentesítés</h2>
 
@@ -310,7 +508,7 @@
 <p>A további tervezési és adatmodellezési fogalmak a külön Szótár dokumentumban találhatók.</p>
 
 <h3>12.2 Kapcsolat a követelményekkel és a H4 modellekkel</h3>
-<p>A kézikönyv fejezetei a következő módon kapcsolódnak a projekt dokumentumaihoz. A rendszerkövetelmények és a telepítés a követelményspecifikáció és a rendszerterv ide vonatkozó részeire épül. Az indítás, a főmenü és a szünet a követelményspecifikáció használati eseteire és a rendszerterv felületi állapotaira támaszkodik. Az irányítás és a kezelőfelület a rendszerterv képernyőterveit és vezérlési javaslatát követi. A túlélés, a lopakodás és a lény a H4 analízismodell lény-MI és rendező-MI alrendszereinek szabályait tükrözi. A felfedezés, a feladatok, a készlet és a napló az analízismodell pálya-, készlet- és történetkezelésére épül. A mentés és a betöltés a rendszerterv perzisztencia-tervét követi. A beállítások és az akadálymentesítés a rendszerterv felületi és beállítási fejezeteire támaszkodik. A hibaelhárítás a követelményspecifikáció és a rendszerterv ide vonatkozó részeit használja.</p>
+<p>A kézikönyv fejezetei a következő módon kapcsolódnak a projekt dokumentumaihoz. A rendszerkövetelmények és a telepítés a követelményspecifikáció és a rendszerterv ide vonatkozó részeire épül. Az indítás, a főmenü és a szünet a követelményspecifikáció használati eseteire és a rendszerterv felületi állapotaira támaszkodik; a főmenü felületének leírása a rendszerterv képernyőtervéből származik, felhasználói szemszögből megfogalmazva. Az irányítás és a kezelőfelület a rendszerterv képernyőterveit és vezérlési javaslatát követi; a játékképernyő felületének leírása szintén a rendszerterv képernyőtervéből származik, felhasználói szemszögből. A túlélés, a lopakodás és a lény a H4 analízismodell lény-MI és rendező-MI alrendszereinek szabályait tükrözi. A felfedezés, a feladatok, a készlet és a napló az analízismodell pálya-, készlet- és történetkezelésére épül; a készlet- és naplóképernyő felületének leírása a rendszerterv képernyőtervéből származik, felhasználói szemszögből. A mentés és a betöltés a rendszerterv perzisztencia-tervét követi; a mentés- és betöltésképernyő felületének leírása szintén a rendszerterv képernyőtervéből származik, felhasználói szemszögből. A beállítások és az akadálymentesítés a rendszerterv felületi és beállítási fejezeteire támaszkodik. A hibaelhárítás a követelményspecifikáció és a rendszerterv ide vonatkozó részeit használja.</p>
 
 <p>Vissza a lap tetejére: <a href="#top">ugrás a címlapra</a>.</p>
 

@@ -21,12 +21,12 @@
 <h2>Verziótörténet</h2>
 <table>
 <tr><th>Verzió</th><th>Leírás</th><th>Szerző</th></tr>
-<tr><td>1.0</td><td>A szótár legfrissebb állapota: a játékdomén, a követelményspecifikáció, az analízis modell és a rendszerterv fogalmainak egységes gyűjteménye, az analízis 31 osztályával és a perzisztencia technikai fogalmaival.</td><td>Szevasztopol Szoftverek</td></tr>
+<tr><td>1.0</td><td>A szótár legfrissebb állapota: a játékdomén, a követelményspecifikáció, az analízis modell, a rendszerterv és a felhasználói dokumentáció fogalmainak egységes gyűjteménye, beleértve a pálya- és adattárolási fogalmakat, valamint a képernyőtervekhez kapcsolódó kifejezéseket.</td><td>Szevasztopol Szoftverek</td></tr>
 </table>
 
 <h2>Bevezetés</h2>
 
-<p>Jelen szótár a Visszhang (Echo) projekt dokumentumaiban használt fogalmak egységes értelmezését szolgálja. A szótár lefedi a játékdomén, a követelményspecifikáció, az analízis modell és a rendszerterv szókészletét, valamint az ezek olvasásához szükséges általános szoftverfejlesztési és modellezési fogalmakat. A fogalmak kategóriákba rendezve következnek; a definíciók a projekt jelenlegi állapotára érvényesek.</p>
+<p>Jelen szótár a Visszhang (Echo) projekt dokumentumaiban használt fogalmak egységes értelmezését szolgálja. A szótár lefedi a játékdomén, a követelményspecifikáció, az analízis modell, a rendszerterv és a felhasználói dokumentáció szókészletét, valamint az ezek olvasásához szükséges általános szoftverfejlesztési és modellezési fogalmakat. A fogalmak kategóriákba rendezve következnek; a definíciók a projekt jelenlegi állapotára érvényesek.</p>
 
 <p>A szótár a tantárgyi követelménynek megfelelően címlappal és verziószámmal rendelkezik, tartalomjegyzéket nem tartalmaz. Ahol egy fogalom a játék világán belül és a szoftver architektúrájában is értelmezhető, a definíció a projektbeli jelentést adja; a megjegyzés az architekturális előfordulásra utal.</p>
 
@@ -52,6 +52,7 @@
 <tr><td>Objektum</td><td>Egy osztály konkrét példánya, saját aktuális állapottal.</td></tr>
 <tr><td>Attribútum</td><td>Egy osztály vagy objektum tárolt tulajdonsága.</td></tr>
 <tr><td>Operáció</td><td>Egy osztály által biztosított művelet, amely az objektum állapotát vagy más elemekkel való együttműködését kezelheti.</td></tr>
+<tr><td>Metódus</td><td>Egy operáció konkrét megvalósítása; az osztályleírásban az operáció neve, paraméterei és visszatérési értéke szerepel.</td></tr>
 <tr><td>Asszociáció</td><td>Két osztály példányai közötti szerkezeti kapcsolat.</td></tr>
 <tr><td>Számosság (multiplicitás)</td><td>Az osztálykapcsolat egy végén megengedett példányok száma, például 1 vagy 0..*.</td></tr>
 <tr><td>Aggregáció</td><td>Gyenge egész–rész kapcsolat, ahol a rész önállóan is létezhet.</td></tr>
@@ -67,6 +68,7 @@
 <tr><td>Statikus modell</td><td>Az osztályok és kapcsolataik szerkezetét leíró modell.</td></tr>
 <tr><td>Dinamikus modell</td><td>Az állapotváltozásokat és a komponensek közötti együttműködéseket leíró modell.</td></tr>
 <tr><td>Funkcionális modell</td><td>A rendszer műveleteit, bemeneteit, kimeneteit és folyamatait leíró modell.</td></tr>
+<tr><td>Mileff-formátumú osztályleírás</td><td>Az oktatói analízismodell-minta szerinti osztályleírás, amely egy szöveges leírásból, egy attribútumtáblázatból és egy metódustáblázatból áll; az analízis modell a nyolc kiemelt osztályt ilyen formában mutatja be.</td></tr>
 </table>
 
 <h2>2. Játékdomén és játékmenet fogalmak</h2>
@@ -76,6 +78,7 @@
 <tr><td>Játék</td><td>A Visszhang (Echo) munkacímű, tervezett egyjátékos túlélőhorror.</td></tr>
 <tr><td>Játékos</td><td>A végfelhasználó, aki a szerelőt irányítja.</td></tr>
 <tr><td>Játékfolyamat</td><td>A játék életciklusát vezérlő elemzési osztály: elindítja, szünetelteti és lezárja a játékfolyamatot, és felügyeli az állapotváltásokat.</td></tr>
+<tr><td>Játékfázis</td><td>A játék életciklusának egyik állapota: főmenü, futó játék, szünet, lezárt.</td></tr>
 <tr><td>Játékállapot</td><td>A mindenkori játékmenet összefüggő pillanatképe: a pálya, a szereplők, a feladatok és a történeti előrehaladás közös kontextusa.</td></tr>
 <tr><td>Játékoskarakter</td><td>Az űrállomáson rekedt, a játékos által irányított szerelő; mozgása, észlelhetősége, rejtőzködése és életereje határozza meg a túlélési helyzetet.</td></tr>
 <tr><td>Lény</td><td>Az űrállomáson a karaktert fenyegető ellenfél; csak szabályos navigációs és észlelési információk alapján mozoghat és támadhat.</td></tr>
@@ -104,7 +107,14 @@
 <tr><td>Döntés</td><td>A történet szempontjából jelentős játékosválasztás és annak következménye; a befejezések egyik bemenete.</td></tr>
 <tr><td>Döntési pont</td><td>A történetben vagy feladatban választást igénylő helyzet, amely befolyásolhatja a lezárást.</td></tr>
 <tr><td>Befejezés</td><td>A játék záróállapotának egyik megkülönböztethető ága, amelynek feltételeit a feladatok és a döntések határozzák meg.</td></tr>
-<tr><td>HUD</td><td>Heads-Up Display; a játék során megjelenő, lényeges állapotokat és célokat jelző felület.</td></tr>
+<tr><td>HUD</td><td>Heads-Up Display; a játék során megjelenő, lényeges állapotokat és célokat jelző felület. A HUD a játékképernyő része, és nem takarhatja el a játék lényeges részeit.</td></tr>
+<tr><td>Játékképernyő</td><td>A játékmenet alatt látható képernyő, amely a 3D világképet és a minimális HUD-ot tartalmazza.</td></tr>
+<tr><td>Főmenü</td><td>A játék indítása után megjelenő képernyő, amely az új játék, a folytatás, a beállítások és a kilépés lehetőségét kínálja.</td></tr>
+<tr><td>Szünetmenü</td><td>A játék felfüggesztett állapotában megjelenő menü; a szünet alatt a szimulált idő és az MI-döntések nem haladnak előre.</td></tr>
+<tr><td>Készlet- és naplóképernyő</td><td>A készlet tételeit, a kiválasztott tárgy részleteit és az aktív feladatokat megjelenítő képernyő.</td></tr>
+<tr><td>Mentés/betöltés képernyő</td><td>A rendelkezésre álló mentések listáját és a kiválasztott mentés részleteit megjelenítő képernyő.</td></tr>
+<tr><td>Képernyőterv (wireframe)</td><td>A felület elrendezését bemutató sematikus terv, amely megmutatja a képernyő elemeit és azok helyét.</td></tr>
+<tr><td>Képernyőállapot</td><td>A felület egyik megkülönböztethető állapota: főmenü, játékmenet, szünet, készlet és napló, mentés és betöltés, beállítások, befejezés vagy halál.</td></tr>
 <tr><td>Térbeli hang</td><td>A hangforrás térbeli irányát és távolságát érzékeltető hangmegjelenítés.</td></tr>
 <tr><td>Vizuális hangjelzés</td><td>Fontos hanginformáció megértését segítő felirat vagy képi visszajelzés.</td></tr>
 <tr><td>Hangmegjelenítés</td><td>A játékvilág eseményeihez és hangforrásaihoz kapcsolódó térbeli hangvisszajelzést előállító objektum; figyelembe veszi a hangerő- és akadálymentesítési beállításokat.</td></tr>
@@ -131,7 +141,7 @@
 <tr><td>Viselkedésállapot</td><td>A LényMI olyan állapota, amely meghatározza a lény aktuális cselekvési mintáját: járőrözés, gyanakvás, üldözés vagy nyomvesztés.</td></tr>
 <tr><td>Járőrözés</td><td>A LényMI olyan viselkedésállapota, amelyben a lény előre meghatározott útvonalon vagy véletlenszerűen mozog, és észlelési eseményekre vár.</td></tr>
 <tr><td>Nyomvesztés</td><td>A LényMI olyan viselkedésállapota, amelyben a lény elvesztette a játékos nyomát, és fokozatosan visszatér a járőrözéshez.</td></tr>
-<tr><td>Gyanúszint</td><td>A LényMI belső értéke, amely azt fejezi ki, mennyire valószínű, hogy a játékos a közelben van; az észlelési események erőssége és típusa alapján frissül.</td></tr>
+<tr><td>Gyanúszint</td><td>A LényMI belső értéke, amely azt fejezi ki, mennyire erős a lény belső észlelési bizonyossága a játékos jelenlétéről; az észlelési események erőssége és típusa alapján frissül.</td></tr>
 <tr><td>Feszültségkezelés</td><td>A rendező-MI által végzett, események intenzitását és pihenőszakaszait összehangoló szabályozás.</td></tr>
 <tr><td>Információs korlát</td><td>A lény-MI számára csak szabályosan megfigyelhető játékvilág-adatok használatát biztosító megkötés; a rendező-MI nem adhat át közvetlen, nem észlelt játékospozíciót.</td></tr>
 </table>
@@ -167,14 +177,19 @@
 <tr><td>Relációs adatmodell</td><td>Az adatokat egymáshoz kulcsokkal kapcsolódó táblákban elrendező adatmodell.</td></tr>
 <tr><td>Elsődleges kulcs (PK)</td><td>Egy táblában minden rekordot egyedileg azonosító mező vagy mezők együttese.</td></tr>
 <tr><td>Idegen kulcs (FK)</td><td>Egy másik tábla rekordjára hivatkozó mező, amely a kapcsolatot és az adatintegritást segíti.</td></tr>
-<tr><td>SQLite</td><td>Beágyazott relációs adatbázis-kezelő, amely külön kiszolgáló nélkül működik; a rendszertervben a helyi perzisztencia megoldása.</td></tr>
+<tr><td>SQLite</td><td>Beágyazott relációs adatbázis-kezelő, amely külön kiszolgáló nélkül működik; a rendszertervben a dinamikus állapot helyi perzisztencia-megoldása.</td></tr>
 <tr><td>SQL</td><td>Structured Query Language; relációs adatbázisok kezelésére használt lekérdezőnyelv.</td></tr>
 <tr><td>Repository (adattár-osztály)</td><td>Az adatbázishoz kapcsolódó olvasási és írási műveleteket elkülönítő alkalmazáskomponens.</td></tr>
+<tr><td>Statikus tartalom</td><td>A világ felépítését leíró, a játékos előrehaladásától független adat: pályák, területek, interakciós elemek, feladat- és tárgysablonok, hangadatok.</td></tr>
+<tr><td>Dinamikus állapot</td><td>A játékos futás közbeni helyzete: karakter, készlet, feladatok, MI-állapotok, feszültségprofil; ezt rögzíti a mentési pillanatkép.</td></tr>
+<tr><td>Pályadefiníció</td><td>A pálya statikus tartalmát leíró, verziózott erőforrás: területek, átjárók, interakciós objektumok, feladat- és tárgysablonok, spawn pontok és erőforrás-hivatkozások.</td></tr>
+<tr><td>Scene (pályaazonosító)</td><td>A pályadefiníció egyedi azonosítója, amelyre a mentési pillanatkép hivatkozik. Betöltéskor a rendszer a scene_id alapján tölti be a pályadefiníciót, majd ráépíti a dinamikus állapotot.</td></tr>
+<tr><td>Spawn pont</td><td>A karakter, a lény vagy egy interakciós elem kezdőpozíciója a pályán.</td></tr>
 <tr><td>SaveService</td><td>Az alkalmazási szintű mentési folyamatot koordináló szolgáltatás; a MentésKezelő fogalmi osztály megvalósítója.</td></tr>
 <tr><td>SaveRepository</td><td>A mentési metaadat és pillanatkép tárolásáért és lekérdezéséért felelős technikai osztály.</td></tr>
 <tr><td>SnapshotCodec</td><td>A világállapot és a szerializált payload közötti átalakítást, valamint a tartalom ellenőrzését végző komponens.</td></tr>
 <tr><td>SchemaMigrator</td><td>Az adatbázisséma és a pillanatkép-verziók követéséért felelős technikai osztály; ismeretlen újabb verzió esetén az olvasást adatvesztés nélkül megtagadja.</td></tr>
-<tr><td>Mentési pillanatkép</td><td>Egy meghatározott időpillanat összehangolt, később visszaállítható játékállapot-adategyüttese.</td></tr>
+<tr><td>Mentési pillanatkép</td><td>Egy meghatározott időpillanat összehangolt, később visszaállítható dinamikus állapot-adategyüttese, amely a pályadefinícióra scene_id hivatkozással épül rá.</td></tr>
 <tr><td>MentésKezelő</td><td>A játékállapot tartós pillanatképének létrehozását, ellenőrzését és visszaállítását koordináló fogalmi osztály.</td></tr>
 <tr><td>MentésAdat</td><td>Egy mentési helyhez tartozó önálló, időbélyegzett és verziózott játékmenet-pillanatkép; nem élő hivatkozás az aktuális objektumokra.</td></tr>
 <tr><td>Mentési hely (slot)</td><td>A felületen megjelenő, a játékos által azonosítható mentési bejegyzés, amely egy vagy több pillanatképet tartalmazhat.</td></tr>

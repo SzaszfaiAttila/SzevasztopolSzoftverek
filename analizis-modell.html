@@ -1,4 +1,4 @@
-1<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="hu">
 <head>
 <meta charset="UTF-8">
@@ -21,7 +21,7 @@
 <h2>Verziótörténet</h2>
 <table>
 <tr><th>Verzió</th><th>Leírás</th><th>Szerző</th></tr>
-<tr><td>1.0</td><td>Analízis modell: kezdeti osztálydiagram, alrendszerfelosztás, hét alrendszer statikus, dinamikus és funkcionális modellje, operációazonosítás, osztálydiagramok és osztálylisták.</td><td>Szevasztopol Szoftverek</td></tr>
+<tr><td>1.0</td><td>Analízis modell: kezdeti osztálydiagram, alrendszerfelosztás, hét alrendszer statikus, dinamikus és funkcionális modellje, Mileff-formátumú osztálytáblák kiemelt osztályokhoz, osztálydiagramok és osztálylisták.</td><td>Szevasztopol Szoftverek</td></tr>
 </table>
 
 <h2>Tartalomjegyzék</h2>
@@ -113,11 +113,13 @@
 
 <p>A játékos egy űrállomáson rekedt szerelőt irányít. Felfedezés, feladatok, rejtőzködés, készletkezelés és történeti döntések mentén jut tovább. A <strong>lény-MI</strong> szabályos érzékelésre támaszkodik, míg a <strong>rendező-MI</strong> a játékeseményekből becsült feszültséget szabályozza. A két MI nem oszthat meg rejtett vagy igazolatlan játékospozíciót.</p>
 
-<p>A modell az SRS FR-01–FR-39 követelményeire és UC-01–UC-16 használati eseteire, továbbá a felhasználói kézikönyvre, a szótárra, a vízióra és a projekttervre épül. A fejezetszerkezet az oktatói analízismodell-minta sorrendjét és osztálylista-formátumát követi.</p>
+<p>A modell az SRS FR-01–FR-39 követelményeire és UC-01–UC-16 használati eseteire, továbbá a felhasználói kézikönyvre, a szótárra, a vízióra és a projekttervre épül. A fejezetszerkezet az oktatói analízismodell-minta sorrendjét és osztálylista-formátumát követi, az osztályok leírása pedig a Mileff-féle formátumban, attribútum- és metódustáblázatokkal történik.</p>
 
 <p><strong>Hatókör:</strong> a tervezett játék logikai modellje. Nem cél a végleges motor, adatbázis, programnyelv, UI-keretrendszer vagy fizikai fájlformátum kijelölése. Az itt szereplő típusok és operációk analízisszintű jelölések; a pontos interfészek a későbbi rendszer- és objektumtervezés során rögzíthetők.</p>
 
 <p><strong>Elemzési szabályok:</strong> a szünet megállítja a szimulált időt és az MI-döntéseket (FR-03); a rejtekhely nem garantál észrevétlenséget (FR-05); zárt útvonal feltétel nélkül nem nyílik (FR-09); a lény nem kap igazolatlan koordinátát és nem teleportál (FR-17, FR-20, FR-24); a mentés a releváns állapot egészét őrzi (FR-32). A „feszültség” játékeseményekből becsült belső mutató, nem élettani mérés.</p>
+
+<p><strong>Az osztályleírások formátuma:</strong> a jelen dokumentumban nyolc kiemelt osztály teljes leírása Mileff-formátumban történik: a leírás szöveges fejezetből, egy attribútumtáblázatból és egy metódustáblázatból áll. A többi osztály a 2.2 fejezetben rövid szöveges leírással szerepel.</p>
 
 <h2 id="kezdeti">2. Kezdeti osztálydiagram</h2>
 
@@ -125,56 +127,113 @@
 
 <h3 id="osztalydiagram">2.1 Osztálydiagram</h3>
 
-<p>Az alábbi felsorolás a kezdeti osztálydiagram fő elemeit és asszociációit mutatja, alrendszerek szerint csoportosítva.</p>
+<figure>
+<svg viewBox="0 0 1420 610" font-family="Arial,sans-serif" xmlns="http://www.w3.org/2000/svg">
+<style>
+.c1{fill:#dbeafe;stroke:#333;stroke-width:1}
+.c2{fill:#e1f3e8;stroke:#333;stroke-width:1}
+.c3{fill:#fff0d6;stroke:#333;stroke-width:1}
+.c4{fill:#fce4e4;stroke:#333;stroke-width:1}
+.c5{fill:#ece6fb;stroke:#333;stroke-width:1}
+.c6{fill:#e5edf7;stroke:#333;stroke-width:1}
+.c7{fill:#e2f2f1;stroke:#333;stroke-width:1}
+.l{stroke:#999;stroke-width:1;fill:none}
+</style>
 
-<pre>
-Játékfolyamat 1 -- 1 Játékállapot
-Játékfolyamat 1 -- 1 Játékoskarakter
-Játékállapot 1 -- 1 Űrállomás
-Játékállapot 1 -- 1 Lény
-Játékállapot 1 -- 1 RendezőMI
-Játékállapot 1 -- 1 Napló
-Játékoskarakter 1 -- 1 Készlet
-Játékoskarakter 0..1 -- 1 Terület
-Játékoskarakter 1 -- 0..1 Rejtekhely
+<text x="710" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#111">Kezdeti osztálydiagram – teljes rendszer</text>
 
-Űrállomás 1 -- 2..* Terület
-Terület 2 -- 0..* Átjáró
-Terület 1 -- 0..* InterakciósObjektum
-Rejtekhely --|> InterakciósObjektum
-Feladat 1 -- 1..* TeljesítésiFeltétel
-Átjáró 0..* -- 0..* TeljesítésiFeltétel
+<rect x="20" y="40" width="180" height="50" class="c1"/><text x="110" y="70" text-anchor="middle" font-size="11" fill="#111">Játékfolyamat</text>
+<rect x="220" y="40" width="180" height="50" class="c1"/><text x="310" y="70" text-anchor="middle" font-size="11" fill="#111">Játékállapot</text>
+<rect x="420" y="40" width="180" height="50" class="c1"/><text x="510" y="70" text-anchor="middle" font-size="11" fill="#111">Játékoskarakter</text>
+<rect x="620" y="40" width="180" height="50" class="c2"/><text x="710" y="70" text-anchor="middle" font-size="11" fill="#111">Űrállomás</text>
+<rect x="820" y="40" width="180" height="50" class="c2"/><text x="910" y="70" text-anchor="middle" font-size="11" fill="#111">Terület</text>
+<rect x="1020" y="40" width="180" height="50" class="c3"/><text x="1110" y="70" text-anchor="middle" font-size="11" fill="#111">Készlet</text>
+<rect x="1220" y="40" width="180" height="50" class="c4"/><text x="1310" y="70" text-anchor="middle" font-size="11" fill="#111">Lény</text>
 
-Készlet 1 -- 0..* Készlettétel
-Készlettétel 0..* -- 1 Tárgy
-Fogyóeszköz --|> Tárgy
-FigyelemelterelőEszköz --|> Tárgy
-Csapda --|> Tárgy
+<rect x="20" y="130" width="180" height="50" class="c4"/><text x="110" y="160" text-anchor="middle" font-size="11" fill="#111">LényMI</text>
+<rect x="220" y="130" width="180" height="50" class="c4"/><text x="310" y="160" text-anchor="middle" font-size="11" fill="#111">ÉszlelésiEsemény</text>
+<rect x="420" y="130" width="180" height="50" class="c5"/><text x="510" y="160" text-anchor="middle" font-size="11" fill="#111">RendezőMI</text>
+<rect x="620" y="130" width="180" height="50" class="c5"/><text x="710" y="160" text-anchor="middle" font-size="11" fill="#111">FeszültségProfil</text>
+<rect x="820" y="130" width="180" height="50" class="c5"/><text x="910" y="160" text-anchor="middle" font-size="11" fill="#111">RendezőiEsemény</text>
+<rect x="1020" y="130" width="180" height="50" class="c2"/><text x="1110" y="160" text-anchor="middle" font-size="11" fill="#111">Átjáró</text>
+<rect x="1220" y="130" width="180" height="50" class="c2"/><text x="1310" y="160" text-anchor="middle" font-size="11" fill="#111">InterakciósObjektum</text>
 
-Lény 1 -- 1 LényMI
-LényMI 1 -- 0..* ÉszlelésiEsemény
+<rect x="20" y="220" width="180" height="50" class="c2"/><text x="110" y="250" text-anchor="middle" font-size="11" fill="#111">Rejtekhely</text>
+<rect x="220" y="220" width="180" height="50" class="c2"/><text x="310" y="250" text-anchor="middle" font-size="11" fill="#111">Feladat</text>
+<rect x="420" y="220" width="180" height="50" class="c2"/><text x="510" y="250" text-anchor="middle" font-size="11" fill="#111">TeljesítésiFeltétel</text>
+<rect x="620" y="220" width="180" height="50" class="c3"/><text x="710" y="250" text-anchor="middle" font-size="11" fill="#111">Készlettétel</text>
+<rect x="820" y="220" width="180" height="50" class="c3"/><text x="910" y="250" text-anchor="middle" font-size="11" fill="#111">Tárgy</text>
+<rect x="1020" y="220" width="180" height="50" class="c3"/><text x="1110" y="250" text-anchor="middle" font-size="11" fill="#111">Fogyóeszköz</text>
+<rect x="1220" y="220" width="180" height="50" class="c3"/><text x="1310" y="250" text-anchor="middle" font-size="11" fill="#111">FigyelemelterelőEszköz</text>
 
-RendezőMI 1 -- 1 FeszültségProfil
-RendezőMI 1 -- 0..* RendezőiEsemény
-RendezőMI 1 -- 1 LényMI
+<rect x="20" y="310" width="180" height="50" class="c3"/><text x="110" y="340" text-anchor="middle" font-size="11" fill="#111">Csapda</text>
+<rect x="220" y="310" width="180" height="50" class="c6"/><text x="310" y="340" text-anchor="middle" font-size="11" fill="#111">Napló</text>
+<rect x="420" y="310" width="180" height="50" class="c6"/><text x="510" y="340" text-anchor="middle" font-size="11" fill="#111">Naplóbejegyzés</text>
+<rect x="620" y="310" width="180" height="50" class="c6"/><text x="710" y="340" text-anchor="middle" font-size="11" fill="#111">Döntés</text>
+<rect x="820" y="310" width="180" height="50" class="c6"/><text x="910" y="340" text-anchor="middle" font-size="11" fill="#111">Befejezés</text>
+<rect x="1020" y="310" width="180" height="50" class="c7"/><text x="1110" y="340" text-anchor="middle" font-size="11" fill="#111">FelhasználóiFelület</text>
+<rect x="1220" y="310" width="180" height="50" class="c7"/><text x="1310" y="340" text-anchor="middle" font-size="11" fill="#111">Beállítások</text>
 
-Napló 1 -- 0..* Naplóbejegyzés
-Döntés 0..* -- 0..* Befejezés
+<rect x="20" y="400" width="180" height="50" class="c7"/><text x="110" y="430" text-anchor="middle" font-size="11" fill="#111">Hangmegjelenítés</text>
+<rect x="220" y="400" width="180" height="50" class="c7"/><text x="310" y="430" text-anchor="middle" font-size="11" fill="#111">MentésKezelő</text>
+<rect x="420" y="400" width="180" height="50" class="c7"/><text x="510" y="430" text-anchor="middle" font-size="11" fill="#111">MentésAdat</text>
 
-FelhasználóiFelület 1 -- 1 Játékfolyamat
-FelhasználóiFelület 1 -- 1 Beállítások
-FelhasználóiFelület 1 -- 1 Hangmegjelenítés
-MentésKezelő 1 -- 0..* MentésAdat
-MentésKezelő 1 -- 1 Játékállapot
-</pre>
+<line x1="200" y1="65" x2="220" y2="65" class="l"/>
+<line x1="620" y1="65" x2="820" y2="65" class="l"/>
+<line x1="800" y1="65" x2="820" y2="65" class="l"/>
+<line x1="600" y1="65" x2="1020" y2="65" class="l"/>
+<line x1="310" y1="90" x2="1310" y2="90" class="l"/>
+<line x1="310" y1="90" x2="510" y2="130" class="l"/>
+<line x1="910" y1="90" x2="1110" y2="130" class="l"/>
+<line x1="910" y1="90" x2="1310" y2="130" class="l"/>
+<line x1="1310" y1="90" x2="110" y2="130" class="l"/>
+<line x1="200" y1="155" x2="220" y2="155" class="l"/>
+<line x1="600" y1="155" x2="620" y2="155" class="l"/>
+<line x1="600" y1="155" x2="820" y2="155" class="l"/>
+<line x1="510" y1="130" x2="110" y2="130" class="l"/>
+<line x1="1110" y1="90" x2="710" y2="220" class="l"/>
+<line x1="800" y1="245" x2="820" y2="245" class="l"/>
+<line x1="1020" y1="245" x2="1000" y2="245" class="l"/>
+<line x1="1220" y1="245" x2="1000" y2="245" class="l"/>
+<line x1="200" y1="245" x2="820" y2="245" class="l"/>
+<line x1="400" y1="335" x2="420" y2="335" class="l"/>
+<line x1="800" y1="335" x2="820" y2="335" class="l"/>
+<line x1="1020" y1="335" x2="200" y2="90" class="l"/>
+<line x1="1200" y1="335" x2="1220" y2="335" class="l"/>
+<line x1="1110" y1="360" x2="200" y2="400" class="l"/>
+<line x1="400" y1="425" x2="420" y2="425" class="l"/>
+<line x1="310" y1="400" x2="310" y2="90" class="l"/>
+
+<text x="710" y="510" text-anchor="middle" font-size="13" font-weight="bold" fill="#111">Jelmagyarázat – alrendszerek színei</text>
+<rect x="120" y="530" width="18" height="14" fill="#dbeafe" stroke="#333"/>
+<text x="145" y="542" text-anchor="start" font-size="11" fill="#111">Játékfolyamat és karakter</text>
+<rect x="360" y="530" width="18" height="14" fill="#e1f3e8" stroke="#333"/>
+<text x="385" y="542" text-anchor="start" font-size="11" fill="#111">Állomástér és feladatok</text>
+<rect x="600" y="530" width="18" height="14" fill="#fff0d6" stroke="#333"/>
+<text x="625" y="542" text-anchor="start" font-size="11" fill="#111">Készlet és eszközök</text>
+<rect x="840" y="530" width="18" height="14" fill="#fce4e4" stroke="#333"/>
+<text x="865" y="542" text-anchor="start" font-size="11" fill="#111">Lény-MI és észlelés</text>
+<rect x="120" y="560" width="18" height="14" fill="#ece6fb" stroke="#333"/>
+<text x="145" y="572" text-anchor="start" font-size="11" fill="#111">Rendező-MI és feszültség</text>
+<rect x="360" y="560" width="18" height="14" fill="#e5edf7" stroke="#333"/>
+<text x="385" y="572" text-anchor="start" font-size="11" fill="#111">Történet, napló és befejezések</text>
+<rect x="640" y="560" width="18" height="14" fill="#e2f2f1" stroke="#333"/>
+<text x="665" y="572" text-anchor="start" font-size="11" fill="#111">Felület, beállítások és mentés</text>
+</svg>
+<figcaption>1. ábra – Kezdeti, teljes rendszert átfogó osztálydiagram. A színek az alrendszereket jelölik; a vonalak a fő asszociációkat mutatják.</figcaption>
+</figure>
+
+<p class="note">A diagram a 31 analízisosztályt mutatja, alrendszer szerinti színezéssel. A teljes kapcsolatrendszert az egyes alrendszerek fejezetei részletezik, a diagramon csak a fő összefüggések jelennek meg. Egy ekkora osztályszámnál a kézi szerkesztésű ábra szükségszerűen sűrű; a részletes, olvasható kapcsolatokat a 3.5, 4.5, 5.5, 6.5, 7.5, 8.5 és 9.5 alfejezetek tartalmazzák alrendszerenként.</p>
 
 <h3 id="osztalyok">2.2 Osztályok felsorolása</h3>
+
+<p>Az alábbi felsorolás a kezdeti osztálydiagram osztályait mutatja be röviden. A részletes, Mileff-formátumú osztályleírásokat a 3.6, 4.6, 5.6, 6.6, 7.6, 8.6 és 9.6 fejezetek tartalmazzák.</p>
 
 <p><strong>Játékfolyamat</strong><br>
 A játék életciklusát vezérlő elemzési osztály; elindítja, szünetelteti és lezárja a játékfolyamatot, és egységesen felügyeli az állapotváltásokat.</p>
 
 <p><strong>Játékállapot</strong><br>
-A mindenkori játékmenet összefüggő pillanatképe: a pálya, szereplők, feladatok és történeti előrehaladás közös kontextusa.</p>
+A mindenkori játékmenet összefüggő pillanatképe: a pálya, a szereplők, a feladatok és a történeti előrehaladás közös kontextusa.</p>
 
 <p><strong>Játékoskarakter</strong><br>
 A játékos által vezérelt, az űrállomáson rekedt szerelő; mozgása, észlelhetősége, rejtőzködése és életereje meghatározza a túlélési helyzetet.</p>
@@ -192,7 +251,7 @@ Két terület közti fizikai vagy logikai összeköttetés, amely csak teljesül
 Az állomás olyan környezeti eleme, amellyel a játékos adott távolságon és állapoton belül interakcióba léphet.</p>
 
 <p><strong>Rejtekhely</strong><br>
-Az interakciós objektum speciális fajtája, amely a karakter rejtőzködését segíti, de a lény érzékelését nem kapcsolja ki.</p>
+Az interakciós objektum speciális fajtája, amely a karakter rejtőzködését segíti, de a lény észlelését nem kapcsolja ki.</p>
 
 <p><strong>Feladat</strong><br>
 A továbbjutáshoz kapcsolódó cél; szükséges teljesítési feltételeket és a feladat előrehaladását tartalmazza.</p>
@@ -267,52 +326,16 @@ Egy mentési helyhez tartozó önálló, időbélyegzett és verziózott játék
 
 <p>A rendszert a felelősségek és az együttműködési határok alapján hét funkcionális alrendszerre bontjuk. Ez logikai felosztás: egy alrendszer nem feltétlenül azonos egy végleges futásidejű komponenssel.</p>
 
-<pre>
-Játékfolyamat és karakter  --- világműveletek --->  Állomástér és feladatok
-Játékfolyamat és karakter  --- készletműveletek --> Készlet és eszközök
-Játékfolyamat és karakter  --- előrehaladás ---->  Történet, napló és befejezések
-Készlet és eszközök        --- zajjelek -------->  Lény-MI és észlelés
-Lény-MI és észlelés        --- terület, útvonal -> Állomástér és feladatok
-Rendező-MI és feszültség   --- környezeti esemény -> Állomástér és feladatok
-Rendező-MI és feszültség   --- csak szabályos aktivitás --> Lény-MI és észlelés
-Felület, beállítások és mentés --- menüparancsok, mentési állapot --> Játékfolyamat és karakter
-Felület, beállítások és mentés --- napló, lezárás ---> Történet, napló és befejezések
-</pre>
-
-<h4>2.3.1 Játékfolyamat és karakter alrendszer</h4>
-<p>A játék elindítását, szüneteltetését, a játékmenet állapotát és a szerelő karakterének működését kezeli. A többi alrendszer ezzel a koherens játékállapottal dolgozik.</p>
-<p><strong>Osztályok:</strong> Játékfolyamat, Játékállapot, Játékoskarakter.</p>
-<p><strong>Fő követelmények és használati esetek:</strong> FR-01–07, UC-01–03.</p>
-
-<h4>2.3.2 Állomástér és feladatok alrendszer</h4>
-<p>Az űrállomás logikai területeit, átjáróit, használható objektumait, rejtekhelyeit és a továbbjutás feltételeit képviseli.</p>
-<p><strong>Osztályok:</strong> Űrállomás, Terület, Átjáró, InterakciósObjektum, Rejtekhely, Feladat, TeljesítésiFeltétel.</p>
-<p><strong>Fő követelmények és használati esetek:</strong> FR-06, FR-08–10, UC-02–03, UC-07.</p>
-
-<h4>2.3.3 Készlet és eszközök alrendszer</h4>
-<p>A begyűjthető tárgyak, készlettételek, fogyóeszközök, figyelemelterelők és csapdák szabályait tartalmazza.</p>
-<p><strong>Osztályok:</strong> Készlet, Készlettétel, Tárgy, Fogyóeszköz, FigyelemelterelőEszköz, Csapda.</p>
-<p><strong>Fő követelmények és használati esetek:</strong> FR-11–15, UC-04–06.</p>
-
-<h4>2.3.4 Lény-MI és észlelés alrendszer</h4>
-<p>A fenyegető lény szabályos érzékelésből származó döntéseit, mozgását, viselkedésállapotát és a támadás feltételeit foglalja össze.</p>
-<p><strong>Osztályok:</strong> Lény, LényMI, ÉszlelésiEsemény.</p>
-<p><strong>Fő követelmények és használati esetek:</strong> FR-16–21, UC-11–13.</p>
-
-<h4>2.3.5 Rendező-MI és feszültség alrendszer</h4>
-<p>A játékeseményekből következtetett feszültség becslését és a játékvilág szabályait tiszteletben tartó eseményütemezést végzi.</p>
-<p><strong>Osztályok:</strong> RendezőMI, FeszültségProfil, RendezőiEsemény.</p>
-<p><strong>Fő követelmények és használati esetek:</strong> FR-22–27, UC-14–16.</p>
-
-<h4>2.3.6 Történet, napló és befejezések alrendszer</h4>
-<p>A felfedezett információkat, a játékos jelentős döntéseit és a feltételektől függő lezárásokat kezeli.</p>
-<p><strong>Osztályok:</strong> Napló, Naplóbejegyzés, Döntés, Befejezés.</p>
-<p><strong>Fő követelmények és használati esetek:</strong> FR-28–31, UC-09.</p>
-
-<h4>2.3.7 Felület, beállítások és mentés alrendszer</h4>
-<p>Az alapvető felhasználói visszajelzéseket, konfigurációt, a teljes játékmenet perzisztens pillanatképét, mentést és hibakezelést támogatja.</p>
-<p><strong>Osztályok:</strong> FelhasználóiFelület, Beállítások, Hangmegjelenítés, MentésKezelő, MentésAdat.</p>
-<p><strong>Fő követelmények és használati esetek:</strong> FR-01, FR-03, FR-15, FR-32–39, UC-01, UC-08, UC-10.</p>
+<table>
+<tr><th>Alrendszer</th><th>Osztályok</th><th>Felelősség</th></tr>
+<tr><td>Játékfolyamat és karakter</td><td>Játékfolyamat, Játékállapot, Játékoskarakter</td><td>A játék életciklusának vezérlése és a szerelő karakter működése.</td></tr>
+<tr><td>Állomástér és feladatok</td><td>Űrállomás, Terület, Átjáró, InterakciósObjektum, Rejtekhely, Feladat, TeljesítésiFeltétel</td><td>Az állomás topológiája, interakciós elemei, rejtekhelyei és a továbbjutás feltételei.</td></tr>
+<tr><td>Készlet és eszközök</td><td>Készlet, Készlettétel, Tárgy, Fogyóeszköz, FigyelemelterelőEszköz, Csapda</td><td>A tárgyak, azok mennyiségei és felhasználási szabályai.</td></tr>
+<tr><td>Lény-MI és észlelés</td><td>Lény, LényMI, ÉszlelésiEsemény</td><td>Az ellenfél érzékelése és döntési logikája.</td></tr>
+<tr><td>Rendező-MI és feszültség</td><td>RendezőMI, FeszültségProfil, RendezőiEsemény</td><td>A feszültség becslése és a környezeti események ütemezése.</td></tr>
+<tr><td>Történet, napló és befejezések</td><td>Napló, Naplóbejegyzés, Döntés, Befejezés</td><td>A történeti információk, a döntések és a lezárások kezelése.</td></tr>
+<tr><td>Felület, beállítások és mentés</td><td>FelhasználóiFelület, Beállítások, Hangmegjelenítés, MentésKezelő, MentésAdat</td><td>A felhasználói felület, a konfiguráció, a hang, a mentés és a betöltés.</td></tr>
+</table>
 
 <h2 id="jatekfolyamat">3. Játékfolyamat és karakter alrendszer modellje</h2>
 
@@ -325,6 +348,42 @@ Felület, beállítások és mentés --- napló, lezárás ---> Történet, napl
 <h4>3.1.1 Kapcsolatok pontosítása</h4>
 
 <p>A Játékfolyamat az alkalmazási életciklus határa, nem tartalmazza egyetlen másik alrendszer szabályait sem. A Játékállapot az egységes, menthető tartományi állapot, míg a Játékoskarakter ennek egy szereplője. A felület és a mentés csak együttműködő; nem módosítja önkényesen az MI állapotait.</p>
+
+<figure>
+<svg viewBox="0 0 760 360" font-family="Arial,sans-serif" xmlns="http://www.w3.org/2000/svg">
+<text x="380" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#111">Játékfolyamat és karakter alrendszer – osztálydiagram</text>
+
+<rect x="260" y="60" width="160" height="46" fill="#dbeafe" stroke="#333"/>
+<text x="340" y="88" text-anchor="middle" font-size="11" fill="#111">Játékfolyamat</text>
+
+<rect x="460" y="60" width="160" height="46" fill="#dbeafe" stroke="#333"/>
+<text x="540" y="88" text-anchor="middle" font-size="11" fill="#111">Játékállapot</text>
+
+<rect x="360" y="180" width="160" height="46" fill="#dbeafe" stroke="#333"/>
+<text x="440" y="208" text-anchor="middle" font-size="11" fill="#111">Játékoskarakter</text>
+
+<rect x="20" y="60" width="170" height="46" fill="#f4f4f4" stroke="#888" stroke-dasharray="4,3"/>
+<text x="105" y="88" text-anchor="middle" font-size="11" font-style="italic" fill="#555">FelhasználóiFelület</text>
+
+<rect x="660" y="60" width="90" height="46" fill="#f4f4f4" stroke="#888" stroke-dasharray="4,3"/>
+<text x="705" y="88" text-anchor="middle" font-size="11" font-style="italic" fill="#555">MentésKezelő</text>
+
+<rect x="200" y="290" width="130" height="46" fill="#f4f4f4" stroke="#888" stroke-dasharray="4,3"/>
+<text x="265" y="318" text-anchor="middle" font-size="11" font-style="italic" fill="#555">Készlet</text>
+
+<rect x="500" y="290" width="130" height="46" fill="#f4f4f4" stroke="#888" stroke-dasharray="4,3"/>
+<text x="565" y="318" text-anchor="middle" font-size="11" font-style="italic" fill="#555">Terület</text>
+
+<line x1="190" y1="83" x2="260" y2="83" stroke="#888" stroke-dasharray="4,3"/>
+<line x1="420" y1="83" x2="460" y2="83" stroke="#666"/>
+<line x1="620" y1="83" x2="660" y2="83" stroke="#888" stroke-dasharray="4,3"/>
+<line x1="340" y1="106" x2="400" y2="180" stroke="#666"/>
+<line x1="540" y1="106" x2="480" y2="180" stroke="#666"/>
+<line x1="400" y1="226" x2="300" y2="290" stroke="#888" stroke-dasharray="4,3"/>
+<line x1="480" y1="226" x2="540" y2="290" stroke="#888" stroke-dasharray="4,3"/>
+</svg>
+<figcaption>2. ábra – A Játékfolyamat és karakter alrendszer osztályai és külső kapcsolatai. A szaggatott keretű osztályok más alrendszerhez tartoznak.</figcaption>
+</figure>
 
 <table>
 <tr><th>Kapcsolat</th><th>Számosság</th><th>Jelleg</th><th>Elemzési indok</th></tr>
@@ -342,20 +401,27 @@ Felület, beállítások és mentés --- napló, lezárás ---> Történet, napl
 <tr><td>MentésKezelő – Játékállapot</td><td>1 : 1</td><td>pillanatkép</td><td>A mentés az élő állapot másolatát kezeli.</td></tr>
 </table>
 
-<h4>3.1.2 Attribútumok azonosítása</h4>
+<h4>3.1.2 Attribútumok és metódusok</h4>
+
+<p>Az alrendszer osztályainak attribútumait és metódusait a 3.6 fejezet Mileff-formátumú táblázatai tartalmazzák. Az itt következő szöveges kiegészítés a szimulációs idő és a játékfázis szétválasztását indokolja.</p>
 
 <p>Különválasztjuk a játékfázist a játékidőtől: szünetben a játékfázis változhat, de a játékidő és a lény döntési ciklusa nem léphet előre. A mozgásmód a zajkibocsátás és láthatóság számításának bemenete, nem egyszerű megjelenítési jelző.</p>
 
-<table>
-<tr><th>Osztály</th><th>Attribútumok</th></tr>
-<tr><td>Játékfolyamat</td><td>fázis: JátékFázis, aktívMenü: MenüTípus</td></tr>
-<tr><td>Játékállapot</td><td>játékidő: Időtartam, aktívTerületAzonosító: Azonosító</td></tr>
-<tr><td>Játékoskarakter</td><td>pozíció: Pozíció, mozgásmód: Mozgásmód, életerő: Érték, zajszint: Érték, rejtettségiSzint: Érték</td></tr>
-</table>
+<h4>3.1.3 Bázisosztályok keresése és az alrendszer interfésze</h4>
 
-<h4>3.1.3 Bázisosztályok keresése</h4>
+<p><strong>Bázisosztály-vizsgálat.</strong> A Játékoskarakter és a Lény nem kap közös ősosztályt az analízisben: eltérő felelősségük és vezérlésük miatt a pusztán közös pozíció- vagy életerőadat nem indokol külön bázisosztályt. A futó/szünetelő állapot nem leszármazás, hanem állapotdiagram szerinti életciklus. A Játékfolyamat és a Játékállapot között szintén nincs általánosítási kapcsolat: a Játékfolyamat az életciklus-gazda, a Játékállapot az állapottároló, és e két felelősség nem azonos típusú.</p>
 
-<p>A Játékoskarakter és a Lény nem kap közös ősosztályt az analízisben: eltérő felelősségük és vezérlésük miatt a pusztán közös pozíció- vagy életerőadat nem indokol külön bázisosztályt. A futó/szünetelő állapot nem leszármazás, hanem állapotdiagram szerinti életciklus.</p>
+<p><strong>Az alrendszer interfésze más alrendszerek felé.</strong> Az alrendszer három külső alrendszerrel tart kapcsolatot:</p>
+
+<ol>
+<li><strong>Felület, beállítások és mentés alrendszer felé:</strong> a Játékfolyamat fogadja a menüparancsokat (újJátékIndítása, szünetVáltása, játékLezárása), a Játékállapot pedig a MentésKezelő számára biztosítja a pillanatkép-adatokat. A felület nem módosíthatja közvetlenül a Játékállapot tartalmát; a változás minden esetben a Játékfolyamaton keresztül történik.</li>
+<li><strong>Állomástér és feladatok alrendszer felé:</strong> a Játékoskarakter az aktuális Területen tartózkodik, és a Terület biztosítja az interakciós elemek listáját, valamint a rejtekhely-információkat. Az alrendszer nem tartja nyilván a területek statikus tartalmát, az a másik alrendszer felelőssége.</li>
+<li><strong>Készlet és eszközök alrendszer felé:</strong> a Játékoskarakter egy Készletet tart fenn, amely a tárgyakat és mennyiségeiket kezeli. A készlet-kapacitás és a tárgyfelvétel szabályai a Készlet osztályban élnek, nem a Játékoskarakterben.</li>
+</ol>
+
+<p><strong>A FelhasználóiFelület mint interface-oldal.</strong> Az alrendszer a játékos számára a FelhasználóiFelület osztályon keresztül jelenik meg. Az interface-oldal szerepe, hogy a belső állapotváltozásokat a játékos számára értelmezhető visszajelzéssé alakítsa (aktuális cél, életerő, rejtettségi állapot). Az interface-oldal nem tartalmaz játékszabályt: a Játékfolyamat fázisainak megfelelő nézeteket jeleníti meg, és a bemeneti eseményeket továbbítja a Játékfolyamat felé. Az alrendszer belső osztályai (Játékfolyamat, Játékállapot, Játékoskarakter) nem függenek konkrét megjelenítési technológiától, ezért a későbbi rendszerterv és objektumterv szabadon választhat a felületi megoldások között.</p>
+
+<p><strong>Az alrendszer határai.</strong> Az alrendszerhez tartozik minden, ami a játék életciklusával és a karakter alapvető állapotával kapcsolatos. Nem tartozik ide a tárgyak részletes viselkedése (Készlet és eszközök alrendszer), a területek statikus tartalma (Állomástér alrendszer), a lény döntési logikája (Lény-MI alrendszer) és a mentés tényleges adatkezelése (MentésKezelő). Ez a határvonal teszi lehetővé, hogy az alrendszer önállóan tesztelhető legyen: a Játékfolyamat a többi alrendszer helyettesítésével is vizsgálható.</p>
 
 <h3 id="c32">3.2 Dinamikus modell</h3>
 
@@ -406,24 +472,127 @@ Lezárt -> Főmenü : vissza
 
 <h3 id="c35">3.5 Az analízis modell osztálydiagramja</h3>
 
-<pre>
-FelhasználóiFelület 1 -- 1 Játékfolyamat
-Játékfolyamat 1 -- 1 Játékállapot
-Játékfolyamat 1 -- 1 Játékoskarakter
-Játékoskarakter 1 -- 1 Készlet
-MentésKezelő 1 -- 1 Játékállapot
-</pre>
+<p>A pontosított osztálydiagram az alrendszer belső osztályait attribútumaikkal és reprezentatív operációikkal együtt mutatja. A külső osztályok csak kontextusként, névvel jelennek meg; részletes leírásuk saját alrendszerükben található.</p>
+
+<figure>
+<svg viewBox="0 0 1000 580" font-family="Arial,sans-serif" xmlns="http://www.w3.org/2000/svg">
+<text x="500" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#111">3.5 ábra – Játékfolyamat és karakter alrendszer részletes osztálydiagramja</text>
+
+<rect x="240" y="60" width="240" height="28" fill="#dbeafe" stroke="#333"/>
+<text x="360" y="79" text-anchor="middle" font-size="11" font-weight="bold" fill="#111">Játékfolyamat</text>
+<rect x="240" y="88" width="240" height="70" fill="#ffffff" stroke="#333"/>
+<text x="252" y="106" text-anchor="start" font-size="11" fill="#111">- fázis : JátékFázis</text>
+<text x="252" y="126" text-anchor="start" font-size="11" fill="#111">- aktívMenü : MenüTípus</text>
+<text x="252" y="146" text-anchor="start" font-size="11" fill="#111">- játékAzonosító : Azonosító</text>
+<rect x="240" y="158" width="240" height="90" fill="#ffffff" stroke="#333"/>
+<text x="252" y="176" text-anchor="start" font-size="11" fill="#111">+ újJátékIndítása()</text>
+<text x="252" y="196" text-anchor="start" font-size="11" fill="#111">+ szünetVáltása()</text>
+<text x="252" y="216" text-anchor="start" font-size="11" fill="#111">+ játékLezárása()</text>
+<text x="252" y="236" text-anchor="start" font-size="11" fill="#111">+ fázisLekérdezése()</text>
+
+<rect x="540" y="60" width="240" height="28" fill="#dbeafe" stroke="#333"/>
+<text x="660" y="79" text-anchor="middle" font-size="11" font-weight="bold" fill="#111">Játékállapot</text>
+<rect x="540" y="88" width="240" height="70" fill="#ffffff" stroke="#333"/>
+<text x="552" y="106" text-anchor="start" font-size="11" fill="#111">- játékidő : Időtartam</text>
+<text x="552" y="126" text-anchor="start" font-size="11" fill="#111">- aktívTerület : Azonosító</text>
+<text x="552" y="146" text-anchor="start" font-size="11" fill="#111">- állapot : JátékFázis</text>
+<rect x="540" y="158" width="240" height="70" fill="#ffffff" stroke="#333"/>
+<text x="552" y="176" text-anchor="start" font-size="11" fill="#111">+ léptetés()</text>
+<text x="552" y="196" text-anchor="start" font-size="11" fill="#111">+ állapotEllenőrzése()</text>
+<text x="552" y="216" text-anchor="start" font-size="11" fill="#111">+ pillanatképKészítése()</text>
+
+<rect x="380" y="340" width="260" height="28" fill="#dbeafe" stroke="#333"/>
+<text x="510" y="359" text-anchor="middle" font-size="11" font-weight="bold" fill="#111">Játékoskarakter</text>
+<rect x="380" y="368" width="260" height="90" fill="#ffffff" stroke="#333"/>
+<text x="392" y="386" text-anchor="start" font-size="11" fill="#111">- pozíció : Pozíció</text>
+<text x="392" y="406" text-anchor="start" font-size="11" fill="#111">- mozgásmód : MozgásMód</text>
+<text x="392" y="426" text-anchor="start" font-size="11" fill="#111">- életerő : Érték</text>
+<text x="392" y="446" text-anchor="start" font-size="11" fill="#111">- zajszint : Érték</text>
+<rect x="380" y="458" width="260" height="90" fill="#ffffff" stroke="#333"/>
+<text x="392" y="476" text-anchor="start" font-size="11" fill="#111">+ mozog()</text>
+<text x="392" y="496" text-anchor="start" font-size="11" fill="#111">+ elrejtőzik()</text>
+<text x="392" y="516" text-anchor="start" font-size="11" fill="#111">+ sérül()</text>
+<text x="392" y="536" text-anchor="start" font-size="11" fill="#111">+ interaktál()</text>
+
+<rect x="20" y="70" width="180" height="32" fill="#f4f4f4" stroke="#888" stroke-dasharray="4,3"/>
+<text x="110" y="91" text-anchor="middle" font-size="11" font-style="italic" fill="#555">FelhasználóiFelület</text>
+
+<rect x="820" y="70" width="160" height="32" fill="#f4f4f4" stroke="#888" stroke-dasharray="4,3"/>
+<text x="900" y="91" text-anchor="middle" font-size="11" font-style="italic" fill="#555">MentésKezelő</text>
+
+<rect x="20" y="420" width="160" height="32" fill="#f4f4f4" stroke="#888" stroke-dasharray="4,3"/>
+<text x="100" y="441" text-anchor="middle" font-size="11" font-style="italic" fill="#555">Készlet</text>
+
+<rect x="820" y="440" width="160" height="32" fill="#f4f4f4" stroke="#888" stroke-dasharray="4,3"/>
+<text x="900" y="461" text-anchor="middle" font-size="11" font-style="italic" fill="#555">Terület</text>
+
+<line x1="200" y1="86" x2="240" y2="86" stroke="#888" stroke-dasharray="4,3"/>
+<line x1="480" y1="86" x2="540" y2="86" stroke="#666"/>
+<line x1="780" y1="86" x2="820" y2="86" stroke="#888" stroke-dasharray="4,3"/>
+<line x1="340" y1="248" x2="450" y2="340" stroke="#666"/>
+<line x1="660" y1="228" x2="560" y2="340" stroke="#666"/>
+<line x1="420" y1="548" x2="180" y2="436" stroke="#888" stroke-dasharray="4,3"/>
+<line x1="600" y1="548" x2="820" y2="456" stroke="#888" stroke-dasharray="4,3"/>
+</svg>
+<figcaption>3. ábra – Részletes osztálydiagram a belső osztályokkal, attribútumokkal és reprezentatív operációkkal. A szaggatott keretű osztályok más alrendszerhez tartozó külső osztályok, amelyek a kontextus kedvéért szerepelnek.</figcaption>
+</figure>
 
 <h3 id="c36">3.6 Az analízis modell osztályainak listája</h3>
 
-<h4>Játékfolyamat</h4>
-<p>A játék életciklusát vezérlő osztály. Attribútumai: fázis, aktívMenü. Operációi: újJátékIndítása(), szünetVáltása(), játékLezárása(). Felelőssége az állapotváltások felügyelete, a többi alrendszer szabályainak érvényesítése nélkül.</p>
+<p>Az alrendszer három belső osztálya közül kettő (Játékfolyamat, Játékoskarakter) teljes Mileff-formátumú leírással szerepel. A harmadik (Játékállapot) rövid leírással következik.</p>
 
-<h4>Játékállapot</h4>
-<p>A játékmenet pillanatképe. Attribútumai: játékidő, aktívTerületAzonosító. Operációi: léptetés(), állapotEllenőrzése(), pillanatképKészítése(). Felelőssége az összefüggő állapot fenntartása.</p>
+<h4>Játékfolyamat</h4>
+
+<p><strong>Leírás:</strong> A játék életciklusát vezérlő osztály; elindítja, szünetelteti és lezárja a játékfolyamatot, és egységesen felügyeli az állapotváltásokat. Felelőssége az állapotváltások érvényesítése, a többi alrendszer szabályainak érvényesítése nélkül.</p>
+
+<p><strong>Ősosztály:</strong> nincs.</p>
+
+<p><strong>Felelősség:</strong> Játékfázisok kezelése, játékmenet indítása és lezárása, szünet állapot kezelése.</p>
+
+<table>
+<tr><th>Attribútum</th><th>Típus</th><th>Leírás</th></tr>
+<tr><td>fázis</td><td>JátékFázis</td><td>A játék aktuális fázisa: főmenü, fut, szünet, lezárt.</td></tr>
+<tr><td>aktívMenü</td><td>MenüTípus</td><td>Aktív menü típusa: nincs, főmenü, szünetmenü, beállítások.</td></tr>
+<tr><td>játékAzonosító</td><td>Azonosító</td><td>Az aktuális játékfutás egyedi azonosítója.</td></tr>
+</table>
+
+<table>
+<tr><th>Metódus</th><th>Paraméterek</th><th>Visszatérési érték</th><th>Leírás</th></tr>
+<tr><td>újJátékIndítása</td><td>-</td><td>void</td><td>Új játékfutás indítása, kezdőállapot létrehozása.</td></tr>
+<tr><td>szünetVáltása</td><td>-</td><td>void</td><td>A fut és szünet fázisok közötti váltás.</td></tr>
+<tr><td>játékLezárása</td><td>BefejezésTípus</td><td>void</td><td>A játékfutás lezárása a megadott befejezéssel.</td></tr>
+<tr><td>fázisLekérdezése</td><td>-</td><td>JátékFázis</td><td>Az aktuális fázis visszaadása.</td></tr>
+</table>
 
 <h4>Játékoskarakter</h4>
-<p>A játékos által irányított szerelő. Attribútumai: pozíció, mozgásmód, életerő, zajszint, rejtettségiSzint. Operációi: mozog(), elrejtőzik(), sérül().</p>
+
+<p><strong>Leírás:</strong> A játékos által irányított szerelő; mozgása, észlelhetősége, rejtőzködése és életereje meghatározza a túlélési helyzetet.</p>
+
+<p><strong>Ősosztály:</strong> nincs (a Lénnyel nem alkot közös hierarchiát).</p>
+
+<p><strong>Felelősség:</strong> A karakter állapotának fenntartása, mozgás és interakció kezdeményezése, életerő és rejtettség kezelése.</p>
+
+<table>
+<tr><th>Attribútum</th><th>Típus</th><th>Leírás</th></tr>
+<tr><td>pozíció</td><td>Pozíció</td><td>A karakter aktuális helye a játékvilágban.</td></tr>
+<tr><td>mozgásmód</td><td>MozgásMód</td><td>Járás, futás vagy guggolás; befolyásolja a zajszintet és a láthatóságot.</td></tr>
+<tr><td>életerő</td><td>Érték</td><td>A karakter túlélési állapota, 0 értéken a karakter meghal.</td></tr>
+<tr><td>zajszint</td><td>Érték</td><td>A karakter által keltett hang erőssége; a lény hallási észlelésének bemenete.</td></tr>
+<tr><td>rejtettségiSzint</td><td>Érték</td><td>A rejtekhelyen való tartózkodás mértéke; a lény látási észlelését csökkenti.</td></tr>
+<tr><td>aktuálisTerület</td><td>Terület</td><td>A terület, ahol a karakter tartózkodik.</td></tr>
+</table>
+
+<table>
+<tr><th>Metódus</th><th>Paraméterek</th><th>Visszatérési érték</th><th>Leírás</th></tr>
+<tr><td>mozog</td><td>Irány, MozgásMód</td><td>void</td><td>A karakter mozgatása a megadott irányba; frissíti a pozíciót és a zajszintet.</td></tr>
+<tr><td>elrejtőzik</td><td>Rejtekhely</td><td>Logikai</td><td>Elrejtőzés a megadott rejtekhelyen; sikeres művelet esetén növeli a rejtettségi szintet.</td></tr>
+<tr><td>sérül</td><td>Érték</td><td>void</td><td>Az életerő csökkentése a megadott mértékkel.</td></tr>
+<tr><td>interaktál</td><td>InterakciósObjektum</td><td>Logikai</td><td>Interakció kezdeményezése a megadott objektummal.</td></tr>
+</table>
+
+<h4>Játékállapot</h4>
+
+<p><strong>Leírás:</strong> A játékmenet pillanatképe; a pálya, szereplők, feladatok és történeti előrehaladás közös kontextusa. Attribútumai: játékidő, aktívTerületAzonosító. Operációi: léptetés(), állapotEllenőrzése(), pillanatképKészítése().</p>
 
 <h2 id="allomaster">4. Állomástér és feladatok alrendszer modellje</h2>
 
@@ -445,17 +614,19 @@ MentésKezelő 1 -- 1 Játékállapot
 <tr><td>Átjáró – TeljesítésiFeltétel</td><td>0..* : 0..*</td><td>társítás</td><td>Egy átjáróhoz több feltétel tartozhat, egy feltétel több átjárót is nyithat.</td></tr>
 </table>
 
-<h4>4.1.2 Attribútumok azonosítása</h4>
+<h4>4.1.2 Attribútumok és metódusok</h4>
+
+<p>A Mileff-formátumú osztályleírásokat a 4.6 fejezet tartalmazza. Az itt következő táblázat az alrendszer osztályainak fő attribútumait foglalja össze; a részletes attribútumok és metódusok a 4.6 fejezetben találhatók.</p>
 
 <table>
-<tr><th>Osztály</th><th>Attribútumok</th></tr>
-<tr><td>Űrállomás</td><td>azonosító: Azonosító, név: Szöveg, területek: TerületLista</td></tr>
-<tr><td>Terület</td><td>azonosító: Azonosító, név: Szöveg, bejárhatóság: Logikai, kapcsolódóTerületek: TerületLista</td></tr>
-<tr><td>Átjáró</td><td>forrásTerület: Terület, célTerület: Terület, nyitott: Logikai, feltételek: FeltételLista</td></tr>
-<tr><td>InterakciósObjektum</td><td>azonosító: Azonosító, típus: InterakcióTípus, állapot: Állapot, aktiválásiFeltétel: Feltétel</td></tr>
-<tr><td>Rejtekhely</td><td>kapacitás: Érték, rejtettségiSzint: Érték</td></tr>
-<tr><td>Feladat</td><td>azonosító: Azonosító, név: Szöveg, állapot: FeladatÁllapot, feltételek: FeltételLista</td></tr>
-<tr><td>TeljesítésiFeltétel</td><td>típus: FeltételTípus, hivatkozottAzonosító: Azonosító, teljesült: Logikai</td></tr>
+<tr><th>Osztály</th><th>Fő attribútumok</th></tr>
+<tr><td>Űrállomás</td><td>azonosító, név, területek</td></tr>
+<tr><td>Terület</td><td>azonosító, név, bejárhatóság, kapcsolódóTerületek</td></tr>
+<tr><td>Átjáró</td><td>forrásTerület, célTerület, nyitott, feltételek</td></tr>
+<tr><td>InterakciósObjektum</td><td>azonosító, típus, állapot, aktiválásiFeltétel</td></tr>
+<tr><td>Rejtekhely</td><td>kapacitás, rejtettségiSzint</td></tr>
+<tr><td>Feladat</td><td>azonosító, név, állapot, feltételek</td></tr>
+<tr><td>TeljesítésiFeltétel</td><td>típus, hivatkozottAzonosító, teljesült</td></tr>
 </table>
 
 <h4>4.1.3 Bázisosztályok keresése</h4>
@@ -518,26 +689,51 @@ Játékoskarakter 1 -- 0..1 Rejtekhely
 
 <h3 id="c46">4.6 Az analízis modell osztályainak listája</h3>
 
-<h4>Űrállomás</h4>
-<p>Az elhagyott űrállomás topológiájának gyökere. Attribútumai: azonosító, név, területek. Operációi: területKeresése(), konzisztenciaEllenőrzése().</p>
+<p>Az alrendszer hét osztálya közül egy (Terület) teljes Mileff-formátumú leírással szerepel. A többi hat osztály rövid leírással következik.</p>
 
 <h4>Terület</h4>
-<p>Az állomás bejárható logikai egysége. Attribútumai: azonosító, név, bejárhatóság, kapcsolódóTerületek. Operációi: bejárható(), szomszédosTerületek(), interakciósObjektumok().</p>
+
+<p><strong>Leírás:</strong> Az állomás elkülönülő, bejárható logikai egysége, amelyben objektumok, tárgyak, rejtekhelyek és események találhatók. Felelőssége az interakciós elemek és a szomszédos területek nyilvántartása.</p>
+
+<p><strong>Ősosztály:</strong> nincs.</p>
+
+<p><strong>Felelősség:</strong> A terület statikus tartalmának és topológiai kapcsolatainak kezelése.</p>
+
+<table>
+<tr><th>Attribútum</th><th>Típus</th><th>Leírás</th></tr>
+<tr><td>azonosító</td><td>Azonosító</td><td>A terület egyedi azonosítója.</td></tr>
+<tr><td>név</td><td>Szöveg</td><td>A terület megjelenített neve.</td></tr>
+<tr><td>bejárhatóság</td><td>Logikai</td><td>Jelzi, hogy a terület bejárható-e a karakter számára.</td></tr>
+<tr><td>kapcsolódóTerületek</td><td>TerületLista</td><td>A területtel átjárókon keresztül összekapcsolt területek listája.</td></tr>
+<tr><td>interakciósObjektumok</td><td>InterakciósObjektumLista</td><td>A területen található interakciós elemek listája.</td></tr>
+<tr><td>rejtekhelyek</td><td>RejtekhelyLista</td><td>A területen található rejtekhelyek listája.</td></tr>
+</table>
+
+<table>
+<tr><th>Metódus</th><th>Paraméterek</th><th>Visszatérési érték</th><th>Leírás</th></tr>
+<tr><td>bejárható</td><td>-</td><td>Logikai</td><td>A terület bejárhatóságának lekérdezése.</td></tr>
+<tr><td>szomszédosTerületek</td><td>-</td><td>TerületLista</td><td>A kapcsolódó területek visszaadása.</td></tr>
+<tr><td>interakciósObjektumok</td><td>-</td><td>InterakciósObjektumLista</td><td>A terület interakciós elemeinek visszaadása.</td></tr>
+<tr><td>rejtekhelyKeresése</td><td>Pozíció</td><td>Rejtekhely</td><td>A megadott pozícióhoz legközelebbi rejtekhely visszaadása.</td></tr>
+</table>
+
+<h4>Űrállomás</h4>
+<p><strong>Leírás:</strong> Az elhagyott űrállomás topológiájának gyökere. Attribútumai: azonosító, név, területek. Operációi: területKeresése(), konzisztenciaEllenőrzése().</p>
 
 <h4>Átjáró</h4>
-<p>Két terület közti összeköttetés. Attribútumai: forrásTerület, célTerület, nyitott, feltételek. Operációi: nyitható(), átlépés().</p>
+<p><strong>Leírás:</strong> Két terület közti összeköttetés. Attribútumai: forrásTerület, célTerület, nyitott, feltételek. Operációi: nyitható(), átlépés().</p>
 
 <h4>InterakciósObjektum</h4>
-<p>Környezeti interakciós elem. Attribútumai: azonosító, típus, állapot, aktiválásiFeltétel. Operációi: aktivál(), állapotLekérdez().</p>
+<p><strong>Leírás:</strong> Környezeti interakciós elem. Attribútumai: azonosító, típus, állapot, aktiválásiFeltétel. Operációi: aktivál(), állapotLekérdez().</p>
 
 <h4>Rejtekhely</h4>
-<p>Rejtőzködést segítő interakciós objektum. Attribútumai: kapacitás, rejtettségiSzint. Operációi: elrejt(), felfed().</p>
+<p><strong>Leírás:</strong> Rejtőzködést segítő interakciós objektum. Attribútumai: kapacitás, rejtettségiSzint. Operációi: elrejt(), felfed().</p>
 
 <h4>Feladat</h4>
-<p>Továbbjutáshoz kapcsolódó cél. Attribútumai: azonosító, név, állapot, feltételek. Operációi: teljesült(), állapotFrissítése().</p>
+<p><strong>Leírás:</strong> Továbbjutáshoz kapcsolódó cél. Attribútumai: azonosító, név, állapot, feltételek. Operációi: teljesült(), állapotFrissítése().</p>
 
 <h4>TeljesítésiFeltétel</h4>
-<p>Újrafelhasználható logikai előfeltétel. Attribútumai: típus, hivatkozottAzonosító, teljesült. Operációi: ellenőriz().</p>
+<p><strong>Leírás:</strong> Újrafelhasználható logikai előfeltétel. Attribútumai: típus, hivatkozottAzonosító, teljesült. Operációi: ellenőriz().</p>
 
 <h2 id="keszlet">5. Készlet és eszközök alrendszer modellje</h2>
 
@@ -558,16 +754,18 @@ Játékoskarakter 1 -- 0..1 Rejtekhely
 <tr><td>Csapda – Tárgy</td><td>általánosítás</td><td>öröklés</td><td>A csapda specializált tárgy.</td></tr>
 </table>
 
-<h4>5.1.2 Attribútumok azonosítása</h4>
+<h4>5.1.2 Attribútumok és metódusok</h4>
+
+<p>A Mileff-formátumú osztályleírást az 5.6 fejezet tartalmazza. Az itt következő táblázat az alrendszer osztályainak fő attribútumait foglalja össze.</p>
 
 <table>
-<tr><th>Osztály</th><th>Attribútumok</th></tr>
-<tr><td>Készlet</td><td>kapacitás: Érték, tételek: KészlettételLista</td></tr>
-<tr><td>Készlettétel</td><td>tárgy: Tárgy, mennyiség: Érték</td></tr>
-<tr><td>Tárgy</td><td>azonosító: Azonosító, név: Szöveg, leírás: Szöveg, súly: Érték, használható: Logikai</td></tr>
-<tr><td>Fogyóeszköz</td><td>hátralévőHasználat: Érték</td></tr>
-<tr><td>FigyelemelterelőEszköz</td><td>hatótávolság: Érték, hangintenzitás: Érték</td></tr>
-<tr><td>Csapda</td><td>típus: CsapdaTípus, aktiválásiIdő: Időtartam, hatás: Hatás</td></tr>
+<tr><th>Osztály</th><th>Fő attribútumok</th></tr>
+<tr><td>Készlet</td><td>kapacitás, tételek</td></tr>
+<tr><td>Készlettétel</td><td>tárgy, mennyiség</td></tr>
+<tr><td>Tárgy</td><td>azonosító, név, leírás, súly, használható</td></tr>
+<tr><td>Fogyóeszköz</td><td>hátralévőHasználat</td></tr>
+<tr><td>FigyelemelterelőEszköz</td><td>hatótávolság, hangintenzitás</td></tr>
+<tr><td>Csapda</td><td>típus, aktiválásiIdő, hatás</td></tr>
 </table>
 
 <h4>5.1.3 Bázisosztályok keresése</h4>
@@ -632,23 +830,45 @@ Játékoskarakter 1 -- 1 Készlet
 
 <h3 id="c56">5.6 Az analízis modell osztályainak listája</h3>
 
+<p>Az alrendszer hat osztálya közül egy (Készlet) teljes Mileff-formátumú leírással szerepel. A többi öt osztály rövid leírással következik.</p>
+
 <h4>Készlet</h4>
-<p>A karakter által hordozott tárgyak gyűjteménye. Attribútumai: kapacitás, tételek. Operációi: hozzáad(), eltávolít(), keres(), listáz().</p>
+
+<p><strong>Leírás:</strong> A karakter által hordozott tárgyak gyűjteménye, korlátozott kapacitással. Felelőssége a tárgyak és mennyiségeik nyilvántartása, valamint a kapacitás betartatása.</p>
+
+<p><strong>Ősosztály:</strong> nincs.</p>
+
+<p><strong>Felelősség:</strong> A karakter tárgyainak és mennyiségeinek kezelése.</p>
+
+<table>
+<tr><th>Attribútum</th><th>Típus</th><th>Leírás</th></tr>
+<tr><td>kapacitás</td><td>Érték</td><td>A készlet maximális befogadóképessége.</td></tr>
+<tr><td>tételek</td><td>KészlettételLista</td><td>A készletben lévő tételek listája.</td></tr>
+</table>
+
+<table>
+<tr><th>Metódus</th><th>Paraméterek</th><th>Visszatérési érték</th><th>Leírás</th></tr>
+<tr><td>hozzáad</td><td>Tárgy, Mennyiség</td><td>Logikai</td><td>Tárgy hozzáadása a készlethez, ha van szabad kapacitás.</td></tr>
+<tr><td>eltávolít</td><td>Tárgy, Mennyiség</td><td>Logikai</td><td>Tárgy eltávolítása a készletből.</td></tr>
+<tr><td>keres</td><td>Tárgy</td><td>Készlettétel</td><td>A megadott tárgyhoz tartozó készlettétel visszaadása.</td></tr>
+<tr><td>listáz</td><td>-</td><td>KészlettételLista</td><td>A készlet tételeinek visszaadása.</td></tr>
+<tr><td>szabadKapacitás</td><td>-</td><td>Érték</td><td>A még rendelkezésre álló kapacitás visszaadása.</td></tr>
+</table>
 
 <h4>Készlettétel</h4>
-<p>A készlet és egy tárgyfajta közti mennyiségi kapcsolat. Attribútumai: tárgy, mennyiség. Operációi: mennyiségNövel(), mennyiségCsökkent().</p>
+<p><strong>Leírás:</strong> A készlet és egy tárgyfajta közti mennyiségi kapcsolat. Attribútumai: tárgy, mennyiség. Operációi: mennyiségNövel(), mennyiségCsökkent().</p>
 
 <h4>Tárgy</h4>
-<p>A felvehető vagy használható eszköz ősosztálya. Attribútumai: azonosító, név, leírás, súly, használható. Operációi: használ(), megsemmisül().</p>
+<p><strong>Leírás:</strong> A felvehető vagy használható eszköz ősosztálya. Attribútumai: azonosító, név, leírás, súly, használható. Operációi: használ(), megsemmisül().</p>
 
 <h4>Fogyóeszköz</h4>
-<p>Korlátozottan használható tárgy. Attribútumai: hátralévőHasználat. Operációi: elfogyaszt().</p>
+<p><strong>Leírás:</strong> Korlátozottan használható tárgy. Attribútumai: hátralévőHasználat. Operációi: elfogyaszt().</p>
 
 <h4>FigyelemelterelőEszköz</h4>
-<p>Hangot keltő tárgy. Attribútumai: hatótávolság, hangintenzitás. Operációi: hangotKelt().</p>
+<p><strong>Leírás:</strong> Hangot keltő tárgy. Attribútumai: hatótávolság, hangintenzitás. Operációi: hangotKelt().</p>
 
 <h4>Csapda</h4>
-<p>Elhelyezhető tárgy. Attribútumai: típus, aktiválásiIdő, hatás. Operációi: elhelyez(), aktivál(), hatásKifejt().</p>
+<p><strong>Leírás:</strong> Elhelyezhető tárgy. Attribútumai: típus, aktiválásiIdő, hatás. Operációi: elhelyez(), aktivál(), hatásKifejt().</p>
 
 <h2 id="lenymi">6. Lény-MI és észlelés alrendszer modellje</h2>
 
@@ -667,13 +887,15 @@ Játékoskarakter 1 -- 1 Készlet
 <tr><td>LényMI – Lény</td><td>1 : 1</td><td>társítás</td><td>A döntési logika a lény mozgását vezérli.</td></tr>
 </table>
 
-<h4>6.1.2 Attribútumok azonosítása</h4>
+<h4>6.1.2 Attribútumok és metódusok</h4>
+
+<p>A Mileff-formátumú osztályleírást a 6.6 fejezet tartalmazza. Az itt következő táblázat az alrendszer osztályainak fő attribútumait foglalja össze.</p>
 
 <table>
-<tr><th>Osztály</th><th>Attribútumok</th></tr>
-<tr><td>Lény</td><td>pozíció: Pozíció, viselkedésÁllapot: ViselkedésÁllapot, életerő: Érték</td></tr>
-<tr><td>LényMI</td><td>gyanúSzint: Érték, utolsóIsmertPozíció: Pozíció, állapot: MIÁllapot</td></tr>
-<tr><td>ÉszlelésiEsemény</td><td>forrásPozíció: Pozíció, időbélyeg: Időpont, típus: ÉszlelésTípus, erősség: Érték</td></tr>
+<tr><th>Osztály</th><th>Fő attribútumok</th></tr>
+<tr><td>Lény</td><td>pozíció, viselkedésÁllapot, életerő</td></tr>
+<tr><td>LényMI</td><td>gyanúSzint, utolsóIsmertPozíció, állapot</td></tr>
+<tr><td>ÉszlelésiEsemény</td><td>forrásPozíció, időbélyeg, típus, erősség</td></tr>
 </table>
 
 <h4>6.1.3 Bázisosztályok keresése</h4>
@@ -736,14 +958,37 @@ Játékállapot 1 -- 1 Lény
 
 <h3 id="c66">6.6 Az analízis modell osztályainak listája</h3>
 
-<h4>Lény</h4>
-<p>Az űrállomáson a karaktert fenyegető ellenfél. Attribútumai: pozíció, viselkedésÁllapot, életerő. Operációi: mozog(), támad(), állapotVáltás().</p>
+<p>Az alrendszer három osztálya közül egy (LényMI) teljes Mileff-formátumú leírással szerepel. A többi két osztály rövid leírással következik.</p>
 
 <h4>LényMI</h4>
-<p>Az ellenfél döntési logikája. Attribútumai: gyanúszint, utolsóIsmertPozíció, állapot. Operációi: észlelésFeldolgoz(), döntés(), útvonalTervez().</p>
+
+<p><strong>Leírás:</strong> Az ellenfél érzékelési eseményeket kiértékelő, járőröző, gyanakvó, üldöző és nyomvesztő döntési logikája. Felelőssége a szabályos észlelésen alapuló döntéshozatal; nem kaphat igazolatlan játékospozíciót.</p>
+
+<p><strong>Ősosztály:</strong> nincs.</p>
+
+<p><strong>Felelősség:</strong> A lény viselkedésállapotának meghatározása az észlelési események és a gyanúszint alapján.</p>
+
+<table>
+<tr><th>Attribútum</th><th>Típus</th><th>Leírás</th></tr>
+<tr><td>gyanúSzint</td><td>Érték</td><td>A lény belső észlelési bizonyossága a játékos jelenlétéről.</td></tr>
+<tr><td>utolsóIsmertPozíció</td><td>Pozíció</td><td>A játékos utolsó észlelt helye.</td></tr>
+<tr><td>állapot</td><td>ViselkedésÁllapot</td><td>Az aktuális viselkedési állapot: járőrözés, gyanakvás, üldözés, nyomvesztés.</td></tr>
+<tr><td>észlelésiMemória</td><td>ÉszlelésiEseményLista</td><td>A közelmúlt észlelési eseményeinek listája a döntéshozatalhoz.</td></tr>
+</table>
+
+<table>
+<tr><th>Metódus</th><th>Paraméterek</th><th>Visszatérési érték</th><th>Leírás</th></tr>
+<tr><td>észlelésFeldolgoz</td><td>ÉszlelésiEsemény</td><td>void</td><td>Az észlelési esemény feldolgozása; a gyanúszint és az utolsó ismert pozíció frissítése.</td></tr>
+<tr><td>döntés</td><td>-</td><td>ViselkedésÁllapot</td><td>A viselkedésállapot meghatározása a jelenlegi állapot alapján.</td></tr>
+<tr><td>útvonalTervez</td><td>Pozíció</td><td>Útvonal</td><td>Útvonal tervezése a megadott célponthoz a szabályos navigációs hálózaton.</td></tr>
+<tr><td>állapotVáltás</td><td>ViselkedésÁllapot</td><td>void</td><td>Az aktuális viselkedésállapot beállítása.</td></tr>
+</table>
+
+<h4>Lény</h4>
+<p><strong>Leírás:</strong> Az űrállomáson a karaktert fenyegető ellenfél. Attribútumai: pozíció, viselkedésÁllapot, életerő. Operációi: mozog(), támad(), állapotVáltás().</p>
 
 <h4>ÉszlelésiEsemény</h4>
-<p>Hallási vagy látási jel. Attribútumai: forrásPozíció, időbélyeg, típus, erősség. Operációi: erősségLekérdez(), forrásAzonosít().</p>
+<p><strong>Leírás:</strong> Hallási vagy látási jel. Attribútumai: forrásPozíció, időbélyeg, típus, erősség. Operációi: erősségLekérdez(), forrásAzonosít().</p>
 
 <h2 id="rendezomi">7. Rendező-MI és feszültség alrendszer modellje</h2>
 
@@ -762,13 +1007,15 @@ Játékállapot 1 -- 1 Lény
 <tr><td>RendezőMI – LényMI</td><td>1 : 1</td><td>társítás</td><td>A rendező-MI csak szabályos aktivitást jelezhet a lény-MI felé.</td></tr>
 </table>
 
-<h4>7.1.2 Attribútumok azonosítása</h4>
+<h4>7.1.2 Attribútumok és metódusok</h4>
+
+<p>A Mileff-formátumú osztályleírást a 7.6 fejezet tartalmazza. Az itt következő táblázat az alrendszer osztályainak fő attribútumait foglalja össze.</p>
 
 <table>
-<tr><th>Osztály</th><th>Attribútumok</th></tr>
-<tr><td>RendezőMI</td><td>aktív: Logikai, ütemezésiIntervallum: Időtartam, engedélyezettEsemények: EseményTípusLista</td></tr>
-<tr><td>FeszültségProfil</td><td>aktuálisSzint: Érték, célSzint: Érték, stabilizálásiParaméterek: ParaméterLista</td></tr>
-<tr><td>RendezőiEsemény</td><td>típus: EseményTípus, tervezettIdő: Időpont, végrehajtva: Logikai, helyszín: Terület</td></tr>
+<tr><th>Osztály</th><th>Fő attribútumok</th></tr>
+<tr><td>RendezőMI</td><td>aktív, ütemezésiIntervallum, engedélyezettEsemények</td></tr>
+<tr><td>FeszültségProfil</td><td>aktuálisSzint, célSzint, stabilizálásiParaméterek</td></tr>
+<tr><td>RendezőiEsemény</td><td>típus, tervezettIdő, végrehajtva, helyszín</td></tr>
 </table>
 
 <h4>7.1.3 Bázisosztályok keresése</h4>
@@ -819,14 +1066,36 @@ Játékállapot 1 -- 1 RendezőMI
 
 <h3 id="c76">7.6 Az analízis modell osztályainak listája</h3>
 
+<p>Az alrendszer három osztálya közül egy (RendezőMI) teljes Mileff-formátumú leírással szerepel. A többi két osztály rövid leírással következik.</p>
+
 <h4>RendezőMI</h4>
-<p>A játékmenet eseményeiből becsült feszültség alapján eseményeket javasol és ütemez. Attribútumai: aktív, ütemezésiIntervallum, engedélyezettEsemények. Operációi: feszültségFrissítése(), eseményÜtemezése(), eseményVégrehajtása().</p>
+
+<p><strong>Leírás:</strong> A játékmenet eseményeiből becsült feszültség alapján eseményeket javasló és ütemező döntési logika. Felelőssége a dinamikus feszültségszabályozás, a lény érzékelési szabályainak tiszteletben tartásával.</p>
+
+<p><strong>Ősosztály:</strong> nincs.</p>
+
+<p><strong>Felelősség:</strong> A feszültségszint becslése és a környezeti események ütemezése a játékvilág szabályain belül.</p>
+
+<table>
+<tr><th>Attribútum</th><th>Típus</th><th>Leírás</th></tr>
+<tr><td>aktív</td><td>Logikai</td><td>Jelzi, hogy a rendező-MI jelenleg aktív-e.</td></tr>
+<tr><td>ütemezésiIntervallum</td><td>Időtartam</td><td>Az események ütemezése közötti minimális idő.</td></tr>
+<tr><td>engedélyezettEsemények</td><td>EseményTípusLista</td><td>Az engedélyezett környezeti események típusai.</td></tr>
+</table>
+
+<table>
+<tr><th>Metódus</th><th>Paraméterek</th><th>Visszatérési érték</th><th>Leírás</th></tr>
+<tr><td>feszültségFrissítése</td><td>JátékEsemény</td><td>void</td><td>A feszültségprofil frissítése a játékesemény alapján.</td></tr>
+<tr><td>eseményÜtemezése</td><td>-</td><td>RendezőiEsemény</td><td>Egy engedélyezett esemény kiválasztása és ütemezése.</td></tr>
+<tr><td>eseményVégrehajtása</td><td>RendezőiEsemény</td><td>void</td><td>Az ütemezett esemény végrehajtása a játékvilágban.</td></tr>
+<tr><td>aktívLekérdezése</td><td>-</td><td>Logikai</td><td>Az aktív állapot lekérdezése.</td></tr>
+</table>
 
 <h4>FeszültségProfil</h4>
-<p>A belső feszültségszintet és stabilizálási paramétereit tárolja. Attribútumai: aktuálisSzint, célSzint, stabilizálásiParaméterek. Operációi: szintBecslése(), célBeállítása().</p>
+<p><strong>Leírás:</strong> A belső feszültségszintet és stabilizálási paramétereit tárolja. Attribútumai: aktuálisSzint, célSzint, stabilizálásiParaméterek. Operációi: szintBecslése(), célBeállítása().</p>
 
 <h4>RendezőiEsemény</h4>
-<p>Egy tervezett és végrehajtott környezeti történés. Attribútumai: típus, tervezettIdő, végrehajtva, helyszín. Operációi: végrehajtható(), végrehajt().</p>
+<p><strong>Leírás:</strong> Egy tervezett és végrehajtott környezeti történés. Attribútumai: típus, tervezettIdő, végrehajtva, helyszín. Operációi: végrehajtható(), végrehajt().</p>
 
 <h2 id="tortenet">8. Történet, napló és befejezések alrendszer modellje</h2>
 
@@ -845,14 +1114,16 @@ Játékállapot 1 -- 1 RendezőMI
 <tr><td>Játékállapot – Napló</td><td>1 : 1</td><td>összetétel</td><td>A napló a játékállapot része.</td></tr>
 </table>
 
-<h4>8.1.2 Attribútumok azonosítása</h4>
+<h4>8.1.2 Attribútumok és metódusok</h4>
+
+<p>A Mileff-formátumú osztályleírást a 8.6 fejezet tartalmazza. Az itt következő táblázat az alrendszer osztályainak fő attribútumait foglalja össze.</p>
 
 <table>
-<tr><th>Osztály</th><th>Attribútumok</th></tr>
-<tr><td>Napló</td><td>bejegyzések: NaplóbejegyzésLista</td></tr>
-<tr><td>Naplóbejegyzés</td><td>azonosító: Azonosító, cím: Szöveg, tartalom: Szöveg, felfedezve: Logikai</td></tr>
-<tr><td>Döntés</td><td>azonosító: Azonosító, leírás: Szöveg, következmény: Következmény</td></tr>
-<tr><td>Befejezés</td><td>azonosító: Azonosító, típus: BefejezésTípus, feltételek: FeltételLista</td></tr>
+<tr><th>Osztály</th><th>Fő attribútumok</th></tr>
+<tr><td>Napló</td><td>bejegyzések</td></tr>
+<tr><td>Naplóbejegyzés</td><td>azonosító, cím, tartalom, felfedezve</td></tr>
+<tr><td>Döntés</td><td>azonosító, leírás, következmény</td></tr>
+<tr><td>Befejezés</td><td>azonosító, típus, feltételek</td></tr>
 </table>
 
 <h4>8.1.3 Bázisosztályok keresése</h4>
@@ -899,17 +1170,36 @@ Játékállapot 1 -- 1 Napló
 
 <h3 id="c86">8.6 Az analízis modell osztályainak listája</h3>
 
+<p>Az alrendszer négy osztálya közül egy (Napló) teljes Mileff-formátumú leírással szerepel. A többi három osztály rövid leírással következik.</p>
+
 <h4>Napló</h4>
-<p>A felfedezett történeti információk gyűjteménye. Attribútumai: bejegyzések. Operációi: hozzáad(), keres(), felfedezettBejegyzések().</p>
+
+<p><strong>Leírás:</strong> A játékos által már megszerzett történeti információk gyűjteménye; kizárólag felfedezett tartalmat mutat. Felelőssége a felfedezett bejegyzések nyilvántartása és visszakereshetősége.</p>
+
+<p><strong>Ősosztály:</strong> nincs.</p>
+
+<p><strong>Felelősség:</strong> A felfedezett naplóbejegyzések gyűjtése és lekérdezése.</p>
+
+<table>
+<tr><th>Attribútum</th><th>Típus</th><th>Leírás</th></tr>
+<tr><td>bejegyzések</td><td>NaplóbejegyzésLista</td><td>A naplóban tárolt bejegyzések listája (felfedezett és nem felfedezett egyaránt; a megjelenítés csak a felfedezetteket mutatja).</td></tr>
+</table>
+
+<table>
+<tr><th>Metódus</th><th>Paraméterek</th><th>Visszatérési érték</th><th>Leírás</th></tr>
+<tr><td>hozzáad</td><td>Naplóbejegyzés</td><td>void</td><td>Új bejegyzés hozzáadása a naplóhoz.</td></tr>
+<tr><td>keres</td><td>Azonosító</td><td>Naplóbejegyzés</td><td>Bejegyzés keresése azonosító alapján.</td></tr>
+<tr><td>felfedezettBejegyzések</td><td>-</td><td>NaplóbejegyzésLista</td><td>A felfedezett bejegyzések visszaadása.</td></tr>
+</table>
 
 <h4>Naplóbejegyzés</h4>
-<p>Szöveges vagy hangos történeti információ. Attribútumai: azonosító, cím, tartalom, felfedezve. Operációi: felfedez(), megnyit().</p>
+<p><strong>Leírás:</strong> Szöveges vagy hangos történeti információ. Attribútumai: azonosító, cím, tartalom, felfedezve. Operációi: felfedez(), megnyit().</p>
 
 <h4>Döntés</h4>
-<p>Jelentős játékosválasztás. Attribútumai: azonosító, leírás, következmény. Operációi: rögzít(), következményAlkalmaz().</p>
+<p><strong>Leírás:</strong> Jelentős játékosválasztás. Attribútumai: azonosító, leírás, következmény. Operációi: rögzít(), következményAlkalmaz().</p>
 
 <h4>Befejezés</h4>
-<p>A játék záróállapotának egy ága. Attribútumai: azonosító, típus, feltételek. Operációi: feltételEllenőrzés(), aktivál().</p>
+<p><strong>Leírás:</strong> A játék záróállapotának egy ága. Attribútumai: azonosító, típus, feltételek. Operációi: feltételEllenőrzés(), aktivál().</p>
 
 <h2 id="felulet">9. Felület, beállítások és mentés alrendszer modellje</h2>
 
@@ -930,15 +1220,17 @@ Játékállapot 1 -- 1 Napló
 <tr><td>MentésKezelő – Játékállapot</td><td>1 : 1</td><td>pillanatkép</td><td>A mentés az élő állapot másolatát kezeli.</td></tr>
 </table>
 
-<h4>9.1.2 Attribútumok azonosítása</h4>
+<h4>9.1.2 Attribútumok és metódusok</h4>
+
+<p>A Mileff-formátumú osztályleírást a 9.6 fejezet tartalmazza. Az itt következő táblázat az alrendszer osztályainak fő attribútumait foglalja össze.</p>
 
 <table>
-<tr><th>Osztály</th><th>Attribútumok</th></tr>
-<tr><td>FelhasználóiFelület</td><td>aktívNézet: NézetTípus, elérhetőMenük: MenüLista</td></tr>
-<tr><td>Beállítások</td><td>hangerő: Érték, feliratok: Logikai, irányítás: IrányításiSéma, hozzáférhetőség: HozzáférhetőségiBeállítások</td></tr>
-<tr><td>Hangmegjelenítés</td><td>hangerő: Érték, térbeliLejátszás: Logikai</td></tr>
-<tr><td>MentésKezelő</td><td>mentések: MentésAdatLista, aktuálisMentés: MentésAdat</td></tr>
-<tr><td>MentésAdat</td><td>azonosító: Azonosító, időbélyeg: Időpont, verzió: Verziószám, állapotPillanatkép: JátékállapotPillanatkép</td></tr>
+<tr><th>Osztály</th><th>Fő attribútumok</th></tr>
+<tr><td>FelhasználóiFelület</td><td>aktívNézet, elérhetőMenük</td></tr>
+<tr><td>Beállítások</td><td>hangerő, feliratok, irányítás, hozzáférhetőség</td></tr>
+<tr><td>Hangmegjelenítés</td><td>hangerő, térbeliLejátszás</td></tr>
+<tr><td>MentésKezelő</td><td>mentések, aktuálisMentés</td></tr>
+<tr><td>MentésAdat</td><td>azonosító, időbélyeg, verzió, állapotPillanatkép</td></tr>
 </table>
 
 <h4>9.1.3 Bázisosztályok keresése</h4>
@@ -994,24 +1286,45 @@ Hangmegjelenítés 1 -- 1 Játékállapot
 
 <h3 id="c96">9.6 Az analízis modell osztályainak listája</h3>
 
-<h4>FelhasználóiFelület</h4>
-<p>A játékos felé történő megjelenítés egységes felülete. Attribútumai: aktívNézet, elérhetőMenük. Operációi: nézetVáltás(), menüMegjelenítés(), bemenetFeldolgozás().</p>
-
-<h4>Beállítások</h4>
-<p>A felhasználói beállítási adatok gyűjteménye. Attribútumai: hangerő, feliratok, irányítás, hozzáférhetőség. Operációi: betölt(), mentés(), alapértelmezésVisszaállítás().</p>
-
-<h4>Hangmegjelenítés</h4>
-<p>Térbeli hangvisszajelzést előállító osztály. Attribútumai: hangerő, térbeliLejátszás. Operációi: hangLejátszás(), hangerőBeállítás().</p>
+<p>Az alrendszer öt osztálya közül egy (MentésKezelő) teljes Mileff-formátumú leírással szerepel. A többi négy osztály rövid leírással következik.</p>
 
 <h4>MentésKezelő</h4>
-<p>A mentések létrehozását, ellenőrzését és visszaállítását koordinálja. Attribútumai: mentések, aktuálisMentés. Operációi: mentés(), betöltés(), mentésekListázása(), törlés().</p>
+
+<p><strong>Leírás:</strong> A játékállapot tartós pillanatképének létrehozását, ellenőrzését és visszaállítását koordinálja, az előző érvényes mentést védve. Felelőssége a mentési folyamat koordinálása, nem a játékmenet szabályainak érvényesítése.</p>
+
+<p><strong>Ősosztály:</strong> nincs.</p>
+
+<p><strong>Felelősség:</strong> A játékállapot pillanatképének létrehozása, tárolása és visszaállítása.</p>
+
+<table>
+<tr><th>Attribútum</th><th>Típus</th><th>Leírás</th></tr>
+<tr><td>mentések</td><td>MentésAdatLista</td><td>A rendelkezésre álló mentések listája.</td></tr>
+<tr><td>aktuálisMentés</td><td>MentésAdat</td><td>A legutóbb létrehozott vagy betöltött mentés.</td></tr>
+</table>
+
+<table>
+<tr><th>Metódus</th><th>Paraméterek</th><th>Visszatérési érték</th><th>Leírás</th></tr>
+<tr><td>mentés</td><td>-</td><td>Logikai</td><td>A jelenlegi játékállapot pillanatképének elmentése.</td></tr>
+<tr><td>betöltés</td><td>MentésAdat</td><td>Logikai</td><td>A megadott mentés visszaállítása.</td></tr>
+<tr><td>mentésekListázása</td><td>-</td><td>MentésAdatLista</td><td>Az elérhető mentések listájának visszaadása.</td></tr>
+<tr><td>törlés</td><td>MentésAdat</td><td>Logikai</td><td>A megadott mentés törlése.</td></tr>
+</table>
+
+<h4>FelhasználóiFelület</h4>
+<p><strong>Leírás:</strong> A játékos felé történő megjelenítés egységes felülete. Attribútumai: aktívNézet, elérhetőMenük. Operációi: nézetVáltás(), menüMegjelenítés(), bemenetFeldolgozás().</p>
+
+<h4>Beállítások</h4>
+<p><strong>Leírás:</strong> A felhasználói beállítási adatok gyűjteménye. Attribútumai: hangerő, feliratok, irányítás, hozzáférhetőség. Operációi: betölt(), mentés(), alapértelmezésVisszaállítás().</p>
+
+<h4>Hangmegjelenítés</h4>
+<p><strong>Leírás:</strong> Térbeli hangvisszajelzést előállító osztály. Attribútumai: hangerő, térbeliLejátszás. Operációi: hangLejátszás(), hangerőBeállítás().</p>
 
 <h4>MentésAdat</h4>
-<p>Egy mentési helyhez tartozó pillanatkép. Attribútumai: azonosító, időbélyeg, verzió, állapotPillanatkép. Operációi: érvényességEllenőrzés(), pillanatképVisszaadás().</p>
+<p><strong>Leírás:</strong> Egy mentési helyhez tartozó pillanatkép. Attribútumai: azonosító, időbélyeg, verzió, állapotPillanatkép. Operációi: érvényességEllenőrzés(), pillanatképVisszaadás().</p>
 
 <h2 id="osszefoglalas">10. Összefoglalás</h2>
 
-<p>Jelen dokumentum a Visszhang (Echo) játék objektumorientált analízismodelljét mutatta be. A kezdeti osztálydiagram, a hét funkcionális alrendszer, valamint az alrendszerek részletes statikus, dinamikus és funkcionális modellje megalapozza a H4 rendszertervezési dokumentum és a H5 objektumtervezési dokumentum elkészítését. A modell az SRS követelményeire és használati eseteire épül, és a további mérföldkövek során finomítható.</p>
+<p>Jelen dokumentum a Visszhang (Echo) játék objektumorientált analízismodelljét mutatta be. A kezdeti osztálydiagram, a hét funkcionális alrendszer, valamint az alrendszerek részletes statikus, dinamikus és funkcionális modellje megalapozza a rendszertervezési dokumentum és a későbbi objektumtervezési fázis munkáját. A nyolc kiemelt osztály Mileff-formátumú leírása, a hét részletes osztálydiagram és a többi osztály rövid leírása együttesen adja a teljes analízismodellt. A modell az SRS követelményeire és használati eseteire épül, és a további mérföldkövek során finomítható.</p>
 
 <p>Vissza a lap tetejére: <a href="#top">ugrás a címlapra</a>.</p>
 
