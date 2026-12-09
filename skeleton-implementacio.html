@@ -293,7 +293,7 @@ update(dt):
   seed: szám,
   player: { x, y, health },
   inventory: [[itemId, mennyiség], ...],
-  creature: { x, y, mode, suspicion },
+  creature: { x, y, mode, suspicion, lastKnownX, lastKnownY },
   director: { tension, cooldownUntil },
   interactables: [{ id, consumed }, ...],
   goal: szöveg
