@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<title>Objektumtervezési dokumentum – Visszhang (Echo)</title>
+</head>
+<body>
+
+<h1>OBJEKTUMTERVEZÉSI DOKUMENTUM</h1>
+
+<table>
+<tr><th>Projekt neve</th><td>Visszhang (Echo)</td></tr>
+<tr><th>Csoport neve</th><td>Szevasztopol Szoftverek</td></tr>
+<tr><th>Dokumentum típusa</th><td>Objektumtervezési dokumentum</td></tr>
+<tr><th>Mérföldkő</th><td>H5</td></tr>
+<tr><th>Verzió</th><td>1.0</td></tr>
+<tr><th>Készítette</th><td>Szevasztopol Szoftverek csapat</td></tr>
+<tr><th>Intézmény</th><td>Miskolci Egyetem</td></tr>
+</table>
+
+<h2>Verziótörténet</h2>
+<table>
+<tr><th>Verzió</th><th>Leírás</th><th>Szerző</th></tr>
+<tr><td>1.0</td><td>Objektumtervezési dokumentum: rétegzett architektúra, vezérlés tervezése, részletes osztálykatalógus, a 31 analízisosztály implementációs megfeleltetése, algoritmusok, adatkezelés, teszthatóság és a H4-H5 megfeleltetés.</td><td>Szevasztopol Szoftverek</td></tr>
+</table>
+
+<h2>Tartalomjegyzék</h2>
+<ul>
+<li><a href="#bevezetes">1. Bevezetés</a>
+  <ul>
+  <li><a href="#b11">1.1 Tervezési alapelvek</a></li>
+  <li><a href="#b12">1.2 Követelményekhez való kapcsolat</a></li>
+  <li><a href="#b13">1.3 Korábbi dokumentumokból átvett kötöttségek</a></li>
+  </ul>
+</li>
+<li><a href="#architektura">2. Objektumtervezési architektúra</a>
+  <ul>
+  <li><a href="#a21">2.1 Csomagok és implementációs egységek</a></li>
+  <li><a href="#a22">2.2 Modulhatárok és függőségi szabályok</a></li>
+  <li><a href="#a23">2.3 A H4 alrendszerek teljes leképezése</a></li>
+  </ul>
+</li>
+<li><a href="#vezerles">3. A vezérlés kidolgozása</a>
+  <ul>
+  <li><a href="#v31">3.1 Aktív, passzív és vezérlő objektumok</a></li>
+  <li><a href="#v32">3.2 Fő vezérlési ciklus és sorrendiség</a></li>
+  <li><a href="#v33">3.3 Láthatóság és üzenetküldési kapcsolatok</a></li>
+  </ul>
+</li>
+<li><a href="#osztalyok">4. Részletes tervezési osztálymodell</a>
+  <ul>
+  <li><a href="#o41">4.1 Osztálykatalógus, attribútumok és műveletek</a></li>
+  <li><a href="#o42">4.2 Interfészek és típusok szerződései</a></li>
+  <li><a href="#o43">4.3 Asszociációk, öröklés és kompozíció leképezése</a></li>
+  <li><a href="#o44">4.4 Láthatósági és tulajdonosi szabályok</a></li>
+  <li><a href="#o45">4.5 A 31 analízisosztály implementációs megfeleltetése</a></li>
+  <li><a href="#o46">4.6 Az UI-, hang-, pálya- és történetmodellek portjai</a></li>
+  </ul>
+</li>
+<li><a href="#algoritmusok">5. Algoritmusok és dinamikus működés</a>
+  <ul>
+  <li><a href="#al51">5.1 Mentés: tranzakció és visszaállíthatóság</a></li>
+  <li><a href="#al52">5.2 Betöltés: validáció és atomikus állapotcsere</a></li>
+  <li><a href="#al53">5.3 A két MI-alrendszer együttműködése</a></li>
+  <li><a href="#al54">5.4 Példa algoritmusok pszeudokóddal</a></li>
+  <li><a href="#al55">5.5 Térbeli hang és kezelőfelületi adatbiztonság</a></li>
+  <li><a href="#al56">5.6 Napló, történeti döntések és determinisztikus befejezések</a></li>
+  </ul>
+</li>
+<li><a href="#adatkezeles">6. Adatkezelés és implementációs döntések</a>
+  <ul>
+  <li><a href="#ad61">6.1 Perzisztens és futásidejű adatok szétválasztása</a></li>
+  <li><a href="#ad62">6.2 Perzisztencia- és hibakezelési szerződés</a></li>
+  <li><a href="#ad63">6.3 Séma és konzisztencia</a></li>
+  <li><a href="#ad64">6.4 A H4 perzisztenciamodell teljes leképezése</a></li>
+  </ul>
+</li>
+<li><a href="#telepites">7. Telepítési és technológiai terv</a>
+  <ul>
+  <li><a href="#t71">7.1 Tervezett összeszerelés és életciklus</a></li>
+  <li><a href="#t72">7.2 Tervezési kompromisszumok</a></li>
+  <li><a href="#t73">7.3 Platform, képfrissítés, input és UI-skálázás</a></li>
+  </ul>
+</li>
+<li><a href="#teszt">8. Tesztelhetőség és a tesztelési terv alapja</a>
+  <ul>
+  <li><a href="#te81">8.1 Fő tesztesetek és elfogadási kritériumok</a></li>
+  <li><a href="#te82">8.2 Tesztelési szintek és beépítési sorrend</a></li>
+  <li><a href="#te83">8.3 A 39 SRS-funkcionális követelmény visszakövetése</a></li>
+  <li><a href="#te84">8.4 Az UC-01-UC-16 használati esetek tesztkapcsolata</a></li>
+  </ul>
+</li>
+<li><a href="#megfeleltetes">9. H4-H5 megfeleltetés és változások</a>
+  <ul>
+  <li><a href="#m91">9.1 Konzisztenciaellenőrzés, tudatos finomítások</a></li>
+  </ul>
+</li>
+<li><a href="#forrasok">10. Kapcsolódó dokumentumok</a></li>
+</ul>
+
+<h2 id="bevezetes">1. Bevezetés</h2>
+
+<p>A dokumentum a <strong>Visszhang (Echo)</strong> című, egyjátékos túlélőhorror játék H5 objektumtervezési fázisát írja le. Az SRS-ben megfogalmazott követelményeket és a H4 analízis- és rendszertervezési modellt implementációközeli osztályokká, felelősségekké és modulszerkezetté finomítja. A játék célja egy űrállomásról való kijutás lopakodás, feladatmegoldás, erőforrás-gazdálkodás és egy észlelésalapú fenyegetés mellett.</p>
+
+<p><strong>Terjedelem:</strong> objektum- és vezérlésmodell, hozzáférhetőség és láthatóság, asszociációk leképezése, implementációs osztályok, csomagok, fő algoritmusok, perzisztencia, kivételek, tesztelhetőség. A dokumentum az objektumtervezési fázis eredményeit rögzíti; a tényleges forráskód és a futó alkalmazás a következő fázis terméke.</p>
+
+<p><strong>Kapcsolódó dokumentumok:</strong> Software követelmény specifikáció, Vízió, Projekt terv, Szótár, Analízis modell, Rendszertervezés, Felhasználói dokumentáció.</p>
+
+<h3 id="b11">1.1 Tervezési alapelvek</h3>
+
+<table>
+<tr><th>Azonosító</th><th>Alapelv</th><th>Konkrét következmény</th></tr>
+<tr><td>D-01</td><td>Egyszálú, determinisztikus szimulációs vezérlés</td><td>Fix lépésű logikai update; az MI nem önálló, versengő módon írja az állapotot.</td></tr>
+<tr><td>D-02</td><td>A játékállapot egyetlen logikai igazságforrás</td><td>A WorldState verziózott, és csak ellenőrzött műveletekkel változik.</td></tr>
+<tr><td>D-03</td><td>A lény-MI és a rendező-MI információs elválasztása</td><td>A rendező nem adhat közvetlen, rejtett játékospozíciót a lénynek.</td></tr>
+<tr><td>D-04</td><td>Interfészalapú perzisztencia</td><td>A mentés és betöltés SQLite adapterrel történik; a maglogika nem függ SQL-től.</td></tr>
+<tr><td>D-05</td><td>Biztonságos állapotcsere</td><td>Betöltéskor előbb teljes validáció, csak utána az aktív világ cseréje.</td></tr>
+<tr><td>D-06</td><td>Tesztelhetőség</td><td>Óra, véletlengenerátor és tárhely injektálható interfészeken keresztül.</td></tr>
+<tr><td>D-07</td><td>A korábbi döntések konzisztens követése</td><td>A H4 rendszerterv SQLite-választását követjük; a motort és a programnyelvet a megvalósítás fázisa rögzíti.</td></tr>
+</table>
+
+<h3 id="b12">1.2 Követelményekhez való kapcsolat</h3>
+
+<table>
+<tr><th>Követelménycsoport</th><th>Implementációs felelős</th><th>Ellenőrizhető szabály</th></tr>
+<tr><td>FR-01–FR-03</td><td>GameController, GameUIController</td><td>Új játék, szünet, folytatás; pause alatt nincs szimulációs tick.</td></tr>
+<tr><td>FR-04–FR-15</td><td>PlayerController, WorldInteractionService, InventoryService</td><td>Mozgás, lopakodás, interakció és tárgyhasználat validált.</td></tr>
+<tr><td>FR-16–FR-27</td><td>PerceptionSystem, CreatureAIController, DirectorAIController</td><td>Az észlelés és a feszültségkezelés elkülönített.</td></tr>
+<tr><td>FR-28–FR-31</td><td>QuestService, JournalService, EndingResolver</td><td>Történeti változók és befejezés determinisztikus.</td></tr>
+<tr><td>FR-32–FR-34</td><td>SaveService, SnapshotCodec, ISaveRepository</td><td>Mentés atomikus; érvénytelen mentés nem írja felül az aktív állapotot.</td></tr>
+<tr><td>FR-35–FR-39</td><td>SpatialAudioPresenter, AccessibilityPresenter, SettingsService</td><td>Térbeli hang, alternatív jelzés és beállítások kezelése.</td></tr>
+</table>
+
+<h3 id="b13">1.3 Korábbi dokumentumokból átvett kötöttségek</h3>
+
+<p>A H5 tervezés a közzétett Vízió, Projektterv, SRS, Szótár, Felhasználói dokumentáció, Analízismodell és Rendszertervezés alapján készült. A táblázat rögzíti, hogy az egyes korábbi dokumentumok milyen követelményt vagy korlátozást vezetnek be az objektumtervezésbe.</p>
+
+<table>
+<tr><th>Forrás</th><th>Ellenőrzött, figyelembe vett megállapítás</th><th>H5 fejezet</th></tr>
+<tr><td>Vízió</td><td>Egyjátékos, offline túlélőhorror; PC és konzol cél; tisztességes, kétféle MI; 60 FPS megcélzott renderelés.</td><td>7.3; 5.3; 5.5</td></tr>
+<tr><td>Projektterv</td><td>Dokumentációközpontú H1-H5 folyamat; a H5 skeleton és a tesztterv önálló dokumentum.</td><td>7.2; 8. fejezet; 10.</td></tr>
+<tr><td>SRS (H3)</td><td>FR-01–FR-39 és UC-01–UC-16; tiltott, igazolatlan MI-pozícióátadás; helyi mentés; akadálymentesítés.</td><td>1.2; 5.3–5.6; 8.3–8.4</td></tr>
+<tr><td>Szótár</td><td>A H4-es fogalmi nevek (Játékállapot, RendezőMI, Hangmegjelenítés, MentésAdat) következetes használata.</td><td>4.5–4.6</td></tr>
+<tr><td>Felhasználói dokumentáció</td><td>Főmenü, HUD, készlet és napló, mentés és betöltés, beállítások; feliratok és vizuális hangjelzés.</td><td>5.5; 7.3</td></tr>
+<tr><td>Analízismodell</td><td>31 fogalmi osztály hét alrendszerben; a H5-ben a fogalmi nevek és implementációs típusok leképezése teljes.</td><td>2.3; 4.5</td></tr>
+<tr><td>Rendszertervezés</td><td>SQLite helyi mentések; statikus pályaerőforrások külön; SaveService–Repository–Codec–DatabaseConnection; UI képernyőállapotok.</td><td>5.1–5.2; 6.4; 4.6</td></tr>
+</table>
+
+<h2 id="architektura">2. Objektumtervezési architektúra</h2>
+
+<p>Az analízis hét funkcionális alrendszerét az implementációban rétegekbe és csomagokba szervezzük. A <code>domain</code> réteg tartalmazza a motorfüggetlen állapotokat és szabályokat. Az <code>application</code> réteg a vezérlő használati eseteket, míg az <code>infrastructure</code> réteg a konkrét keretrendszer- és adatbázis-adaptereket.</p>
+
+<pre>
+visszhang.presentation     (UI, nézetek, hang, beállítások)
+        │
+        ▼
+visszhang.application      (GameController, SimulationCoordinator, SaveService, SettingsService)
+        │
+        ├──► visszhang.ai          (PerceptionSystem, CreatureAIController, DirectorAIController)
+        ├──► visszhang.world       (StationGraph, PathfindingService, InteractionService)
+        ├──► visszhang.persistence (ISaveRepository, ISnapshotCodec, ISettingsRepository)
+        └──► visszhang.domain      (WorldState, PlayerState, Inventory, QuestState, SaveSnapshot)
+                ▲
+                │
+visszhang.infrastructure   (SqliteSaveRepository, SqliteConnection, PlatformInputAdapter)
+</pre>
+
+<h3 id="a21">2.1 Csomagok és implementációs egységek</h3>
+
+<table>
+<tr><th>Csomag</th><th>Kulcselemek</th><th>Feladat</th><th>Függőség</th></tr>
+<tr><td>visszhang.domain</td><td>WorldState, PlayerState, Inventory, QuestState, SaveSnapshot</td><td>Tiszta adatmodell, invariánsok, immutábilis mentési DTO-k</td><td>nincs infrastruktúrafüggőség</td></tr>
+<tr><td>visszhang.application</td><td>GameController, SimulationCoordinator, SaveService, SettingsService</td><td>Használati esetek, vezérlés, tranzakciók</td><td>domain és portok</td></tr>
+<tr><td>visszhang.world</td><td>StationGraph, PathfindingService, InteractionService</td><td>Tér, átjárók, ellenőrzött interakciók</td><td>domain</td></tr>
+<tr><td>visszhang.ai</td><td>PerceptionSystem, CreatureAIController, DirectorAIController</td><td>Lényészlelés, fenyegetés és rendezés</td><td>domain, world</td></tr>
+<tr><td>visszhang.persistence</td><td>ISaveRepository, ISnapshotCodec, ISettingsRepository</td><td>Perzisztencia-portok, séma és codec-szerződés</td><td>domain</td></tr>
+<tr><td>visszhang.infrastructure</td><td>SqliteSaveRepository, SqliteConnection, PlatformInputAdapter</td><td>Driver-, motor- és tárolóadapterek</td><td>portok, application</td></tr>
+<tr><td>visszhang.presentation</td><td>GameUIController, HudView, SpatialAudioPresenter</td><td>Játékos felé megjelenítés és input továbbítás</td><td>application DTO-k</td></tr>
+</table>
+
+<h3 id="a22">2.2 Modulhatárok és függőségi szabályok</h3>
+
+<p>Az osztályok csak nyilvános portokon beszélnek egymással. A nézetek nem módosíthatják közvetlenül a <code>WorldState</code>-et; csak parancsokat küldenek a vezérlőnek. Az infrastruktúra nem importálható a <code>domain</code> csomagból. A <code>SaveService</code> kizárólag <code>ISaveRepository</code> és <code>ISnapshotCodec</code> interfészeket ismer; a konkrét SQLite-kapcsolatot a futtatáskori összeszerelés adja át. Az MI a világból olvas, a módosítások ellenőrzött parancsokként jutnak vissza.</p>
+
+<p>Javasolt projektstruktúra: <code>src/domain/</code>, <code>src/application/</code>, <code>src/world/</code>, <code>src/ai/</code>, <code>src/persistence/</code>, <code>src/infrastructure/</code>, <code>src/presentation/</code>, <code>tests/unit/</code>, <code>tests/integration/</code>.</p>
+
+<h3 id="a23">2.3 A H4 alrendszerek teljes leképezése</h3>
+
+<p>A hét alrendszer logikai felosztás, az itt felsorolt H5 csomagok pedig implementációs egységek. Az alrendszernek ezért lehet több implementációs csomagban megfelelője. A 31 fogalmi osztály részletes, egyenkénti leképezése a 4.5 fejezetben található.</p>
+
+<table>
+<tr><th>H4 alrendszer</th><th>Fogalmi osztályok</th><th>H5 csomag / felelősség</th><th>Fő implementációs típusok</th></tr>
+<tr><td>Játékfolyamat és karakter</td><td>Játékfolyamat, Játékállapot, Játékoskarakter</td><td>application, domain, gameplay</td><td>GameController; SimulationCoordinator; WorldState; PlayerController</td></tr>
+<tr><td>Állomástér és feladatok</td><td>Űrállomás, Terület, Átjáró, InterakciósObjektum, Rejtekhely, Feladat, TeljesítésiFeltétel</td><td>world, quest</td><td>StationGraph; AreaState; InteractionService; QuestService; ConditionEvaluator</td></tr>
+<tr><td>Készlet és eszközök</td><td>Készlet, Készlettétel, Tárgy, Fogyóeszköz, FigyelemelterelőEszköz, Csapda</td><td>inventory, domain</td><td>InventoryService; ItemDefinition; ItemEffect; TrapState</td></tr>
+<tr><td>Lény-MI és észlelés</td><td>Lény, LényMI, ÉszlelésiEsemény</td><td>ai.creature, perception</td><td>CreatureState; CreatureAIController; PerceptionSystem; Stimulus</td></tr>
+<tr><td>Rendező-MI és feszültség</td><td>RendezőMI, FeszültségProfil, RendezőiEsemény</td><td>ai.director, rules</td><td>DirectorAIController; DirectorState; EventRequest; WorldCommandValidator</td></tr>
+<tr><td>Történet, napló és befejezések</td><td>Napló, Naplóbejegyzés, Döntés, Befejezés</td><td>story, domain</td><td>JournalService; JournalState; StoryChoice; EndingResolver</td></tr>
+<tr><td>Felület, beállítások és mentés</td><td>FelhasználóiFelület, Beállítások, Hangmegjelenítés, MentésKezelő, MentésAdat</td><td>presentation, audio, persistence</td><td>GameUIController; UserSettings; SpatialAudioService; SaveService; SaveSnapshot</td></tr>
+</table>
+
+<p>A csomaghatárokhoz tartozó legfontosabb szabályok: csak a <code>GameController</code> indíthat új játékfutást vagy cserélhet teljes világállapotot; az MI nem kaphat írható <code>PlayerState</code> referenciát; az UI nem írhat a domainbe; a <code>SaveService</code> csak perzisztencia-portokat ismer; a konfiguráció megváltoztatása azonnali, visszavonható és külön mentett művelet.</p>
+
+<h2 id="vezerles">3. A vezérlés kidolgozása</h2>
+
+<p>A teljes játéklogika szempontjából a <strong>GameController</strong> az aktív alkalmazásszintű vezérlő. A képkockánkénti ütemezést a <strong>SimulationCoordinator</strong> végzi; a többi doménszolgáltatás egy-egy hívás hatására dolgozik. Az eseménybusz szinkron, az események kezelése meghatározott sorrendű.</p>
+
+<h3 id="v31">3.1 Aktív, passzív és vezérlő objektumok</h3>
+
+<table>
+<tr><th>Objektum</th><th>Jelleg</th><th>Életciklus</th><th>Írási jogosultság</th></tr>
+<tr><td>GameController</td><td>aktív vezérlő</td><td>alkalmazás-élettartam</td><td>játékfázis; WorldState cseréje</td></tr>
+<tr><td>SimulationCoordinator</td><td>aktív vezérlő (ütemező)</td><td>egy játékmenet</td><td>rendszerek által visszaadott parancsok alkalmazása</td></tr>
+<tr><td>GameEventBus</td><td>passzív komponens</td><td>egy játékmenet</td><td>saját feliratkozók és eseménysor</td></tr>
+<tr><td>PlayerController / InteractionService</td><td>passzív szolgáltatás</td><td>egy játékmenet</td><td>validált játékosparancs</td></tr>
+<tr><td>PerceptionSystem</td><td>passzív számítóobjektum</td><td>egy játékmenet</td><td>csak érzékelési eredmény</td></tr>
+<tr><td>CreatureAIController</td><td>passzív, tick-vezérelt</td><td>egy játékmenet</td><td>AIAction kimenet, közvetlen módosítás nélkül</td></tr>
+<tr><td>DirectorAIController</td><td>passzív, tick-vezérelt</td><td>egy játékmenet</td><td>EventRequest kimenet</td></tr>
+<tr><td>WorldEventExecutor</td><td>passzív szabályérvényesítő</td><td>egy játékmenet</td><td>szabályos környezeti változás</td></tr>
+<tr><td>WorldState és entitások</td><td>passzív állapotobjektumok</td><td>egy játékmenet</td><td>csak tulajdonosi műveleteken keresztül</td></tr>
+<tr><td>SaveService és repository</td><td>passzív, kérésre működő</td><td>alkalmazás-élettartam</td><td>mentéstár és validált state-csere</td></tr>
+</table>
+
+<p>Aktív vezérlők: a GameController és a SimulationCoordinator. A CreatureAIController és a DirectorAIController passzív, de tick-vezérelt: minden logikai lépésben meghívódnak, kimenetük pedig AIAction, illetve EventRequest, amelyet a WorldEventExecutor validál. A WorldState és az entitások passzívak: csak a tulajdonosukon keresztül módosíthatók.</p>
+
+<h3 id="v32">3.2 Fő vezérlési ciklus és sorrendiség</h3>
+
+<ol>
+<li>A platform input adapterből <code>InputCommand</code> keletkezik; az input nincs közvetlenül a doménosztályokhoz kötve.</li>
+<li>A <code>GameController</code> ellenőrzi a fázist: <code>Paused</code> esetén sem a játékidő, sem az MI-tick nem lép.</li>
+<li>A <code>SimulationCoordinator</code> fix időlépésben futtatja: karaktermozgás → világinterakció → világ eseményei → észlelés → lény-MI → rendező-MI → validált környezeti hatások → történeti feltételek → eseménykiküldés.</li>
+<li>A megjelenítés az utolsó konzisztens állapotból előállított <code>GameViewModel</code>-t kapja.</li>
+<li>A mentés logikai tick-határon készített pillanatképből dolgozik; nem használ félkész módosított állapotot.</li>
+</ol>
+
+<p><strong>Időkezelés:</strong> célzott <code>fixedDelta = 1/30 s</code> logikai ciklus; ez H5-ös javaslat, nem az SRS által megkötött FPS. Felhalmozott lemaradás esetén legfeljebb 4 tick fut egy megjelenítési frame-ben, hogy elkerüljük a spirálisan növekvő késést. A szimulációs óra és a falióra szétválasztott.</p>
+
+<h3 id="v33">3.3 Láthatóság és üzenetküldési kapcsolatok</h3>
+
+<table>
+<tr><th>Küldő</th><th>Fogadó / port</th><th>Üzenet</th><th>Láthatóság / szerzés</th></tr>
+<tr><td>GameUIController</td><td>IGameCommands → GameController</td><td>start, pause, interact, save</td><td>konstruktorinjektált application port</td></tr>
+<tr><td>GameController</td><td>SimulationCoordinator</td><td>tick(fixedDelta)</td><td>privát mező, 1:1 tulajdon</td></tr>
+<tr><td>SimulationCoordinator</td><td>PerceptionSystem</td><td>sample(WorldReadOnly)</td><td>konstruktorinjektált szolgáltatás</td></tr>
+<tr><td>SimulationCoordinator</td><td>CreatureAIController</td><td>decide(perception, dt)</td><td>privát referencia; csak érzékelési adat</td></tr>
+<tr><td>SimulationCoordinator</td><td>DirectorAIController</td><td>plan(aggregatedMetrics)</td><td>privát referencia; nincs játékoskoordináta-paraméter</td></tr>
+<tr><td>DirectorAIController</td><td>WorldEventExecutor</td><td>execute(EventRequest)</td><td>injektált port; szabályellenőrzés</td></tr>
+<tr><td>GameController</td><td>SaveService</td><td>save(slot), load(slot)</td><td>ISaveCommands port; késleltetett állapotcsere</td></tr>
+<tr><td>SaveService</td><td>ISaveRepository</td><td>insert, latestValid</td><td>konstruktorinjektált interfész</td></tr>
+<tr><td>GameEventBus</td><td>HUD, Audio, Journal</td><td>domain events</td><td>regisztrált, feloldható subscription</td></tr>
+</table>
+
+<h2 id="osztalyok">4. Részletes tervezési osztálymodell</h2>
+
+<p>Az analízismodell fogalmi osztályait implementációs vezérlőkre, entitásokra, értékobjektumokra, interfészekre és adapterekre bontjuk. A következő táblázat a legfontosabb osztályokat mutatja be; az alrendszerenkénti részletes leírás a 4.5 fejezetben található.</p>
+
+<h3 id="o41">4.1 Osztálykatalógus, attribútumok és műveletek</h3>
+
+<table>
+<tr><th>Osztály</th><th>Csomag / szerep</th><th>Attribútumok</th><th>Nyilvános műveletek</th><th>Invariáns</th></tr>
+<tr><td>GameController</td><td>application, vezérlő</td><td>phase: GamePhase; world: WorldState; clock: ISimulationClock</td><td>startNew(seed), pause(), resume(), load(slot), update(delta)</td><td>A fázisváltás atomikus; csak Playing fázisban frissül a világ.</td></tr>
+<tr><td>SimulationCoordinator</td><td>application, vezérlő</td><td>systems: lista; accumulator: float</td><td>update(delta), runFixedTick(dt)</td><td>Rögzített sorrend, egyetlen állapotíró logikai szál.</td></tr>
+<tr><td>WorldState</td><td>domain, aggregátumgyökér</td><td>player, station, inventory, quest, director, creature, gameTime</td><td>validate(), makeSnapshot()</td><td>Kizárólag validált módosítások; létező terület, érvényes tárgymennyiség.</td></tr>
+<tr><td>PlayerController</td><td>application, szolgáltatás</td><td>movementRules</td><td>apply(command, world, dt)</td><td>Tiltott ütközésen és lezárt átjárón nem halad át.</td></tr>
+<tr><td>StationGraph</td><td>world, adatszerkezet</td><td>areas: Map; gates: Map</td><td>isReachable(from, to), neighbors(area)</td><td>Egy területazonosító csak egyszer szerepel.</td></tr>
+<tr><td>InventoryService</td><td>application, szolgáltatás</td><td>itemCatalog</td><td>pickup(id, qty), use(id), drop(id, qty)</td><td>Mennyiség és kapacitás validált; a művelet vagy teljesül, vagy nem módosít.</td></tr>
+<tr><td>PerceptionSystem</td><td>ai, szolgáltatás</td><td>vision, sound</td><td>sample(world)</td><td>Csak látótér és hangszabályok alapján keletkezik inger.</td></tr>
+<tr><td>CreatureAIController</td><td>ai, állapotgép</td><td>mode: CreatureMode; memory: PerceptionMemory</td><td>decide(stimuli, dt), reset()</td><td>Nem kap DirectorAI-tól játékoskoordinátát.</td></tr>
+<tr><td>DirectorAIController</td><td>ai, szolgáltatás</td><td>profile: TensionProfile; cooldownUntil</td><td>plan(metrics), scheduleRest(until)</td><td>Pihenőidőn belül fenyegetésnövelő kérés nem jön létre.</td></tr>
+<tr><td>WorldEventExecutor</td><td>world, szolgáltatás</td><td>policy</td><td>execute(request, world)</td><td>Csak megengedett eseményt hajt végre.</td></tr>
+<tr><td>QuestService</td><td>application, szolgáltatás</td><td>definitions</td><td>tryComplete(questId), available()</td><td>Előfeltétel nélkül nem teljesül feladat.</td></tr>
+<tr><td>EndingResolver</td><td>domain, szabály</td><td>rules: lista</td><td>resolve(flags)</td><td>Azonos logikai állapothoz azonos befejezés tartozik.</td></tr>
+<tr><td>SaveService</td><td>application, használatieset</td><td>repository, codec</td><td>save(slotId), load(slotId), listSlots()</td><td>Betöltés csak teljes ellenőrzés után.</td></tr>
+<tr><td>SnapshotCodec</td><td>persistence, szolgáltatás</td><td>schemaVersion</td><td>encode(snapshot), decode(bytes), validate(bytes)</td><td>Determinált JSON-szerializáció, verzió és hash-ellenőrzés.</td></tr>
+<tr><td>SettingsService</td><td>application, szolgáltatás</td><td>repo</td><td>get(), update(patch)</td><td>Tartományon kívüli beállítás elutasítása.</td></tr>
+<tr><td>GameUIController</td><td>presentation, vezérlő</td><td>commands</td><td>handleInput(evt), render(vm)</td><td>Nincs közvetlen WorldState-írás.</td></tr>
+<tr><td>SpatialAudioPresenter</td><td>presentation, adapter</td><td>audioEngine</td><td>playSpatial(sound, source, listener)</td><td>A kritikus hanghoz opcionális vizuális jelzés társul.</td></tr>
+<tr><td>GameEventBus</td><td>application, szolgáltatás</td><td>subscribers</td><td>publish(event), subscribe(type, handler)</td><td>Leiratkozás az élettartam végén; logikai sorrend determinisztikus.</td></tr>
+</table>
+
+<h3 id="o42">4.2 Interfészek és típusok szerződései</h3>
+
+<table>
+<tr><th>Port / típus</th><th>Bemenet / kimenet</th><th>Hibakezelés</th><th>Invariáns</th></tr>
+<tr><td>IGameCommands</td><td>startNew, pause, interact, save → Result</td><td>érvénytelen fázis: InvalidGamePhase</td><td>parancs nem módosít közvetlenül UI-állapotot</td></tr>
+<tr><td>IWorldReadOnly</td><td>getPlayer(), getArea(), getEvents()</td><td>hiányzó azonosító: NotFound</td><td>nézetből nem módosítható</td></tr>
+<tr><td>ISimulationClock</td><td>now(); advance(dt)</td><td>negatív dt: InvalidArgument</td><td>szünetben advance nem hívható</td></tr>
+<tr><td>IRandomSource</td><td>nextInt(min, max)</td><td>érvénytelen intervallum</td><td>seed rögzíthető tesztben</td></tr>
+<tr><td>ISaveRepository</td><td>insert, latestValid, listSlots</td><td>StorageUnavailable, StorageConflict</td><td>tranzakciós határ a repositoryn belül</td></tr>
+<tr><td>ISnapshotCodec</td><td>encode(snapshot), decode(bytes)</td><td>BadChecksum, UnsupportedSchema, InvalidPayload</td><td>séma-verzió és hash kötelező</td></tr>
+<tr><td>IWorldEventPolicy</td><td>isAllowed(request, world)</td><td>PolicyRejected</td><td>a rendező csak engedélyezett eseményt indíthat</td></tr>
+<tr><td>Result&lt;T&gt;</td><td>ok(value) vagy error(code, message)</td><td>központi hibakódok</td><td>nem lehet egyszerre siker és hiba</td></tr>
+</table>
+
+<h3 id="o43">4.3 Asszociációk, öröklés és kompozíció leképezése</h3>
+
+<table>
+<tr><th>Elemzésbeli kapcsolat</th><th>Implementációs megoldás</th><th>Számosság / tulajdonlás</th><th>Életciklus</th></tr>
+<tr><td>Játékfolyamat – Játékállapot</td><td><code>GameController.world: WorldState</code></td><td>1 : 1, aggregáció</td><td>új játék és sikeres betöltés során cserélhető</td></tr>
+<tr><td>Űrállomás – Terület</td><td><code>Map&lt;AreaId, AreaState&gt;</code></td><td>1 : 1..*, kompozíció</td><td>állomással együtt tárolva</td></tr>
+<tr><td>Terület – Átjáró</td><td><code>Map&lt;GateId, GateState&gt;</code> + id-hivatkozás</td><td>1 : 0..*, explicit referencia</td><td>nincsenek körkörös objektumreferenciák a snapshotban</td></tr>
+<tr><td>Játékoskarakter – Készlet – Készlettétel</td><td><code>Inventory.items: Map&lt;ItemId, quantity&gt;</code></td><td>1 : 0..*, kompozíció</td><td>negatív mennyiség tiltott</td></tr>
+<tr><td>Lény – LényMI</td><td><code>CreatureAIController</code> és <code>CreatureState</code></td><td>1 : 1, külön logika és állapot</td><td>mentésben csak sorosítható állapot</td></tr>
+<tr><td>RendezőMI – FeszültségProfil</td><td><code>TensionProfile</code> értékobjektum</td><td>1 : 1, kompozíció</td><td>cooldown és pihenőidő megmarad mentéskor</td></tr>
+<tr><td>Feladat – Naplóbejegyzés</td><td><code>QuestId</code> / <code>JournalEntryId</code> hivatkozások</td><td>0..* : 0..* kapcsolótábla helyett ID-halmaz</td><td>csak feloldott bejegyzések listázhatók</td></tr>
+<tr><td>MentésKezelő – Mentés</td><td><code>SaveService</code> + <code>SaveRecord</code> DTO</td><td>1 : 0..*</td><td>repository tulajdonolja a perzisztens sorokat</td></tr>
+<tr><td>Tárgy típusok</td><td><code>ItemDefinition</code> + stratégia: <code>IItemEffect</code></td><td>öröklési hierarchia helyett interfész-kompozíció</td><td>katalógusból feloldott hatás; snapshot csak itemId</td></tr>
+</table>
+
+<h3 id="o44">4.4 Láthatósági és tulajdonosi szabályok</h3>
+
+<p>A <code>GameController.world</code>, a <code>SaveService.repository</code> és minden AI-belső memória <strong>private</strong>. A felületnek csak olvasható <code>GameViewModel</code> adható át. A <code>CreatureAIController</code> bemenete <code>PerceptionFrame</code>, és nem a játékos teljes világállapota. A <code>DirectorAIController</code> csak aggregált <code>GameplayMetrics</code> értékeket fogad; a <code>WorldEventExecutor</code> önállóan ellenőrzi az eseménykérést.</p>
+
+<p>A kapcsolatokat a konstruktorinjektálás, adatazonosítók, read-only view-k és eseményfeliratkozások teszik elérhetővé. A globális, írható <code>GameManager.Instance</code> megoldás nem használatos. A szolgáltatások közvetlen körkörös függősége tilos; ha két komponens értesítést igényel, azt közös domain esemény vagy alkalmazásszintű koordinátor biztosítja.</p>
+
+<h3 id="o45">4.5 A 31 analízisosztály implementációs megfeleltetése</h3>
+
+<p>Az alábbi mátrix az analízismodell mind a 31 osztályát felsorolja. Az angol H5 típusnevek implementációs nevek; a magyar elemzésbeli nevek és felelősségek nem vesznek el. A táblázatban szereplő több típushoz rendelt osztály tudatos objektumtervezési finomítás, nem új kötelező játékfunkció.</p>
+
+<table>
+<tr><th>H4 alrendszer</th><th>H4 osztály</th><th>H5 megfelelő(k)</th><th>Implementációs szerződés</th></tr>
+<tr><td>Játékfolyamat és karakter</td><td>Játékfolyamat</td><td>GameController, SimulationCoordinator</td><td>Aktív vezérlő; GamePhase-állapotgép és determinisztikus logikai tick.</td></tr>
+<tr><td>Játékfolyamat és karakter</td><td>Játékállapot</td><td>WorldState, WorldStateValidator</td><td>Aggregátumgyökér; csak ellenőrzött parancsok és atomikus csere.</td></tr>
+<tr><td>Játékfolyamat és karakter</td><td>Játékoskarakter</td><td>PlayerState, PlayerController</td><td>Karakterállapot és parancsokra reagáló mozgás/lopakodás.</td></tr>
+<tr><td>Állomástér és feladatok</td><td>Űrállomás</td><td>StationDefinition, StationGraph</td><td>Verziózott pályaerőforrás, gráftopológia.</td></tr>
+<tr><td>Állomástér és feladatok</td><td>Terület</td><td>AreaDefinition, AreaState</td><td>Statikus definíció és menthető változó állapot szétválasztása.</td></tr>
+<tr><td>Állomástér és feladatok</td><td>Átjáró</td><td>PassageDefinition, GateState</td><td>Két stabil AreaId és hozzáférési feltétel; a lény is csak átjárható éleken léphet.</td></tr>
+<tr><td>Állomástér és feladatok</td><td>InterakciósObjektum</td><td>InteractableDefinition, InteractionService</td><td>Távolság, állapot és előfeltétel ellenőrzött interakciók.</td></tr>
+<tr><td>Állomástér és feladatok</td><td>Rejtekhely</td><td>HidingSpotState, VisibilityService</td><td>Helyszíni fedezék, amely nem tesz automatikusan észrevehetetlenné.</td></tr>
+<tr><td>Állomástér és feladatok</td><td>Feladat</td><td>QuestDefinition, QuestState, QuestService</td><td>Állapotátmenetek és cél-visszajelzések.</td></tr>
+<tr><td>Állomástér és feladatok</td><td>TeljesítésiFeltétel</td><td>ConditionSpec, ConditionEvaluator</td><td>Közös feltételkiértékelés átjáróra, feladatra, befejezésre.</td></tr>
+<tr><td>Készlet és eszközök</td><td>Készlet</td><td>Inventory, InventoryService</td><td>Kapacitás-invariáns, atomikus tárgyfelvétel és használat.</td></tr>
+<tr><td>Készlet és eszközök</td><td>Készlettétel</td><td>InventoryEntry</td><td>ItemId-mennyiség értékobjektum; nem negatív darabszám.</td></tr>
+<tr><td>Készlet és eszközök</td><td>Tárgy</td><td>ItemDefinition, IItemEffect</td><td>Azonosító-alapú definíció és típusfüggő hatásport.</td></tr>
+<tr><td>Készlet és eszközök</td><td>Fogyóeszköz</td><td>ConsumableEffect</td><td>Használat csak pozitív darabszámnál; elfogyás után eltávolítás.</td></tr>
+<tr><td>Készlet és eszközök</td><td>FigyelemelterelőEszköz</td><td>DistractionEffect, NoiseEvent</td><td>Helyhez kötött, időbélyegzett, hiteles hanginger.</td></tr>
+<tr><td>Készlet és eszközök</td><td>Csapda</td><td>TrapDefinition, TrapState, TrapPlacementService</td><td>Érvényes lerakási pont és korlátozott hatásidő.</td></tr>
+<tr><td>Lény-MI és észlelés</td><td>Lény</td><td>CreatureState, CreatureMovementService</td><td>Pozíció, navigáció, sérülés; nincs szabálytalan teleport.</td></tr>
+<tr><td>Lény-MI és észlelés</td><td>LényMI</td><td>CreatureAIController, PerceptionMemory</td><td>Állapotgép; bemenet csak PerceptionFrame és megengedett világszabályok.</td></tr>
+<tr><td>Lény-MI és észlelés</td><td>ÉszlelésiEsemény</td><td>Stimulus, PerceptionSystem</td><td>Idő, hely, forrás, megbízhatóság; elévülés; nem direkt céltérkép.</td></tr>
+<tr><td>Rendező-MI és feszültség</td><td>RendezőMI</td><td>DirectorAIController, WorldCommandValidator</td><td>Szabályozott EventRequest; nincs közvetlen CreatureState-módosítás.</td></tr>
+<tr><td>Rendező-MI és feszültség</td><td>FeszültségProfil</td><td>TensionProfile, DirectorState</td><td>Játékesemény-alapú becslés; minimum, maximum, cooldown, hiszterézis.</td></tr>
+<tr><td>Rendező-MI és feszültség</td><td>RendezőiEsemény</td><td>EventRequest, WorldEventCommand</td><td>Előfeltételes, visszautasítható és auditálható világesemény.</td></tr>
+<tr><td>Történet, napló és befejezések</td><td>Napló</td><td>JournalState, JournalService</td><td>Csak felfedezett bejegyzések tárolása és megjelenítése.</td></tr>
+<tr><td>Történet, napló és befejezések</td><td>Naplóbejegyzés</td><td>JournalEntryDefinition, DiscoveredEntry</td><td>Statikus szöveg- vagy hang-ID; menthető felfedezésidő és státusz.</td></tr>
+<tr><td>Történet, napló és befejezések</td><td>Döntés</td><td>StoryChoice, StoryFlagStore</td><td>Választásból menthető, idempotens történeti jelző.</td></tr>
+<tr><td>Történet, napló és befejezések</td><td>Befejezés</td><td>EndingDefinition, EndingResolver</td><td>Legalább két lezárás feltételtábla és stabil prioritás szerint.</td></tr>
+<tr><td>Felület, beállítások és mentés</td><td>FelhasználóiFelület</td><td>GameUIController, GameViewModel</td><td>Főmenü, HUD, készlet, napló, beállítások, mentés; olvasható VM.</td></tr>
+<tr><td>Felület, beállítások és mentés</td><td>Beállítások</td><td>UserSettings, SettingsService, SettingsRepository</td><td>Hang, felirat, vezérlés, skálázás; hiba esetén korábbi érték.</td></tr>
+<tr><td>Felület, beállítások és mentés</td><td>Hangmegjelenítés</td><td>SpatialAudioService, IAudioOutput, AccessibilityPresenter</td><td>Térbeli forrás és egyidejű, megfelelő vizuális vagy feliratos jelzés.</td></tr>
+<tr><td>Felület, beállítások és mentés</td><td>MentésKezelő</td><td>SaveService, SnapshotCodec, ISaveRepository</td><td>Tranzakciós mentés és csak validált állapot betöltése.</td></tr>
+<tr><td>Felület, beállítások és mentés</td><td>MentésAdat</td><td>SaveSnapshot, SaveMetadata</td><td>Immutábilis, verziózott és hash-ellenőrzött pillanatkép, nem élő referencia.</td></tr>
+</table>
+
+<p><strong>Számossági és referencia-invariánsok:</strong> egy aktív világállapothoz egy játékos és egy aktuális területazonosító tartozik; egy állomás több területet, egy készlet nulla vagy több készlettételt, egy feladat nulla vagy több feltételt tartalmaz; minden dinamikus objektumazonosító érvényes, betöltött statikus definícióra mutat. A mentett DTO-k ID-kat és értékeket, nem futásidejű objektumreferenciákat tárolnak.</p>
+
+<h3 id="o46">4.6 Az UI-, hang-, pálya- és történetmodellek portjai</h3>
+
+<p>A rendszerterv képernyőállapotai és adattárolási rétegei, valamint a felhasználói kézikönyv miatt a 4.2 ponton túl az alábbi explicit portokat vezetjük be. A programnyelv kiválasztása után a szignatúrák pontosíthatók; a portok szerepe és invariánsai változatlanok maradnak.</p>
+
+<table>
+<tr><th>Port</th><th>Példa szerződés</th><th>Felhasználó</th><th>Megkötés</th></tr>
+<tr><td>IInputAdapter</td><td>readCommands()</td><td>billentyűzet, egér, kontroller közös parancstípusa</td><td>Nem módosít WorldState-et; kiosztás UserSettings alapján.</td></tr>
+<tr><td>IAudioOutput</td><td>play3D(soundId, sourcePos, listenerPos, gain)</td><td>motor- vagy konzolspecifikus térbeli hangtámogatás</td><td>Hangforrás helye, iránya és távolsága a szimulált állapotból származik.</td></tr>
+<tr><td>IVisualSoundCueSink</td><td>showCue(soundKind, direction, urgency)</td><td>HUD felirat és vizuális hangjelzés</td><td>Csak játékos számára megengedett információ; nem mutat rejtett lénykoordinátát.</td></tr>
+<tr><td>ISettingsRepository</td><td>load(profileId); save(settings)</td><td>beállítások külön perzisztens adaptere</td><td>Hiba után az utolsó érvényes beállítás marad használatban.</td></tr>
+<tr><td>IStationAssetLoader</td><td>load(sceneId, assetVersion)</td><td>statikus pályaadatok erőforrásfájlból</td><td>Hiányzó scene vagy objektum ID esetén betöltési hiba, nem részleges világ.</td></tr>
+<tr><td>IPathNavigation</td><td>findPath(fromAreaId, toAreaId, access)</td><td>átjárhatósági és navigációs motor adapter</td><td>Tiltott vagy zárt átjáró nem szerepelhet a visszaadott útvonalban.</td></tr>
+<tr><td>IWorldEventValidator</td><td>validate(request, world)</td><td>rendezői eseményhez egységes jogosultságellenőrző</td><td>Nem írhatja át a lény észlelési memóriáját, és nem teleportálhat.</td></tr>
+<tr><td>IStoryReadModel</td><td>getKnownJournal()</td><td>csak felfedezett történeti információk a UI számára</td><td>Ismeretlen bejegyzés tartalma nem szivároghat ki.</td></tr>
+</table>
+
+<p>A <code>CreatureAIController</code> típus publikus függőségei között nem szerepel <code>IDirectorMetrics</code> vagy írható <code>PlayerState</code>. Kizárólag az érzékelési rendszer által előállított, ellenőrizhető <code>PerceptionFrame</code>-et és a navigációs portot használhatja. A látómező, a takarás, a hangintenzitás és az időbeli frissesség ellenőrzése a <code>PerceptionSystem</code> tulajdonában marad.</p>
+
+<h2 id="algoritmusok">5. Algoritmusok és dinamikus működés</h2>
+
+<p>Az alábbi folyamatok a legfontosabb használati esetek implementációs pontosításai. Minden módosító művelet eredménye egyértelmű siker vagy hibakód.</p>
+
+<h3 id="al51">5.1 Mentés: tranzakció és visszaállíthatóság</h3>
+
+<pre>
+UI: mentés kérése
+  │
+  ▼
+SaveService.save(slotId)
+  ├─► WorldState.makeSnapshot()        // konzisztens pillanatkép, csak tick-határon
+  ├─► SnapshotCodec.encode(snapshot)   // determinált JSON + séma-verzió + hash
+  ├─► ISaveRepository.insert(record)
+  │     └─► SQLite tranzakció: INSERT save_snapshot
+  │           ├─ siker: COMMIT
+  │           └─ hiba: ROLLBACK, korábbi mentés megmarad
+  └─► Result visszaadása a UI felé
+
+Előfeltétel: a játék állapota stabil mentési pillanatképként kiolvasható.
+Hibaág: sérült állapot, megtelt háttértár, SQL-hiba vagy ellenőrzési hiba
+         esetén ROLLBACK és célzott hibaüzenet.
+Utófeltétel: egy mentés teljes és ellenőrizhető, vagy nincs látható
+              félkész módosítás.
+</pre>
+
+<h3 id="al52">5.2 Betöltés: validáció és atomikus állapotcsere</h3>
+
+<pre>
+UI: betöltés kérése
+  │
+  ▼
+SaveService.load(slotId)
+  ├─► ISaveRepository.latestValid(slotId)
+  ├─► SnapshotCodec.decode(bytes)
+  │     ├─ hash ellenőrzés
+  │     ├─ séma-verzió ellenőrzés
+  │     └─ kötelező állapotblokkok ellenőrzése
+  ├─► IStationAssetLoader.load(sceneId)   // statikus pálya betöltése
+  │     └─ hivatkozott objektum-ID-k ellenőrzése
+  ├─► WorldState.build(pálya, pillanatkép) // ideiglenes világ
+  ├─► poszt-validáció: pozíció, készlet, feladatállapot, MI-memória
+  └─► atomikus csere: GameController.world = új világ
+      └─► hiba esetén az aktív világ változatlan marad
+
+Előfeltétel: a kiválasztott mentés rekord létezik és olvasható.
+Hibaág: ismeretlen scene_id, hiányzó objektum-ID, sérült payload
+         → a betöltés kontrollált hibát ad, az aktív világ nem változik.
+Utófeltétel: az új világ konzisztens, vagy a korábbi aktív világ marad.
+</pre>
+
+<h3 id="al53">5.3 A két MI-alrendszer együttműködése</h3>
+
+<pre>
+Világbeli események (zaj, fény, mozgás)
+    → Érzékelési modell (látás, hallás)
+        → LényMI (legitim észlelési memória)
+            → Világállapot: mozgás, támadás
+
+Világbeli események (aggregált játékesemény)
+    → Rendező-MI (feszültség, ritmus)
+        → WorldEventValidator
+            → WorldEventExecutor
+                → Világállapot: fény-, zaj-, időjárás-módosítás
+
+Világállapot → Világbeli események: fizikai esemény
+</pre>
+
+<p>A rendező-MI világállapotból és eseménystatisztikákból feszültséget becsül, és lehetséges környezeti történéseket kér. Nem adhat át közvetlen, a lény számára nem észlelt játékospozíciót, nem állíthatja át a lény célpontját kikerülve az érzékelési logikát. Ha a rendező zajt generál, a lény kizárólag a ténylegesen létrejött, hallható zajt észlelheti, és annak helye felé vizsgálódhat. A világ fizikai korlátait a navigációs és mozgásrendszer végig érvényesíti.</p>
+
+<h3 id="al54">5.4 Példa algoritmusok pszeudokóddal</h3>
+
+<h4>5.4.1 Karakter mozgása (PlayerController.apply)</h4>
+
+<pre>
+apply(command, world, dt):
+    if world.phase != Playing:
+        return Err(InvalidGamePhase)
+    if command.type != Move:
+        return Err(InvalidCommand)
+    cél = world.player.position + command.direction * speed * dt
+    terület = world.station.areas[world.player.areaId]
+    if not terület.bejárható(cél):
+        return Err(BlockedByTerrain)
+    for gate in terület.gates:
+        if not world.station.isOpen(gate, world):
+            if gate.crosses(world.player.position, cél):
+                return Err(BlockedByGate)
+    world.player.position = cél
+    world.player.zajszint = számítottZaj(command.mode)
+    return Ok(())
+</pre>
+
+<h4>5.4.2 Lény észlelése (PerceptionSystem.sample)</h4>
+
+<pre>
+sample(world):
+    ingerek = []
+    játékos = world.player
+    for érzékelő in [látás, hallás]:
+        jel = érzékelő.érzékel(pozíció, játékos, world.station)
+        if jel.erősség > 0:
+            ingerek.add(Stimulus(
+                forrás = játékos.position,
+                idő = world.gameTime,
+                típus = érzékelő.típus,
+                erősség = jel.erősség
+            ))
+    return ingerek
+</pre>
+
+<h4>5.4.3 Lény döntése (CreatureAIController.decide)</h4>
+
+<pre>
+decide(stimuli, dt):
+    frissMemória(stimuli)
+    match mode:
+        Járőrözés:
+            if erősInger(stimuli): mode = Gyanakvás
+            else: return AIAction(FollowPatrolRoute)
+        Gyanakvás:
+            if megerősítettÉszlelés(stimuli): mode = Üldözés
+            elif gyanúElmúlt(): mode = Járőrözés
+            else: return AIAction(MoveTowards(lastKnownPosition))
+        Üldözés:
+            if nemÉrzékeli(): mode = Nyomvesztés
+            else: return AIAction(ChasePlayerViaNavigation)
+        Nyomvesztés:
+            if újraÉrzékeli(): mode = Üldözés
+            elif nyomElveszett(): mode = Járőrözés
+            else: return AIAction(SearchLastKnownArea)
+</pre>
+
+<h4>5.4.4 Rendező-MI eseménykérése (DirectorAIController.plan)</h4>
+
+<pre>
+plan(metrics):
+    frissítFeszültséget(metrics)
+    if world.gameTime < cooldownUntil:
+        return None
+    if aktuálisSzint < célSzint - hiszterézis:
+        kérés = EventRequest(típus=Hang, helyszín=véletlenMegfigyeltHely)
+    elif aktuálisSzint > célSzint + hiszterézis:
+        kérés = EventRequest(típus=Pihenő, időtartam=restDuration)
+    else:
+        return None
+    cooldownUntil = world.gameTime + cooldown
+    return kérés
+</pre>
+
+<h3 id="al55">5.5 Térbeli hang és kezelőfelületi adatbiztonság</h3>
+
+<p>Minden releváns hang eseményként érkezik a hangrétegbe: <code>sourceId</code>, forráspozíció, típus, erősség, időbélyeg és opcionális feliratszöveg. A játékos és a kamera transzformációjából kiszámítható a relatív irány és távolság, majd ebből a hangerő, a panoráma és az elérhető audioeszközzel a térbeli leképezés. A kritikus hangokhoz felirat és választható irányjelzés is társul.</p>
+
+<p>A felület kizárólag a játékos számára megengedett információt jeleníthet meg. A lény pontos pozíciója, a rendező-MI belső feszültségprofilja és az észlelési memória tartalma nem kerülhet a <code>GameViewModel</code>-be. A HUD a saját érzékelési állapotból és a nyilvános világeseményekből dolgozik.</p>
+
+<h3 id="al56">5.6 Napló, történeti döntések és determinisztikus befejezések</h3>
+
+<p>A naplóbejegyzések felfedezése idempotens művelet: a <code>JournalService.markDiscovered(entryId)</code> csak a <code>JournalState</code>-et frissíti, és a felfedezés időpontját is rögzíti. A döntések (<code>StoryChoice</code>) a <code>StoryFlagStore</code>-ban egyedi jelzőként tárolódnak; az azonos döntés ismételt rögzítése nem módosítja a jelzőt. A <code>EndingResolver</code> a teljesült jelzők alapján determinisztikus sorrendben értékeli a befejezés-szabályokat; ha több szabály is teljesül, a rögzített prioritás dönt.</p>
+
+<h2 id="adatkezeles">6. Adatkezelés és implementációs döntések</h2>
+
+<h3 id="ad61">6.1 Perzisztens és futásidejű adatok szétválasztása</h3>
+
+<table>
+<tr><th>Adatréteg</th><th>Tartalom</th><th>Tárolási hely</th><th>Verziózás</th></tr>
+<tr><td>Statikus pályatartalom</td><td>Területek, átjárók, interakciós objektumok, feladat- és tárgysablonok</td><td>Verziózott játék-erőforrásfájlok a telepítési csomagban</td><td>Erőforrás-verzió, stabil objektumazonosítókkal</td></tr>
+<tr><td>Hang- és média-erőforrások</td><td>Hangeffektek, zenék, feliratszövegek</td><td>Erőforrásfájlok</td><td>Erőforrás-verzió</td></tr>
+<tr><td>Dinamikus játékállapot</td><td>Karakter, készlet, feladatok, napló, MI-állapotok, feszültségprofil</td><td>Mentési pillanatkép az SQLite adatbázisban</td><td>Sémaverzió</td></tr>
+<tr><td>Felhasználói beállítások</td><td>Hangerő, feliratok, irányítás, hozzáférhetőség, grafika</td><td>SQLite adatbázis (USER_SETTINGS tábla)</td><td>Beállítás-sémaverzió</td></tr>
+<tr><td>Mentési metaadatok</td><td>Mentési helyek neve, időbélyeg, előrehaladás, scene_id</td><td>SQLite adatbázis (SAVE_SNAPSHOT tábla)</td><td>Sémaverzió</td></tr>
+</table>
+
+<h3 id="ad62">6.2 Perzisztencia- és hibakezelési szerződés</h3>
+
+<p>A perzisztencia a rendszertervben rögzített SQLite-alapú megoldást követi. Az objektumtervezés szintjén a perzisztenciához kapcsolódó osztályok és kapcsolatok a következőképpen néznek ki.</p>
+
+<table>
+<tr><th>Osztály</th><th>Kapcsolat</th><th>Implementálási mód</th></tr>
+<tr><td>SaveService</td><td>GameController – SaveService</td><td>A GameController hívja a mentési műveleteket; a SaveService koordinálja a folyamatot.</td></tr>
+<tr><td>SaveRepository</td><td>SaveService – SaveRepository</td><td>A SaveService hívja a repository műveleteit; a repository kezeli az SQLite kapcsolatot.</td></tr>
+<tr><td>SnapshotCodec</td><td>SaveService – SnapshotCodec</td><td>A SaveService a kodeken keresztül alakítja át a világállapotot JSON-ná és vissza.</td></tr>
+<tr><td>SettingsRepository</td><td>SettingsService – SettingsRepository</td><td>A beállítások betöltése és mentése a repositoryn keresztül történik.</td></tr>
+<tr><td>DatabaseConnection</td><td>Repository – DatabaseConnection</td><td>A repository a kapcsolaton keresztül éri el az adatbázist; a kapcsolat kezeli a tranzakciókat.</td></tr>
+<tr><td>SchemaMigrator</td><td>DatabaseConnection – SchemaMigrator</td><td>A migrációs komponens a kapcsolatot használja a séma frissítéséhez.</td></tr>
+</table>
+
+<p>A perzisztencia-osztályok nem tartalmaznak játékszabályt; kizárólag az adatok tárolásáért és visszaállításáért felelősek. A játékállapot a <code>MentésForrás</code> és <code>MentésCél</code> interfészeken keresztül kommunikál a mentési alrendszerrel, így a mentési megoldás cserélhető anélkül, hogy a domain objektumok változnának.</p>
+
+<h3 id="ad63">6.3 Séma és konzisztencia</h3>
+
+<p>A relációs séma a rendszertervben rögzített öt táblát használja: <code>player_profile</code>, <code>user_settings</code>, <code>game_run</code>, <code>save_slot</code>, <code>save_snapshot</code>. A <code>save_snapshot.scene_id</code> mező a pályadefiníció azonosítójára hivatkozik; betöltéskor a rendszer először a <code>scene_id</code> alapján betölti a pályadefiníciót az erőforrásból, majd a <code>payload_json</code> alapján ráépíti a dinamikus állapotot. Ha a <code>scene_id</code> nem található az erőforrásban, a betöltés kontrollált hibát ad.</p>
+
+<p>Az integritási többletszabály a rendszertervből változatlanul érvényes: egy mentés <code>run_id</code> és <code>slot_id</code> értéke csak azonos profilhoz tartozhat; ezt a <code>SaveRepository</code> ellenőrzi ugyanabban a tranzakcióban. A <code>checksum_sha256</code> a kanonizált <code>payload_json</code> bájtjaira vonatkozik; nem titkosítás és nem hitelesítés. Beolvasáskor a tartalmi séma és a hivatkozott játékerőforrások érvényességét is ellenőrizni kell.</p>
+
+<h3 id="ad64">6.4 A H4 perzisztenciamodell teljes leképezése</h3>
+
+<table>
+<tr><th>H4 fogalom</th><th>H5 megvalósító</th><th>Megjegyzés</th></tr>
+<tr><td>MentésKezelő</td><td>SaveService + SnapshotCodec + ISaveRepository</td><td>A fogalmi osztály három technikai együttműködőre bomlik.</td></tr>
+<tr><td>MentésAdat</td><td>SaveSnapshot (immutábilis DTO)</td><td>Csak ID-ket és értékeket tartalmaz; nem hivatkozik futásidejű objektumokra.</td></tr>
+<tr><td>SQLite séma (5 tábla)</td><td>SqliteSaveRepository + SqliteConnection</td><td>A domain soha nem lát SQL-t; a repository kezeli a tranzakciókat.</td></tr>
+<tr><td>schema_version</td><td>SnapshotCodec.schemaVersion</td><td>Migráció: korábbi séma átalakítható, ha kompatibilitás megőrizhető; egyébként a betöltés elutasított.</td></tr>
+<tr><td>checksum_sha256</td><td>SnapshotCodec.validate</td><td>Sértetlenség-ellenőrzés; nem titkosítás.</td></tr>
+<tr><td>Scene (pályaazonosító)</td><td>SaveSnapshot.scene_id → IStationAssetLoader</td><td>A statikus pálya külön erőforrás; a mentés csak hivatkozik rá.</td></tr>
+</table>
+
+<h2 id="telepites">7. Telepítési és technológiai terv</h2>
+
+<h3 id="t71">7.1 Tervezett összeszerelés és életciklus</h3>
+
+<p>A rendszer indításkor összeállítja a függőségi gráfot: a <code>DatabaseConnection</code> megnyitja az SQLite adatbázist, a <code>SchemaMigrator</code> ellenőrzi a sémát, a <code>SqliteSaveRepository</code> és a <code>SettingsRepository</code> regisztrálódik a portokra, a <code>SaveService</code> és a <code>GameController</code> megkapja a függőségeit. A felület a <code>GameUIController</code> létrehozásakor kapja meg a <code>IGameCommands</code> portot.</p>
+
+<table>
+<tr><th>Életciklus-esemény</th><th>Felelős</th><th>Hatás</th></tr>
+<tr><td>Alkalmazás indítása</td><td>Platform adapter</td><td>Adatbázis megnyitása, sémaellenőrzés, portok regisztrálása.</td></tr>
+<tr><td>Új játék indítása</td><td>GameController</td><td>Új WorldState létrehozása a betöltött pályadefinícióból.</td></tr>
+<tr><td>Mentés</td><td>SaveService</td><td>Pillanatkép készítése, kodekelés, tranzakciós beillesztés.</td></tr>
+<tr><td>Betöltés</td><td>SaveService</td><td>Pillanatkép dekódolása, validálás, atomikus világcsere.</td></tr>
+<tr><td>Játék bezárása</td><td>GameController</td><td>Futó tranzakciók lezárása, adatbázis-kapcsolat bezárása.</td></tr>
+</table>
+
+<h3 id="t72">7.2 Tervezési kompromisszumok</h3>
+
+<table>
+<tr><th>Döntés</th><th>Kompromisszum</th><th>Indok</th></tr>
+<tr><td>Egyszálú logikai ciklus</td><td>Nincs párhuzamos MI</td><td>Determinizmus, egyszerűbb hibakeresés, mentés konzisztencia.</td></tr>
+<tr><td>Hibrid mentési modell</td><td>A dinamikus állapot egyetlen payload_json mezőben van</td><td>Kevésbé granulált lekérdezés, de sokkal egyszerűbb migráció és mentés.</td></tr>
+<tr><td>Statikus pálya külön erőforrás</td><td>A pálya és a mentés két helyen van</td><td>Kisebb mentési fájl, a pálya verziózható és cserélhető.</td></tr>
+<tr><td>Interfészalapú perzisztencia</td><td>Több osztály, több absztrakció</td><td>A domain nem függ SQL-től; a repository tesztelhető memóriabeli adapterrel.</td></tr>
+</table>
+
+<h3 id="t73">7.3 Platform, képfrissítés, input és UI-skálázás</h3>
+
+<table>
+<tr><th>Szempont</th><th>Tervezési döntés</th><th>Kapcsolódó port vagy osztály</th></tr>
+<tr><td>Célplatform</td><td>PC (elsődleges), konzol (másodlagos)</td><td>PlatformInputAdapter, IAudioOutput</td></tr>
+<tr><td>Képfrissítés</td><td>Célzott 60 FPS renderelés; logikai tick 1/30 s</td><td>SimulationCoordinator, GameController</td></tr>
+<tr><td>Bemenet</td><td>Billentyűzet, egér, kontroller; átköthető</td><td>IInputAdapter, UserSettings</td></tr>
+<tr><td>UI-skálázás</td><td>Felbontás- és képarányfüggetlen elrendezés</td><td>GameUIController, GameViewModel</td></tr>
+<tr><td>Akadálymentesítés</td><td>Feliratok, vizuális hangjelzések, méretezés</td><td>AccessibilityPresenter, IVisualSoundCueSink</td></tr>
+</table>
+
+<h2 id="teszt">8. Tesztelhetőség és a tesztelési terv alapja</h2>
+
+<h3 id="te81">8.1 Fő tesztesetek és elfogadási kritériumok</h3>
+
+<table>
+<tr><th>Terület</th><th>Teszteset</th><th>Elfogadási kritérium</th></tr>
+<tr><td>Játékfolyamat</td><td>Új játék indítása</td><td>Új WorldState jön létre, a fázis Playing.</td></tr>
+<tr><td>Játékfolyamat</td><td>Szünet és folytatás</td><td>Szünetben nincs tick, folytatás után a tick visszatér.</td></tr>
+<tr><td>Karakter</td><td>Mozgás zárt átjárón át</td><td>Az átjáró nem nyílik, a karakter pozíciója változatlan.</td></tr>
+<tr><td>Készlet</td><td>Tárgyfelvétel tele készletnél</td><td>Hibakód, a készlet változatlan.</td></tr>
+<tr><td>Észlelés</td><td>Zajkeltés hallótávolságon belül</td><td>A LényMI észlelési eseményt kap, a gyanúszint nő.</td></tr>
+<tr><td>Lény-MI</td><td>Üldözés megszakítása</td><td>A lény Nyomvesztés állapotba kerül, nem teleportál.</td></tr>
+<tr><td>Rendező-MI</td><td>Eseménykérés érvénytelen helyszínnel</td><td>WorldEventExecutor elutasítja, a világ változatlan.</td></tr>
+<tr><td>Mentés</td><td>Sikeres mentés</td><td>A rekord bekerül, COMMIT megtörténik.</td></tr>
+<tr><td>Mentés</td><td>Hiba a mentés közben</td><td>ROLLBACK, a korábbi mentés olvasható marad.</td></tr>
+<tr><td>Betöltés</td><td>Érvénytelen mentés</td><td>Az aktív világ változatlan, a felület hibát jelez.</td></tr>
+<tr><td>Beállítások</td><td>Érvénytelen érték</td><td>Hibakód, a korábbi beállítás marad érvényben.</td></tr>
+<tr><td>Napló</td><td>Ismételt felfedezés</td><td>Idempotens: a bejegyzés állapota változatlan.</td></tr>
+<tr><td>Befejezés</td><td>Azonos döntéssorozat</td><td>Ugyanaz a befejezés aktiválódik.</td></tr>
+</table>
+
+<h3 id="te82">8.2 Tesztelési szintek és beépítési sorrend</h3>
+
+<table>
+<tr><th>Szint</th><th>Mit vizsgál</th><th>Eszköz</th></tr>
+<tr><td>Unit</td><td>Értéktípusok, feltételkiértékelő, codec, eredmény típusok</td><td>Injektált óra, véletlen, memóriabeli repository</td></tr>
+<tr><td>Integration</td><td>SaveService és SQLite repository együttműködése</td><td>Teszt SQLite fájl, tranzakciós ellenőrzés</td></tr>
+<tr><td>System (szimulált)</td><td>Teljes játékciklus egy rövid pályán</td><td>Fej nélküli SimulationCoordinator, scriptelt input</td></tr>
+<tr><td>Manual / UI</td><td>Főmenü, HUD, készlet, mentés/betöltés, beállítások</td><td>Kézi teszt, képernyőfelvétel, jegyzőkönyv</td></tr>
+</table>
+
+<h3 id="te83">8.3 A 39 SRS-funkcionális követelmény visszakövetése</h3>
+
+<table>
+<tr><th>SRS-csoport</th><th>Implementációs elem</th><th>Tesztelési szint</th></tr>
+<tr><td>FR-01–FR-03</td><td>GameController, GameUIController</td><td>Unit, Manual</td></tr>
+<tr><td>FR-04–FR-10</td><td>PlayerController, WorldInteractionService</td><td>Unit, System</td></tr>
+<tr><td>FR-11–FR-15</td><td>InventoryService, ItemEffect</td><td>Unit, System</td></tr>
+<tr><td>FR-16–FR-21</td><td>PerceptionSystem, CreatureAIController</td><td>Unit, System</td></tr>
+<tr><td>FR-22–FR-27</td><td>DirectorAIController, WorldEventExecutor</td><td>Unit, System</td></tr>
+<tr><td>FR-28–FR-31</td><td>QuestService, JournalService, EndingResolver</td><td>Unit, System</td></tr>
+<tr><td>FR-32–FR-34</td><td>SaveService, SnapshotCodec, ISaveRepository</td><td>Integration, Manual</td></tr>
+<tr><td>FR-35–FR-39</td><td>SpatialAudioService, SettingsService, AccessibilityPresenter</td><td>Manual, UI</td></tr>
+</table>
+
+<h3 id="te84">8.4 Az UC-01-UC-16 használati esetek tesztkapcsolata</h3>
+
+<table>
+<tr><th>Használati eset</th><th>Érintett komponensek</th><th>Teszt típusa</th></tr>
+<tr><td>UC-01 Játék indítása</td><td>GameController, GameUIController</td><td>Unit, Manual</td></tr>
+<tr><td>UC-02 Mozgás és navigáció</td><td>PlayerController, StationGraph</td><td>Unit, System</td></tr>
+<tr><td>UC-03 Rejtőzködés</td><td>HidingSpotState, VisibilityService</td><td>Unit, System</td></tr>
+<tr><td>UC-04 Erőforrás gyűjtése</td><td>InventoryService, InteractionService</td><td>Unit, System</td></tr>
+<tr><td>UC-05 Tárgy használata</td><td>ItemEffect, InventoryService</td><td>Unit</td></tr>
+<tr><td>UC-06 Csapda állítása</td><td>TrapPlacementService</td><td>Unit, System</td></tr>
+<tr><td>UC-07 Környezeti interakció</td><td>InteractionService</td><td>Unit, System</td></tr>
+<tr><td>UC-08 Mentés és betöltés</td><td>SaveService, SnapshotCodec, ISaveRepository</td><td>Integration, Manual</td></tr>
+<tr><td>UC-09 Napló megnyitása</td><td>JournalService</td><td>Unit, Manual</td></tr>
+<tr><td>UC-10 Beállítások</td><td>SettingsService, UserSettings</td><td>Unit, Manual</td></tr>
+<tr><td>UC-11–UC-16 MI-viselkedés</td><td>PerceptionSystem, CreatureAIController, DirectorAIController</td><td>Unit, System</td></tr>
+</table>
+
+<h2 id="megfeleltetes">9. H4-H5 megfeleltetés és változások</h2>
+
+<h3 id="m91">9.1 Konzisztenciaellenőrzés, tudatos finomítások</h3>
+
+<table>
+<tr><th>Terület</th><th>H4 döntés</th><th>H5 finomítás</th><th>Indok</th></tr>
+<tr><td>Csomagolás</td><td>9 csomag</td><td>7 csomag (domain, application, world, ai, persistence, infrastructure, presentation)</td><td>A domain és az infrastruktúra szétválasztása tisztább függőségi irányt ad.</td></tr>
+<tr><td>MentésKezelő</td><td>Egy fogalmi osztály</td><td>SaveService + SnapshotCodec + ISaveRepository</td><td>Együttműködő, önállóan tesztelhető komponensek.</td></tr>
+<tr><td>Tárgy hierarchia</td><td>Öröklődés (Tárgy → Fogyóeszköz, Csapda stb.)</td><td>ItemDefinition + IItemEffect kompozíció</td><td>Könnyebb bővíthetőség, kisebb osztályszám.</td></tr>
+<tr><td>Rendező-MI vezérlése</td><td>Ütemezett események</td><td>EventRequest és WorldEventValidator</td><td>Auditálható, visszautasítható eseménykezelés.</td></tr>
+<tr><td>LényMI bemenete</td><td>Észlelési események</td><td>PerceptionFrame és PerceptionMemory</td><td>Szabályos észlelés központilag biztosított.</td></tr>
+<tr><td>Rendszerterv képernyőállapotai</td><td>Képernyőleírások</td><td>GameUIController és GameViewModel</td><td>A UI nem ír közvetlenül WorldState-et.</td></tr>
+</table>
+
+<h2 id="forrasok">10. Kapcsolódó dokumentumok</h2>
+
+<ul>
+<li>Software követelmény specifikáció: FR-01–FR-39, UC-01–UC-16</li>
+<li>Vízió dokumentum: játékpozicionálás, célközönség, fő jellemzők</li>
+<li>Projekt terv: mérföldkövek, erőforrások, kockázatkezelés</li>
+<li>Szótár: fogalmi egységesítés, H4-ben frissítve</li>
+<li>Analízis modell: 31 osztály, 7 alrendszer, Mileff-formátumú táblázatok</li>
+<li>Rendszertervezés: felület, adattárolás, perzisztencia, funkcionális kiegészítések</li>
+<li>Felhasználói dokumentáció: kézikönyv, képernyőtervek felhasználói szemszögből</li>
+</ul>
+
+<p>Vissza a lap tetejére: <a href="#top">ugrás a címlapra</a>.</p>
+
+</body>
+</html>

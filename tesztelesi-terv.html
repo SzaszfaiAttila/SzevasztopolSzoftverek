@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<title>Tesztelési terv – Visszhang (Echo)</title>
+</head>
+<body>
+
+<h1>TESZTELÉSI TERV</h1>
+
+<table>
+<tr><th>Projekt neve</th><td>Visszhang (Echo)</td></tr>
+<tr><th>Csoport neve</th><td>Szevasztopol Szoftverek</td></tr>
+<tr><th>Dokumentum típusa</th><td>Tesztelési terv</td></tr>
+<tr><th>Mérföldkő</th><td>H5</td></tr>
+<tr><th>Verzió</th><td>1.0</td></tr>
+<tr><th>Készítette</th><td>Szevasztopol Szoftverek csapat</td></tr>
+<tr><th>Intézmény</th><td>Miskolci Egyetem</td></tr>
+</table>
+
+<h2>Verziótörténet</h2>
+<table>
+<tr><th>Verzió</th><th>Leírás</th><th>Szerző</th></tr>
+<tr><td>1.0</td><td>Tesztelési terv: 10 kézi teszteset a skeleton prototípuson, 10 automatizálható teszteset az osztálymetódusokra, tesztkörnyezet, tesztadatok, követelmény-lefedettség és hibakezelési eljárás.</td><td>Szevasztopol Szoftverek</td></tr>
+</table>
+
+<h2>Tartalomjegyzék</h2>
+<ul>
+<li><a href="#bevezetes">1. Bevezetés</a>
+  <ul>
+  <li><a href="#b11">1.1 Cél és hatókör</a></li>
+  <li><a href="#b12">1.2 Kapcsolódó dokumentumok</a></li>
+  </ul>
+</li>
+<li><a href="#strategia">2. Tesztelési stratégia és környezet</a>
+  <ul>
+  <li><a href="#s21">2.1 Tesztelési szintek</a></li>
+  <li><a href="#s22">2.2 Tesztkörnyezet</a></li>
+  <li><a href="#s23">2.3 Tesztadatok</a></li>
+  </ul>
+</li>
+<li><a href="#kezi">3. Kézi tesztesetek</a></li>
+<li><a href="#automatizalt">4. Automatizált tesztesetek</a></li>
+<li><a href="#lefedettseg">5. Követelmény-lefedettség</a>
+  <ul>
+  <li><a href="#l51">5.1 Funkcionális követelmények</a></li>
+  <li><a href="#l52">5.2 Használati esetek</a></li>
+  </ul>
+</li>
+<li><a href="#vegrehajtas">6. Végrehajtás és hibakezelés</a>
+  <ul>
+  <li><a href="#v61">6.1 Végrehajtási sorrend</a></li>
+  <li><a href="#v62">6.2 Súlyossági szintek</a></li>
+  <li><a href="#v63">6.3 Tesztjegyzőkönyv sablon</a></li>
+  </ul>
+</li>
+<li><a href="#forrasok">7. Kapcsolódó dokumentumok</a></li>
+</ul>
+
+<h2 id="bevezetes">1. Bevezetés</h2>
+
+<h3 id="b11">1.1 Cél és hatókör</h3>
+
+<p>A dokumentum a Visszhang (Echo) skeleton prototípusának tesztelési tervét tartalmazza. A terv két részből áll: <strong>kézi tesztesetekből</strong>, amelyek a felhasználó szemszögéből vizsgálják a prototípus viselkedését, és <strong>automatizált tesztesetekből</strong>, amelyek az osztálymetódusok működését ellenőrzik. Mindkét rész 10 tesztesetet tartalmaz táblázatos formában, a végrehajtás eredményének jelölésére szolgáló oszloppal.</p>
+
+<p>A terv a H5 mérföldkőhöz kapcsolódik, és a <code>skeleton.html</code> prototípuson végrehajtható. Az automatikus tesztesetek azon osztályok metódusaira vonatkoznak, amelyeket a prototípus és az objektumtervezés egyaránt tartalmaz.</p>
+
+<h3 id="b12">1.2 Kapcsolódó dokumentumok</h3>
+
+<table>
+<tr><th>Dokumentum</th><th>Felhasználás</th></tr>
+<tr><td>Software követelmény specifikáció</td><td>FR-01–FR-39, UC-01–UC-16 azonosítók; a lefedettségi mátrix alapja.</td></tr>
+<tr><td>OO analízis modell</td><td>Alrendszerek és felelősségek; a tesztesetek célobjektumai.</td></tr>
+<tr><td>OO rendszertervezés</td><td>Képernyőállapotok, mentési folyamat, MI-adatfolyam.</td></tr>
+<tr><td>OO objektumtervezési dokumentum</td><td>Osztálykatalógus, interfészek, metódusok.</td></tr>
+<tr><td>Skeleton implementáció</td><td>A kézi tesztek futtatási célja; a prototípus forrása.</td></tr>
+<tr><td>Felhasználói dokumentáció</td><td>Képernyőállapotok, irányítás, mentés és betöltés.</td></tr>
+</table>
+
+<h2 id="strategia">2. Tesztelési stratégia és környezet</h2>
+
+<h3 id="s21">2.1 Tesztelési szintek</h3>
+
+<table>
+<tr><th>Szint</th><th>Vizsgálat tárgya</th><th>Módszer</th></tr>
+<tr><td>Kézi tesztelés</td><td>A prototípus viselkedése a felhasználó szemszögéből: képernyőállapotok, mozgás, interakció, mentés, beállítások, megjelenítés.</td><td>Böngészőben végrehajtott lépéssor, megfigyelt eredmény.</td></tr>
+<tr><td>Automatizált tesztelés</td><td>Az osztálymetódusok működése: visszatérési értékek, invariánsok, állapotváltozások.</td><td>Tesztfuttató által végrehajtott egységtesztek.</td></tr>
+</table>
+
+<h3 id="s22">2.2 Tesztkörnyezet</h3>
+
+<table>
+<tr><th>Elem</th><th>Leírás</th></tr>
+<tr><td>Prototípus</td><td><code>skeleton.html</code> egyetlen HTML-fájl, böngészőben futtatható.</td></tr>
+<tr><td>Böngésző</td><td>Modern asztali böngésző (Chrome, Firefox, Edge), JavaScript engedélyezve.</td></tr>
+<tr><td>Kézi tesztelés</td><td>A prototípus megnyitása és a lépések végrehajtása; az eredmény megfigyelése és rögzítése.</td></tr>
+<tr><td>Automatizált tesztelés</td><td>Az osztályok tesztfuttatóban történő példányosítása és a metódusok hívása.</td></tr>
+</table>
+
+<h3 id="s23">2.3 Tesztadatok</h3>
+
+<table>
+<tr><th>Kód</th><th>Tesztadat</th><th>Felhasználás</th></tr>
+<tr><td>AD-01</td><td>Alapértelmezett kezdőállapot, üres készlet.</td><td>Minden kézi teszt kiindulópontja.</td></tr>
+<tr><td>AD-02</td><td>Felvehető tárgy a játékos celláján.</td><td>M-05, M-06 tesztek.</td></tr>
+<tr><td>AD-03</td><td>Fal a játékos mellett.</td><td>M-04, A-06, A-07 tesztek.</td></tr>
+<tr><td>AD-04</td><td>Kijárat cella a pályán.</td><td>M-09 teszt.</td></tr>
+<tr><td>AD-05</td><td>Lény a játékos látótávolságán belül.</td><td>M-08 teszt.</td></tr>
+<tr><td>AD-06</td><td>Megtelt készlet (6 tárgy).</td><td>A-01 teszt.</td></tr>
+<tr><td>AD-07</td><td>Érvényes mentési pillanatkép.</td><td>M-07, A-04, A-05 tesztek.</td></tr>
+<tr><td>AD-08</td><td>Létező és nem létező mentési hely.</td><td>M-07 teszt.</td></tr>
+</table>
+
+<h2 id="kezi">3. Kézi tesztesetek</h2>
+
+<p>A táblázat 10 kézi tesztesetet tartalmaz. Minden teszteset egy konkrét felhasználói műveletet és elvárt eredményt ír le. Az <strong>Eredmény</strong> oszlopban a teszt végrehajtása után jelölhető a sikeresség.</p>
+
+<table>
+<tr><th>ID</th><th>Teszteset</th><th>Lépések</th><th>Elvárt eredmény</th><th>Eredmény</th></tr>
+
+<tr>
+<td>M-01</td>
+<td>Főmenü megjelenítése</td>
+<td>Nyisd meg a <code>skeleton.html</code> fájlt böngészőben.</td>
+<td>A VISSZHANG cím, a négy menüpont (Új játék, Betöltés, Beállítások, súgósor) és az irányítási súgó látható.</td>
+<td>
+<label><input type="checkbox"> Sikeres</label><br>
+<label><input type="checkbox"> Sikertelen</label><br>
+<label><input type="checkbox"> Nem futtatva</label>
+</td>
+</tr>
+
+<tr>
+<td>M-02</td>
+<td>Új játék indítása</td>
+<td>Nyomd meg az <code>1</code> billentyűt a főmenüben.</td>
+<td>A játékmenet képernyő jelenik meg; a játékos a P betű helyén áll; a HUD mutatja az életerőt (100), a feszültséget és a lény állapotát.</td>
+<td>
+<label><input type="checkbox"> Sikeres</label><br>
+<label><input type="checkbox"> Sikertelen</label><br>
+<label><input type="checkbox"> Nem futtatva</label>
+</td>
+</tr>
+
+<tr>
+<td>M-03</td>
+<td>Mozgás W/A/S/D-vel</td>
+<td>Nyomd meg a W, A, S, D billentyűket külön-külön.</td>
+<td>A játékos minden esetben egy cellát lép a megadott irányba, ha a célcella nem fal.</td>
+<td>
+<label><input type="checkbox"> Sikeres</label><br>
+<label><input type="checkbox"> Sikertelen</label><br>
+<label><input type="checkbox"> Nem futtatva</label>
+</td>
+</tr>
+
+<tr>
+<td>M-04</td>
+<td>Fal blokkolása</td>
+<td>Mozgasd a játékost egy fal irányába (a pálya szélén vagy belső falnál).</td>
+<td>A játékos nem lép a falra; a pozíció változatlan.</td>
+<td>
+<label><input type="checkbox"> Sikeres</label><br>
+<label><input type="checkbox"> Sikertelen</label><br>
+<label><input type="checkbox"> Nem futtatva</label>
+</td>
+</tr>
+
+<tr>
+<td>M-05</td>
+<td>Tárgyfelvétel</td>
+<td>Mozgasd a játékost egy sárga tárgy cellájára, majd nyomd meg az <code>E</code> billentyűt.</td>
+<td>A tárgy eltűnik a pályáról; a naplósávban megjelenik a "Felvetted: ..." üzenet; a HUD érintetlen.</td>
+<td>
+<label><input type="checkbox"> Sikeres</label><br>
+<label><input type="checkbox"> Sikertelen</label><br>
+<label><input type="checkbox"> Nem futtatva</label>
+</td>
+</tr>
+
+<tr>
+<td>M-06</td>
+<td>Készletnézet és tárgyhasználat</td>
+<td>Nyomd meg a <code>Tab</code> billentyűt, majd az <code>1</code> billentyűt a készletnézetben.</td>
+<td>A készletnézet mutatja a felvett tárgyakat leírással; az <code>1</code> használja az első tárgyat; a tárgy mennyisége csökken.</td>
+<td>
+<label><input type="checkbox"> Sikeres</label><br>
+<label><input type="checkbox"> Sikertelen</label><br>
+<label><input type="checkbox"> Nem futtatva</label>
+</td>
+</tr>
+
+<tr>
+<td>M-07</td>
+<td>Mentés és betöltés</td>
+<td>Nyomd meg az <code>Esc</code> billentyűt, majd az <code>S</code> billentyűt; ezután lépj el a pozícióból, majd nyomd meg az <code>L</code> billentyűt.</td>
+<td>A mentés létrejön; a betöltés után a játékos visszakerül a mentés pillanatában elfoglalt pozíciójára; a készlet és a napló állapota megmarad.</td>
+<td>
+<label><input type="checkbox"> Sikeres</label><br>
+<label><input type="checkbox"> Sikertelen</label><br>
+<label><input type="checkbox"> Nem futtatva</label>
+</td>
+</tr>
+
+<tr>
+<td>M-08</td>
+<td>Lény reakciója közelségre</td>
+<td>Közelíts a lényhez (lila kör) néhány cellányira, és figyeld a HUD "Lény:" mezőjét.</td>
+<td>A lény állapota "patrol"-ról "suspicious"-ra, majd közvetlen közelről "chase"-re vált; a naplósáv a közeledés hatását tükrözi.</td>
+<td>
+<label><input type="checkbox"> Sikeres</label><br>
+<label><input type="checkbox"> Sikertelen</label><br>
+<label><input type="checkbox"> Nem futtatva</label>
+</td>
+</tr>
+
+<tr>
+<td>M-09</td>
+<td>Kijárat elérése</td>
+<td>Mozgasd a játékost a zöld kijárat cellájára.</td>
+<td>A játékmenet "ending" állapotba vált; a "JÁTÉK VÉGE" képernyő megjelenik a sikeres kijutás szövegével.</td>
+<td>
+<label><input type="checkbox"> Sikeres</label><br>
+<label><input type="checkbox"> Sikertelen</label><br>
+<label><input type="checkbox"> Nem futtatva</label>
+</td>
+</tr>
+
+<tr>
+<td>M-10</td>
+<td>Megjelenítés nagyításkor</td>
+<td>Módosítsd a böngésző nagyítását (Ctrl + '+' / Ctrl + '-') 50% és 200% között.</td>
+<td>A játéktér arányosan nagyítható vagy kicsinyíthető; a HUD és a naplósáv nem csúszik egymásra; a játék működése nem akad meg.</td>
+<td>
+<label><input type="checkbox"> Sikeres</label><br>
+<label><input type="checkbox"> Sikertelen</label><br>
+<label><input type="checkbox"> Nem futtatva</label>
+</td>
+</tr>
+</table>
+
+<h2 id="automatizalt">4. Automatizált tesztesetek</h2>
+
+<p>A táblázat 10 automatizálható tesztesetet tartalmaz. Minden teszteset egy konkrét osztály egy metódusát vizsgálja, meghatározott bemenettel és elvárt kimenettel. Az <strong>Eredmény</strong> oszlopban a teszt végrehajtása után jelölhető a sikeresség.</p>
+
+<table>
+<tr><th>ID</th><th>Tesztelt metódus</th><th>Bemenet</th><th>Elvárt kimenet</th><th>Eredmény</th></tr>
+
+<tr>
+<td>A-01</td>
+<td><code>Inventory.add(itemId, qty)</code></td>
+<td>Megtelt készlet (6 tárgy), új tárgy hozzáadása.</td>
+<td><code>err('CAPACITY')</code> visszatérés; a készlet tartalma változatlan.</td>
+<td>
+<label><input type="checkbox"> Sikeres</label><br>
+<label><input type="checkbox"> Sikertelen</label><br>
+<label><input type="checkbox"> Nem futtatva</label>
+</td>
+</tr>
+
+<tr>
+<td>A-02</td>
+<td><code>Inventory.remove(itemId, qty)</code></td>
+<td>Készletben 2 db tárgy, 1 db eltávolítása.</td>
+<td><code>ok()</code> visszatérés; a tárgy mennyisége 2-ről 1-re csökken; 0 darabnál a tárgy eltűnik a készletből.</td>
+<td>
+<label><input type="checkbox"> Sikeres</label><br>
+<label><input type="checkbox"> Sikertelen</label><br>
+<label><input type="checkbox"> Nem futtatva</label>
+</td>
+</tr>
+
+<tr>
+<td>A-03</td>
+<td><code>PlayerState.health</code> sérülés</td>
+<td>Játékos életereje 100, 30 egység sérülés.</td>
+<td>Életerő 70; ha a sérülés nagyobb, mint az életerő, az érték 0, nem negatív.</td>
+<td>
+<label><input type="checkbox"> Sikeres</label><br>
+<label><input type="checkbox"> Sikertelen</label><br>
+<label><input type="checkbox"> Nem futtatva</label>
+</td>
+</tr>
+
+<tr>
+<td>A-04</td>
+<td><code>WorldState.makeSnapshot()</code></td>
+<td>Ismert világállapot (játékos pozíció, készlet, lény, rendező).</td>
+<td>A visszaadott pillanatkép tartalmazza a version, timestamp, gameTime, seed, player, inventory, creature, director, interactables és goal mezőket.</td>
+<td>
+<label><input type="checkbox"> Sikeres</label><br>
+<label><input type="checkbox"> Sikertelen</label><br>
+<label><input type="checkbox"> Nem futtatva</label>
+</td>
+</tr>
+
+<tr>
+<td>A-05</td>
+<td><code>WorldState.fromSnapshot(snap)</code></td>
+<td>Érvényes pillanatkép egy korábbi állapotból.</td>
+<td>Az új WorldState játékospozíciója, életereje, készlete, lényállapota és rendező-állapota megegyezik a pillanatképben rögzítettekkel.</td>
+<td>
+<label><input type="checkbox"> Sikeres</label><br>
+<label><input type="checkbox"> Sikertelen</label><br>
+<label><input type="checkbox"> Nem futtatva</label>
+</td>
+</tr>
+
+<tr>
+<td>A-06</td>
+<td><code>Area.isWall(x, y)</code></td>
+<td>Pályán belüli falcella, pályán belüli járható cella, pályán kívüli koordináta.</td>
+<td>Falcella: <code>true</code>; járható cella: <code>false</code>; pályán kívüli koordináta: <code>true</code>.</td>
+<td>
+<label><input type="checkbox"> Sikeres</label><br>
+<label><input type="checkbox"> Sikertelen</label><br>
+<label><input type="checkbox"> Nem futtatva</label>
+</td>
+</tr>
+
+<tr>
+<td>A-07</td>
+<td><code>GameController.movePlayer(dx, dy)</code></td>
+<td>Játékos fal mellett, mozgás a fal irányába.</td>
+<td><code>err('WALL')</code> visszatérés; a játékos pozíciója változatlan.</td>
+<td>
+<label><input type="checkbox"> Sikeres</label><br>
+<label><input type="checkbox"> Sikertelen</label><br>
+<label><input type="checkbox"> Nem futtatva</label>
+</td>
+</tr>
+
+<tr>
+<td>A-08</td>
+<td><code>GameController.interact()</code></td>
+<td>Játékos tárgy celláján, interakció.</td>
+<td>A tárgy bekerül a készletbe; az interakciós elem <code>consumed</code> jelzése <code>true</code>-ra vált; a napló új bejegyzést kap.</td>
+<td>
+<label><input type="checkbox"> Sikeres</label><br>
+<label><input type="checkbox"> Sikertelen</label><br>
+<label><input type="checkbox"> Nem futtatva</label>
+</td>
+</tr>
+
+<tr>
+<td>A-09</td>
+<td><code>PerceptionSystem.sample(world)</code></td>
+<td>Lény 5 cella távolságra, játékos <code>noise</code> értéke 0.1.</td>
+<td>Üres stimuluslista (nincs észlelés); a stimulus csak 4 cellán belül vagy hanghatás esetén keletkezik.</td>
+<td>
+<label><input type="checkbox"> Sikeres</label><br>
+<label><input type="checkbox"> Sikertelen</label><br>
+<label><input type="checkbox"> Nem futtatva</label>
+</td>
+</tr>
+
+<tr>
+<td>A-10</td>
+<td><code>DirectorAIController.plan()</code></td>
+<td>Feszültségszint 20, <code>cooldownUntil</code> a jelenlegi játékidő után van.</td>
+<td><code>null</code> visszatérés (nincs esemény), mert a cooldown aktív; a feszültségszint változatlan marad a cooldown alatt.</td>
+<td>
+<label><input type="checkbox"> Sikeres</label><br>
+<label><input type="checkbox"> Sikertelen</label><br>
+<label><input type="checkbox"> Nem futtatva</label>
+</td>
+</tr>
+</table>
+
+<h2 id="lefedettseg">5. Követelmény-lefedettség</h2>
+
+<h3 id="l51">5.1 Funkcionális követelmények</h3>
+
+<p>Az alábbi táblázat a tesztek és a követelmények közötti kapcsolatot mutatja. A prototípus nem fedi le mind a 39 követelményt; a táblázat csak azokat a követelményeket sorolja fel, amelyekhez a tesztek kapcsolódnak.</p>
+
+<table>
+<tr><th>Követelmény</th><th>Rövid leírás</th><th>Kapcsolódó teszt</th></tr>
+<tr><td>FR-02</td><td>Kezdő játékállapot</td><td>M-02</td></tr>
+<tr><td>FR-03</td><td>Szünet és idő</td><td>M-07</td></tr>
+<tr><td>FR-04</td><td>Mozgás</td><td>M-03, A-07</td></tr>
+<tr><td>FR-08</td><td>Összekapcsolt területek és akadályok</td><td>M-04, A-06</td></tr>
+<tr><td>FR-11</td><td>Tárgyfelvétel</td><td>M-05, A-01, A-08</td></tr>
+<tr><td>FR-12</td><td>Fogyóeszköz használat</td><td>M-06, A-02</td></tr>
+<tr><td>FR-16</td><td>Lény-MI állapotgép</td><td>M-08</td></tr>
+<tr><td>FR-17</td><td>Jogos észlelés</td><td>A-09</td></tr>
+<tr><td>FR-22</td><td>Feszültségbecslés</td><td>A-10</td></tr>
+<tr><td>FR-32</td><td>Mentés és betöltés</td><td>M-07, A-04, A-05</td></tr>
+<tr><td>FR-39</td><td>Felbontás és skálázás</td><td>M-10</td></tr>
+</table>
+
+<h3 id="l52">5.2 Használati esetek</h3>
+
+<table>
+<tr><th>Használati eset</th><th>Rövid leírás</th><th>Kapcsolódó teszt</th></tr>
+<tr><td>UC-01</td><td>Játék indítása</td><td>M-01, M-02</td></tr>
+<tr><td>UC-02</td><td>Mozgás és navigáció</td><td>M-03, M-04</td></tr>
+<tr><td>UC-04</td><td>Erőforrások gyűjtése</td><td>M-05, A-01, A-08</td></tr>
+<tr><td>UC-05</td><td>Tárgy használata</td><td>M-06, A-02</td></tr>
+<tr><td>UC-08</td><td>Mentés és betöltés</td><td>M-07, A-04, A-05</td></tr>
+<tr><td>UC-09</td><td>Játék befejezése</td><td>M-09</td></tr>
+<tr><td>UC-11</td><td>Lény érzékelése és irányítása</td><td>M-08, A-09</td></tr>
+<tr><td>UC-14</td><td>Feszültségszabályozás</td><td>A-10</td></tr>
+</table>
+
+<h2 id="vegrehajtas">6. Végrehajtás és hibakezelés</h2>
+
+<h3 id="v61">6.1 Végrehajtási sorrend</h3>
+
+<table>
+<tr><th>Sorrend</th><th>Lépés</th><th>Kapcsolódó tesztek</th></tr>
+<tr><td>1</td><td>Prototípus megnyitása és a képernyőállapotok ellenőrzése.</td><td>M-01, M-02</td></tr>
+<tr><td>2</td><td>Mozgás, falak és interakció ellenőrzése.</td><td>M-03, M-04, M-05</td></tr>
+<tr><td>3</td><td>Készlet, tárgyhasználat és mentés ellenőrzése.</td><td>M-06, M-07</td></tr>
+<tr><td>4</td><td>Lény-MI viselkedés és befejezés ellenőrzése.</td><td>M-08, M-09</td></tr>
+<tr><td>5</td><td>Megjelenítés és skálázás ellenőrzése.</td><td>M-10</td></tr>
+<tr><td>6</td><td>Automatizált tesztek futtatása az osztálymetódusokon.</td><td>A-01 – A-10</td></tr>
+</table>
+
+<h3 id="v62">6.2 Súlyossági szintek</h3>
+
+<table>
+<tr><th>Szint</th><th>Jelentés</th><th>Példa</th></tr>
+<tr><td>Kritikus</td><td>Adatvesztés, összeomlás, teljes játékblokkolás.</td><td>A mentés nem hozható vissza, a prototípus nem indul.</td></tr>
+<tr><td>Magas</td><td>Fő funkció hibás, a játék nem játszható végig.</td><td>A játékos nem tud mozogni, a tárgyfelvétel nem működik.</td></tr>
+<tr><td>Közepes</td><td>Működés megvan, de hibás visszajelzés vagy kezelési akadály.</td><td>A naplósáv nem mutatja az interakció üzenetét.</td></tr>
+<tr><td>Alacsony</td><td>Kozmetikai vagy dokumentációs eltérés.</td><td>Elcsúszó szöveg szélsőséges nagyításnál.</td></tr>
+</table>
+
+<h3 id="v63">6.3 Tesztjegyzőkönyv sablon</h3>
+
+<table>
+<tr><th>Mező</th><th>Kitöltés</th></tr>
+<tr><td>Teszt azonosító</td><td>M-__ vagy A-__</td></tr>
+<tr><td>Kapcsolódó követelmény</td><td>FR-__ / UC-__</td></tr>
+<tr><td>Dátum és végrehajtó</td><td>A végrehajtás után kitöltendő</td></tr>
+<tr><td>Bemenet / seed</td><td>AD-__ és konkrét értékek</td></tr>
+<tr><td>Megfigyelt kimenet</td><td>A végrehajtás után kitöltendő</td></tr>
+<tr><td>Elvárt kimenet</td><td>A teszteset táblázata szerint</td></tr>
+<tr><td>Státusz</td><td>Sikeres / Sikertelen / Nem futtatva</td></tr>
+<tr><td>Hibaazonosító</td><td>Sikertelen teszt esetén</td></tr>
+</table>
+
+<h2 id="forrasok">7. Kapcsolódó dokumentumok</h2>
+
+<ul>
+<li>Software követelmény specifikáció</li>
+<li>Vízió dokumentum</li>
+<li>Projekt terv</li>
+<li>Szótár</li>
+<li>Felhasználói dokumentáció</li>
+<li>OO analízis modell</li>
+<li>OO rendszertervezés</li>
+<li>OO objektumtervezési dokumentum</li>
+<li>Skeleton implementáció</li>
+</ul>
+
+<p>Vissza a lap tetejére: <a href="#top">ugrás a címlapra</a>.</p>
+
+</body>
+</html>

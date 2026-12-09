@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<title>Visszhang (Echo) - Skeleton prototípus</title>
+<style>
+  body { margin: 0; padding: 0; background: #111; display: flex; justify-content: center; align-items: center; min-height: 100vh; font-family: monospace; }
+  canvas { border: 2px solid #333; background: #1a1a2e; }
+</style>
+</head>
+<body>
+<canvas id="game" width="640" height="480"></canvas>
+<script>
+// ============ Common ============
+const ok = (v) => ({ ok: true, value: v });
+const err = (c, m) => ({ ok: false, error: { code: c, message: m } });
+
+// ============ Map ============
+const MAP = [
+  "################",
+  "#P.............#",
+  "#..............#",
+  "#...##....##...#",
+  "#...##....##...#",
+  "#..............#",
+  "#..............#",
+  "#...##....##...#",
+  "#...##....##...#",
+  "#............E.#",
+  "#..............#",
+  "################"
+];
+const TILE = 40;
+const COLS = 16;
+const ROWS = 12;
+
+// ============ Tuning ============
+const CREATURE_MOVE_COOLDOWN = {
+  patrol: 0.7,
+  suspicious: 0.5,
+  chase: 0.35,
+  lose: 0.5
+};
+const CREATURE_ATTACK_COOLDOWN = 1.5;
+const CREATURE_ATTACK_DAMAGE = 20;
+
+// ============ Domain ============
+class Vector2 {
+  constructor(x, y) { this.x = x; this.y = y; }
+  equals(o) { return this.x === o.x && this.y === o.y; }
+  clone() { return new Vector2(this.x, this.y); }
+  add(dx, dy) { return new Vector2(this.x + dx, this.y + dy); }
+}
+
+class ItemDefinition {
+  constructor(id, name, description) {
+    this.id = id;
+    this.name = name;
+    this.description = description;
+  }
+}
+
+const ITEMS = {
+  medkit: new ItemDefinition('medkit', 'Elsősegélycsomag', 'Helyreállítja az életerőt.'),
+  flare: new ItemDefinition('flare', 'Jelzőfény', 'Eltereli a lény figyelmét.')
+};
+
+class Inventory {
+  constructor(capacity = 6) {
+    this.capacity = capacity;
+    this.items = new Map();
+  }
+  add(itemId, qty = 1) {
+    const cur = this.items.get(itemId) || 0;
+    if (cur + qty > this.capacity) return err('CAPACITY', 'A készlet megtelt.');
+    this.items.set(itemId, cur + qty);
+    return ok();
+  }
+  remove(itemId, qty = 1) {
+    const cur = this.items.get(itemId) || 0;
+    if (cur < qty) return err('EMPTY', 'Nincs elég tárgy.');
+    if (cur === qty) this.items.delete(itemId);
+    else this.items.set(itemId, cur - qty);
+    return ok();
+  }
+  has(itemId) { return this.items.has(itemId); }
+  list() {
+    return [...this.items.entries()].map(([id, qty]) => ({ item: ITEMS[id], qty }));
+  }
+}
+
+class PlayerState {
+  constructor(x, y) {
+    this.position = new Vector2(x, y);
+    this.health = 100;
+    this.noise = 0;
+    this.isHidden = false;
+    this.mode = 'walk';
+  }
+}
+
+class CreatureState {
+  constructor(x, y) {
+    this.position = new Vector2(x, y);
+    this.mode = 'patrol';
+    this.suspicion = 0;
+    this.patrolDir = new Vector2(1, 0);
+    this.lastKnownPosition = null;
+    this.moveCooldown = 0;
+    this.attackCooldown = 0;
+  }
+}
+
+class DirectorState {
+  constructor() {
+    this.tension = 20;
+    this.cooldownUntil = 0;
+    this.lastEvent = null;
+  }
+}
+
+class Interactable {
+  constructor(id, x, y, type, itemId = null) {
+    this.id = id;
+    this.position = new Vector2(x, y);
+    this.type = type;
+    this.itemId = itemId;
+    this.consumed = false;
+  }
+}
+
+class Area {
+  constructor() {
+    this.tiles = MAP.map(row => row.split(''));
+    this.interactables = [
+      new Interactable('i1', 3, 3, 'item', 'medkit'),
+      new Interactable('i2', 9, 8, 'item', 'flare'),
+      new Interactable('t1', 14, 1, 'terminal')
+    ];
+  }
+  isWall(x, y) {
+    if (x < 0 || x >= COLS || y < 0 || y >= ROWS) return true;
+    return this.tiles[y][x] === '#';
+  }
+  exitPosition() {
+    for (let y = 0; y < ROWS; y++)
+      for (let x = 0; x < COLS; x++)
+        if (this.tiles[y][x] === 'E') return new Vector2(x, y);
+    return null;
+  }
+  playerStart() {
+    for (let y = 0; y < ROWS; y++)
+      for (let x = 0; x < COLS; x++)
+        if (this.tiles[y][x] === 'P') return new Vector2(x, y);
+    return new Vector2(1, 1);
+  }
+  interactableAt(x, y) {
+    return this.interactables.find(i => !i.consumed && i.position.x === x && i.position.y === y);
+  }
+}
+
+class WorldState {
+  constructor(seed = Date.now()) {
+    this.phase = 'playing';
+    this.gameTime = 0;
+    this.seed = seed;
+    this.area = new Area();
+    const start = this.area.playerStart();
+    this.player = new PlayerState(start.x, start.y);
+    this.inventory = new Inventory();
+    this.creature = new CreatureState(8, 6);
+    this.director = new DirectorState();
+    this.exit = this.area.exitPosition();
+    this.log = [];
+    this.goal = 'Találd meg a kijáratot.';
+  }
+  validate() {
+    if (this.area.isWall(this.player.position.x, this.player.position.y))
+      return err('INVALID', 'A játékos falon áll.');
+    return ok();
+  }
+  makeSnapshot() {
+    return {
+      version: 1,
+      timestamp: Date.now(),
+      gameTime: this.gameTime,
+      seed: this.seed,
+      player: { x: this.player.position.x, y: this.player.position.y, health: this.player.health },
+      inventory: [...this.inventory.items.entries()],
+      creature: {
+        x: this.creature.position.x,
+        y: this.creature.position.y,
+        mode: this.creature.mode,
+        suspicion: this.creature.suspicion,
+        lastKnownX: this.creature.lastKnownPosition ? this.creature.lastKnownPosition.x : null,
+        lastKnownY: this.creature.lastKnownPosition ? this.creature.lastKnownPosition.y : null
+      },
+      director: { tension: this.director.tension, cooldownUntil: this.director.cooldownUntil },
+      interactables: this.area.interactables.map(i => ({ id: i.id, consumed: i.consumed })),
+      goal: this.goal
+    };
+  }
+  static fromSnapshot(snap) {
+    const w = new WorldState(snap.seed);
+    w.gameTime = snap.gameTime;
+    w.player.position = new Vector2(snap.player.x, snap.player.y);
+    w.player.health = snap.player.health;
+    w.inventory.items = new Map(snap.inventory);
+    w.creature.position = new Vector2(snap.creature.x, snap.creature.y);
+    w.creature.mode = snap.creature.mode;
+    w.creature.suspicion = snap.creature.suspicion;
+    if (snap.creature.lastKnownX !== null && snap.creature.lastKnownY !== null) {
+      w.creature.lastKnownPosition = new Vector2(snap.creature.lastKnownX, snap.creature.lastKnownY);
+    }
+    w.creature.moveCooldown = 0;
+    w.creature.attackCooldown = 0;
+    w.director.tension = snap.director.tension;
+    w.director.cooldownUntil = snap.director.cooldownUntil;
+    for (const s of snap.interactables) {
+      const i = w.area.interactables.find(x => x.id === s.id);
+      if (i) i.consumed = s.consumed;
+    }
+    w.goal = snap.goal;
+    return w;
+  }
+}
+
+// ============ AI ============
+class PerceptionSystem {
+  sample(world) {
+    const stimuli = [];
+    const dx = world.player.position.x - world.creature.position.x;
+    const dy = world.player.position.y - world.creature.position.y;
+    const dist = Math.sqrt(dx*dx + dy*dy);
+    if (dist <= 4) {
+      stimuli.push({ source: world.player.position.clone(), type: 'sight', strength: 1 - dist/4 });
+    }
+    if (world.player.noise > 0.3 && dist <= 3) {
+      stimuli.push({ source: world.player.position.clone(), type: 'sound', strength: world.player.noise });
+    }
+    return stimuli;
+  }
+}
+
+class CreatureAIController {
+  constructor(world) { this.world = world; }
+  decide(stimuli, dt) {
+    const c = this.world.creature;
+
+    c.moveCooldown = Math.max(0, c.moveCooldown - dt);
+    c.attackCooldown = Math.max(0, c.attackCooldown - dt);
+
+    const strongest = stimuli.reduce((a, s) => s.strength > (a ? a.strength : 0) ? s : a, null);
+    if (strongest) {
+      c.suspicion = Math.min(1, c.suspicion + strongest.strength * 0.5);
+      c.lastKnownPosition = strongest.source.clone();
+    } else {
+      c.suspicion = Math.max(0, c.suspicion - dt * 0.1);
+    }
+
+    if (c.mode === 'patrol' && c.suspicion > 0.3) c.mode = 'suspicious';
+    else if (c.mode === 'suspicious' && c.suspicion > 0.7) c.mode = 'chase';
+    else if (c.mode === 'suspicious' && c.suspicion < 0.1) c.mode = 'patrol';
+    else if (c.mode === 'chase' && c.suspicion < 0.3) c.mode = 'lose';
+    else if (c.mode === 'lose' && c.suspicion < 0.1) c.mode = 'patrol';
+
+    if (c.mode === 'chase' && c.attackCooldown <= 0) {
+      const dist = Math.abs(c.position.x - this.world.player.position.x) +
+                   Math.abs(c.position.y - this.world.player.position.y);
+      if (dist <= 1) {
+        this.world.player.health -= CREATURE_ATTACK_DAMAGE;
+        this.world.log.push('A lény elkapott! -' + CREATURE_ATTACK_DAMAGE + ' életerő.');
+        c.attackCooldown = CREATURE_ATTACK_COOLDOWN;
+      }
+    }
+
+    if (c.moveCooldown > 0) return;
+
+    let target = null;
+    if (c.mode === 'patrol') {
+      target = c.position.add(c.patrolDir.x, c.patrolDir.y);
+      if (this.world.area.isWall(target.x, target.y)) {
+        c.patrolDir = new Vector2(-c.patrolDir.x, -c.patrolDir.y);
+        target = c.position.add(c.patrolDir.x, c.patrolDir.y);
+      }
+    } else if (c.mode === 'suspicious' || c.mode === 'chase' || c.mode === 'lose') {
+      const targetPos = c.lastKnownPosition || c.position;
+      target = c.position.add(
+        Math.sign(targetPos.x - c.position.x),
+        Math.sign(targetPos.y - c.position.y)
+      );
+    }
+
+    if (target && !this.world.area.isWall(target.x, target.y) && !target.equals(c.position)) {
+      c.position = target;
+      c.moveCooldown = CREATURE_MOVE_COOLDOWN[c.mode] || 0.5;
+    }
+  }
+}
+
+class DirectorAIController {
+  constructor(world) { this.world = world; }
+  plan() {
+    const d = this.world.director;
+    if (this.world.gameTime < d.cooldownUntil) return null;
+    d.tension += (50 - d.tension) * 0.01;
+    d.tension = Math.max(0, Math.min(100, d.tension));
+
+    if (d.tension < 30) {
+      d.tension += 20;
+      d.cooldownUntil = this.world.gameTime + 15;
+      d.lastEvent = 'Fény villog a folyosón.';
+      this.world.log.push(d.lastEvent);
+    } else if (d.tension > 70) {
+      d.tension -= 30;
+      d.cooldownUntil = this.world.gameTime + 20;
+      d.lastEvent = 'Csend borul az állomásra.';
+      this.world.log.push(d.lastEvent);
+    }
+    return d.lastEvent;
+  }
+}
+
+// ============ Application ============
+class GameController {
+  constructor() {
+    this.world = null;
+    this.phase = 'menu';
+  }
+
+  startNew(seed = Date.now()) {
+    this.world = new WorldState(seed);
+    this.phase = 'playing';
+    return ok();
+  }
+
+  pause() { if (this.phase === 'playing') this.phase = 'paused'; return ok(); }
+  resume() { if (this.phase === 'paused') this.phase = 'playing'; return ok(); }
+
+  openInventory() {
+    if (this.phase === 'playing') this.phase = 'inventory';
+    else if (this.phase === 'inventory') this.phase = 'playing';
+  }
+
+  movePlayer(dx, dy) {
+    if (this.phase !== 'playing') return err('PHASE', 'Csak játék közben lehet mozogni.');
+    const p = this.world.player;
+    const nx = p.position.x + dx;
+    const ny = p.position.y + dy;
+    if (this.world.area.isWall(nx, ny)) return err('WALL', 'Fal.');
+    p.position = new Vector2(nx, ny);
+    p.noise = 0.4;
+    if (this.world.exit && p.position.equals(this.world.exit)) {
+      this.phase = 'ending';
+      this.world.goal = 'Sikeresen kijutottál!';
+    }
+    return ok();
+  }
+
+  interact() {
+    if (this.phase !== 'playing') return err('PHASE', 'Csak játék közben lehet interakcióba lépni.');
+    const p = this.world.player;
+    const i = this.world.area.interactableAt(p.position.x, p.position.y);
+    if (!i) return err('NONE', 'Nincs mit használni.');
+    if (i.type === 'item') {
+      const r = this.world.inventory.add(i.itemId, 1);
+      if (r.ok) {
+        i.consumed = true;
+        this.world.log.push('Felvetted: ' + ITEMS[i.itemId].name);
+      }
+      return r;
+    }
+    if (i.type === 'terminal') {
+      this.world.log.push('A terminál aktiválódott.');
+      return ok();
+    }
+  }
+
+  useItem(itemId) {
+    if (!this.world.inventory.has(itemId)) return err('EMPTY', 'Nincs ilyen tárgy.');
+    if (itemId === 'medkit') {
+      this.world.player.health = Math.min(100, this.world.player.health + 30);
+      this.world.inventory.remove(itemId);
+      this.world.log.push('Elsősegélyt használtál.');
+    } else if (itemId === 'flare') {
+      this.world.inventory.remove(itemId);
+      this.world.creature.suspicion = Math.max(0, this.world.creature.suspicion - 0.5);
+      this.world.log.push('Jelzőfényt gyújtottál.');
+    }
+    return ok();
+  }
+
+  update(dt) {
+    if (this.phase !== 'playing') return;
+    this.world.gameTime += dt;
+    this.world.player.noise = Math.max(0, this.world.player.noise - dt * 0.5);
+    const stimuli = new PerceptionSystem().sample(this.world);
+    new CreatureAIController(this.world).decide(stimuli, dt);
+    new DirectorAIController(this.world).plan();
+    if (this.world.player.health <= 0) {
+      this.phase = 'ending';
+      this.world.goal = 'A lény legyőzött.';
+    }
+    if (this.world.log.length > 8) this.world.log = this.world.log.slice(-8);
+  }
+
+  save(slotId = 'default') {
+    if (!this.world) return err('NO_WORLD', 'Nincs aktív játék.');
+    localStorage.setItem('echo_save_' + slotId, JSON.stringify(this.world.makeSnapshot()));
+    return ok();
+  }
+
+  load(slotId = 'default') {
+    const raw = localStorage.getItem('echo_save_' + slotId);
+    if (!raw) return err('NO_SAVE', 'Nincs mentés.');
+    try {
+      this.world = WorldState.fromSnapshot(JSON.parse(raw));
+      this.phase = 'playing';
+      return ok();
+    } catch (e) {
+      return err('BAD_SAVE', 'Sérült mentés.');
+    }
+  }
+
+  hasSave(slotId = 'default') {
+    return localStorage.getItem('echo_save_' + slotId) !== null;
+  }
+}
+
+// ============ Presentation ============
+class GameUIController {
+  constructor(canvas, game) {
+    this.canvas = canvas;
+    this.ctx = canvas.getContext('2d');
+    this.game = game;
+  }
+
+  handleKey(e) {
+    const g = this.game;
+    const key = e.key;
+    if (e.key === 'Tab' || e.key.startsWith('Arrow')) e.preventDefault();
+
+    if (g.phase === 'menu') {
+      if (key === '1') g.startNew();
+      else if (key === '2') g.load();
+      else if (key === '3') { /* settings placeholder */ }
+    } else if (g.phase === 'playing') {
+      if (key === 'ArrowUp' || key === 'w') g.movePlayer(0, -1);
+      else if (key === 'ArrowDown' || key === 's') g.movePlayer(0, 1);
+      else if (key === 'ArrowLeft' || key === 'a') g.movePlayer(-1, 0);
+      else if (key === 'ArrowRight' || key === 'd') g.movePlayer(1, 0);
+      else if (key === 'e' || key === 'E') g.interact();
+      else if (key === 'Tab') g.openInventory();
+      else if (key === 'Escape') g.pause();
+    } else if (g.phase === 'paused') {
+      if (key === 'Escape') g.resume();
+      else if (key === 's' || key === 'S') g.save();
+      else if (key === 'l' || key === 'L') g.load();
+    } else if (g.phase === 'inventory') {
+      if (key === 'Tab' || key === 'Escape') g.openInventory();
+      else if (key >= '1' && key <= '9') {
+        const items = g.world.inventory.list();
+        const idx = parseInt(key) - 1;
+        if (items[idx]) g.useItem(items[idx].item.id);
+      }
+    } else if (g.phase === 'ending') {
+      if (key === 'r' || key === 'R') { g.phase = 'menu'; g.world = null; }
+    }
+    this.render();
+  }
+
+  render() {
+    const g = this.game;
+    if (g.phase === 'menu' || !g.world) return this.renderMenu();
+    if (g.phase === 'ending') return this.renderEnding();
+    if (g.phase === 'paused') return this.renderPaused();
+    if (g.phase === 'inventory') return this.renderInventory();
+    this.renderGame();
+  }
+
+  renderMenu() {
+    const ctx = this.ctx;
+    ctx.fillStyle = '#1a1a2e'; ctx.fillRect(0, 0, 640, 480);
+    ctx.fillStyle = '#eee'; ctx.font = 'bold 32px monospace'; ctx.textAlign = 'center';
+    ctx.fillText('VISSZHANG', 320, 110);
+    ctx.font = '14px monospace'; ctx.fillStyle = '#888';
+    ctx.fillText('(Echo) - Skeleton prototípus', 320, 140);
+    ctx.font = '18px monospace'; ctx.fillStyle = '#eee'; ctx.textAlign = 'left';
+    ctx.fillText('[1] Új játék', 200, 220);
+    ctx.fillText('[2] Betöltés', 200, 260);
+    ctx.fillText('[3] Beállítások', 200, 300);
+    ctx.font = '12px monospace'; ctx.fillStyle = '#666'; ctx.textAlign = 'center';
+    ctx.fillText('WASD: mozgás | E: interakció | Tab: készlet | Esc: szünet', 320, 440);
+  }
+
+  renderGame() {
+    const ctx = this.ctx;
+    const w = this.game.world;
+    for (let y = 0; y < ROWS; y++) {
+      for (let x = 0; x < COLS; x++) {
+        const t = w.area.tiles[y][x];
+        ctx.fillStyle = t === '#' ? '#2a2a3e' : '#3a3a4e';
+        ctx.fillRect(x*TILE, y*TILE, TILE, TILE);
+        if (t === 'E') {
+          ctx.fillStyle = '#4ade80';
+          ctx.fillRect(x*TILE + 5, y*TILE + 5, TILE-10, TILE-10);
+        }
+        ctx.strokeStyle = '#222'; ctx.strokeRect(x*TILE, y*TILE, TILE, TILE);
+      }
+    }
+    for (const i of w.area.interactables) {
+      if (i.consumed) continue;
+      ctx.fillStyle = i.type === 'item' ? '#fbbf24' : '#60a5fa';
+      ctx.fillRect(i.position.x*TILE + 10, i.position.y*TILE + 10, TILE-20, TILE-20);
+    }
+    ctx.fillStyle = w.creature.mode === 'chase' ? '#dc2626'
+                  : w.creature.mode === 'suspicious' ? '#f97316'
+                  : '#7c3aed';
+    ctx.beginPath();
+    ctx.arc(w.creature.position.x*TILE + TILE/2, w.creature.position.y*TILE + TILE/2, TILE/2 - 6, 0, Math.PI*2);
+    ctx.fill();
+    ctx.fillStyle = '#3b82f6';
+    ctx.fillRect(w.player.position.x*TILE + 6, w.player.position.y*TILE + 6, TILE-12, TILE-12);
+
+    ctx.fillStyle = 'rgba(0,0,0,0.75)'; ctx.fillRect(0, 0, 640, 50);
+    ctx.fillStyle = '#eee'; ctx.font = 'bold 13px monospace'; ctx.textAlign = 'left';
+    ctx.fillText('Cél: ' + w.goal, 10, 20);
+    ctx.fillText('Életerő: ' + w.player.health, 10, 40);
+    ctx.fillText('Feszültség: ' + Math.round(w.director.tension), 220, 40);
+    ctx.fillText('Lény: ' + w.creature.mode, 400, 40);
+
+    ctx.fillStyle = 'rgba(0,0,0,0.75)'; ctx.fillRect(0, 430, 640, 50);
+    ctx.fillStyle = '#ddd'; ctx.font = '12px monospace';
+    w.log.slice(-3).forEach((line, i) => ctx.fillText(line, 10, 448 + i*14));
+  }
+
+  renderPaused() {
+    this.renderGame();
+    const ctx = this.ctx;
+    ctx.fillStyle = 'rgba(0,0,0,0.85)'; ctx.fillRect(0, 0, 640, 480);
+    ctx.fillStyle = '#eee'; ctx.font = 'bold 28px monospace'; ctx.textAlign = 'center';
+    ctx.fillText('SZÜNET', 320, 150);
+    ctx.font = '18px monospace';
+    ctx.fillText('[Esc] Folytatás', 320, 230);
+    ctx.fillText('[S] Mentés', 320, 270);
+    ctx.fillText('[L] Betöltés', 320, 310);
+  }
+
+  renderInventory() {
+    this.renderGame();
+    const ctx = this.ctx;
+    ctx.fillStyle = 'rgba(0,0,0,0.92)'; ctx.fillRect(0, 0, 640, 480);
+    ctx.fillStyle = '#eee'; ctx.font = 'bold 24px monospace'; ctx.textAlign = 'center';
+    ctx.fillText('KÉSZLET', 320, 60);
+    const items = this.game.world.inventory.list();
+    ctx.textAlign = 'left';
+    if (items.length === 0) {
+      ctx.fillStyle = '#666'; ctx.font = '16px monospace';
+      ctx.fillText('A készlet üres.', 40, 120);
+    } else {
+      items.forEach((e, i) => {
+        ctx.fillStyle = '#fbbf24'; ctx.font = '16px monospace';
+        ctx.fillText('[' + (i+1) + '] ' + e.item.name + ' x' + e.qty, 40, 120 + i*50);
+        ctx.fillStyle = '#aaa'; ctx.font = '13px monospace';
+        ctx.fillText('    ' + e.item.description, 40, 140 + i*50);
+      });
+    }
+    ctx.fillStyle = '#ddd'; ctx.font = '14px monospace'; ctx.textAlign = 'center';
+    ctx.fillText('[szám] használat | [Tab] vissza', 320, 450);
+  }
+
+  renderEnding() {
+    const ctx = this.ctx;
+    ctx.fillStyle = '#1a1a2e'; ctx.fillRect(0, 0, 640, 480);
+    ctx.fillStyle = '#eee'; ctx.font = 'bold 32px monospace'; ctx.textAlign = 'center';
+    ctx.fillText('JÁTÉK VÉGE', 320, 180);
+    ctx.font = '18px monospace'; ctx.fillStyle = '#aaa';
+    ctx.fillText(this.game.world.goal, 320, 240);
+    ctx.fillStyle = '#eee'; ctx.font = '16px monospace';
+    ctx.fillText('[R] Vissza a főmenübe', 320, 340);
+  }
+}
+
+// ============ Bootstrap ============
+const canvas = document.getElementById('game');
+const game = new GameController();
+const ui = new GameUIController(canvas, game);
+
+document.addEventListener('keydown', (e) => ui.handleKey(e));
+
+let lastTime = 0;
+function loop(t) {
+  const dt = Math.min(0.1, (t - lastTime) / 1000);
+  lastTime = t;
+  game.update(dt);
+  ui.render();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

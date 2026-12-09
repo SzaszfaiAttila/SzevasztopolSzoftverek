@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<title>Skeleton implementáció – Visszhang (Echo)</title>
+</head>
+<body>
+
+<h1>SKELETON IMPLEMENTÁCIÓ</h1>
+
+<table>
+<tr><th>Projekt neve</th><td>Visszhang (Echo)</td></tr>
+<tr><th>Csoport neve</th><td>Szevasztopol Szoftverek</td></tr>
+<tr><th>Dokumentum típusa</th><td>Skeleton implementáció (prototípus)</td></tr>
+<tr><th>Mérföldkő</th><td>H5</td></tr>
+<tr><th>Verzió</th><td>1.0</td></tr>
+<tr><th>Készítette</th><td>Szevasztopol Szoftverek csapat</td></tr>
+<tr><th>Intézmény</th><td>Miskolci Egyetem</td></tr>
+</table>
+
+<h2>Verziótörténet</h2>
+<table>
+<tr><th>Verzió</th><th>Leírás</th><th>Szerző</th></tr>
+<tr><td>1.0</td><td>Skeleton implementáció: futtatható HTML/JavaScript prototípus, öt képernyőállapot, játékciklus, mozgás, interakció, készlet, lény-MI, rendező-MI, mentés és betöltés, valamint a prototípus osztályainak leképezése az objektumtervezésre.</td><td>Szevasztopol Szoftverek</td></tr>
+</table>
+
+<h2>Tartalomjegyzék</h2>
+<ul>
+<li><a href="#bevezetes">1. Bevezetés</a>
+  <ul>
+  <li><a href="#b11">1.1 A dokumentum célja</a></li>
+  <li><a href="#b12">1.2 Kapcsolódó dokumentumok</a></li>
+  <li><a href="#b13">1.3 A skeleton helye a projektben</a></li>
+  </ul>
+</li>
+<li><a href="#hatokor">2. Hatókör és technológiai döntések</a>
+  <ul>
+  <li><a href="#h21">2.1 Megvalósított programváz és hiányzó funkciók</a></li>
+  <li><a href="#h22">2.2 Miért HTML és JavaScript?</a></li>
+  <li><a href="#h23">2.3 Futtatási környezet</a></li>
+  </ul>
+</li>
+<li><a href="#struktura">3. Osztályok, logikai rétegek és kapcsolatok</a>
+  <ul>
+  <li><a href="#s31">3.1 A prototípus logikai rétegei</a></li>
+  <li><a href="#s32">3.2 A H4 alrendszerek leképezése a prototípus osztályaira</a></li>
+  <li><a href="#s33">3.3 Aktív és passzív objektumok</a></li>
+  <li><a href="#s34">3.4 Kapcsolatok implementálási módja</a></li>
+  <li><a href="#s35">3.5 Osztályok leképezése az objektumtervezésre</a></li>
+  </ul>
+</li>
+<li><a href="#vezerles">4. A rendszer vezérlésének skeletonja</a>
+  <ul>
+  <li><a href="#v41">4.1 Játékéletciklus és képernyőállapotok</a></li>
+  <li><a href="#v42">4.2 A fő vezérlési ciklus</a></li>
+  <li><a href="#v43">4.3 Mozgás, interakció és készlet</a></li>
+  <li><a href="#v44">4.4 A lény-MI és a rendező-MI információs határai</a></li>
+  <li><a href="#v45">4.5 Történeti döntések és befejezés</a></li>
+  </ul>
+</li>
+<li><a href="#mentes">5. Mentés, betöltés és adatkonzisztencia</a>
+  <ul>
+  <li><a href="#m51">5.1 A mentési pillanatkép szerkezete</a></li>
+  <li><a href="#m52">5.2 Mentés és betöltés folyamata</a></li>
+  <li><a href="#m53">5.3 Biztonsági szabályok</a></li>
+  <li><a href="#m54">5.4 Eltérés a tervezett SQLite-megoldástól</a></li>
+  </ul>
+</li>
+<li><a href="#teszt">6. Tesztelési kapcsolódás</a>
+  <ul>
+  <li><a href="#t61">6.1 Kézi ellenőrzési lista</a></li>
+  <li><a href="#t62">6.2 Részleges SRS-visszakövethetőség</a></li>
+  <li><a href="#t63">6.3 Kapcsolat a nagyvonalú tesztelési tervvel</a></li>
+  </ul>
+</li>
+<li><a href="#futtatas">7. Futtatás és képernyőképek</a>
+  <ul>
+  <li><a href="#f71">7.1 Futtatási lépések</a></li>
+  <li><a href="#f72">7.2 Irányítás</a></li>
+  <li><a href="#f73">7.3 Képernyőképek</a></li>
+  </ul>
+</li>
+<li><a href="#korlatok">8. Korlátok és további teendők</a>
+  <ul>
+  <li><a href="#k81">8.1 Tudatos egyszerűsítések</a></li>
+  <li><a href="#k82">8.2 Következő implementációs lépések</a></li>
+  </ul>
+</li>
+<li><a href="#forrasok">9. Kapcsolódó dokumentumok</a></li>
+</ul>
+
+<h2 id="bevezetes">1. Bevezetés</h2>
+
+<p>A <strong>Visszhang (Echo)</strong> egyjátékos, lopakodásra és túlélésre építő horrorjáték terve: egy elhagyatott űrállomáson rekedt szerelő feladatokat old meg, tárgyakat használ, az ellenfél elől rejtőzködik, és döntéseivel befolyásolja a történetet. A jelen skeleton nem teljes játék, hanem az objektumtervezésben meghatározott osztályok és üzenetváltások futtatható bemutatója.</p>
+
+<h3 id="b11">1.1 A dokumentum célja</h3>
+
+<p>A dokumentum a H5 mérföldkőhöz tartozó skeleton implementációt mutatja be. A skeleton célja, hogy a H4 analízis és a H5 objektumtervezés osztályai és együttműködései futtatható formában is megjelenjenek, és a vezérlési lánc, a mentési folyamat és a felületi állapotok működése ellenőrizhető legyen. A dokumentum leírja a prototípus felépítését, a benne megvalósított és tudatosan kihagyott funkciókat, a futtatás lépéseit, valamint a prototípus osztályainak leképezését az objektumtervezésre.</p>
+
+<h3 id="b12">1.2 Kapcsolódó dokumentumok</h3>
+
+<table>
+<tr><th>Dokumentum</th><th>A skeletonban felhasznált döntés</th></tr>
+<tr><td>Vízió</td><td>Túlélőhorror; űrállomás; a játékos döntései és a két MI-szerep.</td></tr>
+<tr><td>Projekt terv</td><td>Dokumentációközpontú folyamat; a skeleton önálló H5-melléklet.</td></tr>
+<tr><td>SRS</td><td>FR-01–FR-39 és UC-01–UC-16 azonosítók; kiválasztott követelmények demonstrációja.</td></tr>
+<tr><td>Szótár</td><td>Fogalmi konzisztencia: játékfolyamat, mentési pillanatkép, lény-MI, rendező-MI.</td></tr>
+<tr><td>Felhasználói dokumentáció</td><td>Főmenü, játékfázis, HUD, mentés és betöltés, napló és hanginformációk.</td></tr>
+<tr><td>OO analízis modell</td><td>31 analízisosztály és hét alrendszer közül a skeletonhoz kritikus szerepkörök.</td></tr>
+<tr><td>OO rendszertervezés</td><td>SQLite-alapú helyi mentés; statikus és dinamikus adatok szétválasztása; képernyőállapotok.</td></tr>
+<tr><td>OO objektumtervezés</td><td>GameController, SimulationCoordinator, WorldState, port és adapter elv, külön MI-k.</td></tr>
+<tr><td>Nagyvonalú tesztelési terv</td><td>Automatizálható szünet-, készlet-, MI-, mentés- és hibakezelési esetek.</td></tr>
+</table>
+
+<h3 id="b13">1.3 A skeleton helye a projektben</h3>
+
+<p>A skeleton a H5 mérföldkő opcionális elemeként jelenik meg. Célja nem az, hogy helyettesítse a későbbi teljes implementációt, hanem hogy a tervezési döntéseket futtatható formában szemléltesse, és a H5 tesztelési terv számára ellenőrizhető alapot adjon. A prototípus a tervezett játék egy kisméretű, kontrollálható metszetét valósítja meg: a játékciklust, a játékos mozgását, az interakciót, a készletkezelést, a két MI-alrendszer alapműködését és a mentés és betöltés folyamatát.</p>
+
+<h2 id="hatokor">2. Hatókör és technológiai döntések</h2>
+
+<h3 id="h21">2.1 Megvalósított programváz és hiányzó funkciók</h3>
+
+<table>
+<tr><th>Részterület</th><th>A skeleton állapota</th></tr>
+<tr><td>Játékindítás, szünet, folytatás</td><td>Megvalósítva: fázisátmenetek és rögzített logikai időlépés.</td></tr>
+<tr><td>Állomástér, területek</td><td>Megvalósítva: egyetlen statikus rácsos pálya, kijárattal és akadályokkal.</td></tr>
+<tr><td>Készlet és tárgyhasználat</td><td>Megvalósítva: kapacitás, felvétel, használat, tárgyhatások.</td></tr>
+<tr><td>Lény-MI és észlelés</td><td>Megvalósítva: távolságalapú látás és hallás, négy viselkedésállapot.</td></tr>
+<tr><td>Rendező-MI és feszültség</td><td>Megvalósítva: feszültségszint, eseményütemezés, pihenőidő.</td></tr>
+<tr><td>Történet és befejezés</td><td>Megvalósítva: kijárat elérése vagy életerő elfogyása.</td></tr>
+<tr><td>Mentés és betöltés</td><td>Megvalósítva: localStorage-alapú, verziózott JSON pillanatkép.</td></tr>
+<tr><td>Képernyőállapotok</td><td>Megvalósítva: főmenü, játékmenet, szünet, készlet, befejezés.</td></tr>
+<tr><td>HUD</td><td>Megvalósítva: cél, életerő, feszültség, lény állapota, naplósáv.</td></tr>
+<tr><td>Grafikus motor, 3D pálya, animáció</td><td>Nincs implementálva: a prototípus 2D rácson fut.</td></tr>
+<tr><td>Valódi SQLite-perzisztencia</td><td>Nincs implementálva: helyette localStorage; a pillanatkép logikai szerkezete megfelel a tervnek.</td></tr>
+<tr><td>Hangeffektek, térbeli hang</td><td>Nincs implementálva: csak a felületi napló jelez hangot.</td></tr>
+<tr><td>Hozzáférhetőségi opciók, beállítások</td><td>Nincs implementálva: a beállítások menüpont helykitöltő.</td></tr>
+<tr><td>Automatikus tesztek</td><td>Nincs implementálva: a prototípus kézi ellenőrzéssel vizsgálható (lásd 6.1).</td></tr>
+</table>
+
+<h3 id="h22">2.2 Miért HTML és JavaScript?</h3>
+
+<p>A prototípus egyetlen HTML-fájl, amely böngészőben közvetlenül futtatható. Ez a döntés három okból született. Egyrészt a projekt dokumentációja már HTML-alapú, így a prototípus ugyanabban a környezetben marad, mint a többi melléklet. Másrészt nincs szükség fordításra, csomagkezelőre vagy külső könyvtárra: a fájl megnyitása után azonnal fut. Harmadrészt a prototípus képernyőképe vizuális játékállapotot mutat, ami a felhasználói dokumentáció és a tesztelési terv számára közvetlenül használható.</p>
+
+<p>A prototípus nem a végleges játékmotor és nem a végleges programozási nyelv kiválasztása. A cél a tervezési döntések bemutatása, nem a termelési kód előállítása.</p>
+
+<h3 id="h23">2.3 Futtatási környezet</h3>
+
+<table>
+<tr><th>Elem</th><th>Követelmény</th></tr>
+<tr><td>Böngésző</td><td>Modern asztali böngésző (Chrome, Firefox, Edge); JavaScript engedélyezve.</td></tr>
+<tr><td>Fájl</td><td>Egyetlen HTML-fájl; nincs szükség szerverre, telepítésre vagy internetkapcsolatra.</td></tr>
+<tr><td>Képernyő</td><td>A játéktér 640x480 pixel; a böngésző mérete nem befolyásolja a működést.</td></tr>
+<tr><td>Tárolás</td><td>localStorage a mentéshez; böngésző és gép között nem hordozható.</td></tr>
+</table>
+
+<h2 id="struktura">3. Osztályok, logikai rétegek és kapcsolatok</h2>
+
+<h3 id="s31">3.1 A prototípus logikai rétegei</h3>
+
+<p>A prototípus egyetlen HTML-fájl, de a forráskódon belül a logikai rétegek elkülönülnek. A rétegek a szkript szakaszaiban jelennek meg, és megfelelnek az objektumtervezés csomagjainak.</p>
+
+<table>
+<tr><th>Logikai réteg</th><th>Szkript-szakasz</th><th>Tartalom</th></tr>
+<tr><td>Common</td><td><code>Common</code></td><td>Segédfüggvények: <code>ok</code>, <code>err</code>.</td></tr>
+<tr><td>Map</td><td><code>Map</code></td><td>Statikus pálya: <code>MAP</code>, <code>TILE</code>, <code>COLS</code>, <code>ROWS</code>.</td></tr>
+<tr><td>Domain</td><td><code>Domain</code></td><td><code>Vector2</code>, <code>ItemDefinition</code>, <code>Inventory</code>, <code>PlayerState</code>, <code>CreatureState</code>, <code>DirectorState</code>, <code>Interactable</code>, <code>Area</code>, <code>WorldState</code>.</td></tr>
+<tr><td>AI</td><td><code>AI</code></td><td><code>PerceptionSystem</code>, <code>CreatureAIController</code>, <code>DirectorAIController</code>.</td></tr>
+<tr><td>Application</td><td><code>Application</code></td><td><code>GameController</code>.</td></tr>
+<tr><td>Presentation</td><td><code>Presentation</code></td><td><code>GameUIController</code>.</td></tr>
+<tr><td>Bootstrap</td><td><code>Bootstrap</code></td><td>Canvas inicializálás, eseménykezelés, <code>requestAnimationFrame</code> ciklus.</td></tr>
+</table>
+
+<h3 id="s32">3.2 A H4 alrendszerek leképezése a prototípus osztályaira</h3>
+
+<table>
+<tr><th>H4 alrendszer</th><th>Prototípus-osztályok</th><th>Lefedettség</th></tr>
+<tr><td>Játékfolyamat és karakter</td><td>GameController, PlayerState, Area</td><td>Fázisátmenetek, mozgás, kijárat-érzékelés működik.</td></tr>
+<tr><td>Állomástér és feladatok</td><td>Area, Interactable, MAP</td><td>Egyetlen statikus rács; egy terminál és két felvehető tárgy.</td></tr>
+<tr><td>Készlet és eszközök</td><td>Inventory, ItemDefinition, ITEMS</td><td>Kapacitás, felvétel, használat, tárgyhatás.</td></tr>
+<tr><td>Lény-MI és észlelés</td><td>PerceptionSystem, CreatureAIController, CreatureState</td><td>Távolságalapú észlelés és négy viselkedésállapot.</td></tr>
+<tr><td>Rendező-MI és feszültség</td><td>DirectorAIController, DirectorState</td><td>Feszültségszint és eseményütemezés; a lénynek nem ad át koordinátát.</td></tr>
+<tr><td>Történet és döntések</td><td>WorldState.goal, WorldState.log</td><td>Két befejezés: kijárat elérése és életerő elfogyása.</td></tr>
+<tr><td>Felület és mentés</td><td>GameUIController, SaveService (funkcionálisan), WorldState.makeSnapshot</td><td>Öt képernyőállapot, localStorage mentés.</td></tr>
+</table>
+
+<h3 id="s33">3.3 Aktív és passzív objektumok</h3>
+
+<table>
+<tr><th>Objektum</th><th>Szerep</th><th>Láthatóság és kapcsolat</th></tr>
+<tr><td>GameController</td><td>Aktív vezérlő</td><td>Fogadja a felület parancsait; ellenőrzi a fázist; saját WorldState-referenciája van.</td></tr>
+<tr><td>WorldState</td><td>Passzív aggregátumgyökér</td><td>Csak a GameControlleren keresztül módosítható; <code>makeSnapshot</code> és <code>fromSnapshot</code> műveletekkel.</td></tr>
+<tr><td>PlayerState, CreatureState, DirectorState</td><td>Passzív állapotobjektumok</td><td>Közvetlenül a WorldState részei; a vezérlőkön keresztül változnak.</td></tr>
+<tr><td>PerceptionSystem</td><td>Passzív számítóobjektum</td><td>A GameController hívja minden tickben; kimenete <code>Stimulus</code>-lista.</td></tr>
+<tr><td>CreatureAIController</td><td>Passzív, tick-vezérelt</td><td>Csak a PerceptionSystem kimenetét kapja; a CreatureState-et a WorldState-en keresztül módosítja.</td></tr>
+<tr><td>DirectorAIController</td><td>Passzív, tick-vezérelt</td><td>Csak feszültségszintet és naplót módosít; nem ad át játékoskoordinátát a lénynek.</td></tr>
+<tr><td>GameUIController</td><td>Passzív nézet</td><td>Csak olvas a WorldState-ből; billentyűzeteseményeket továbbít a GameControllernek.</td></tr>
+</table>
+
+<h3 id="s34">3.4 Kapcsolatok implementálási módja</h3>
+
+<table>
+<tr><th>Kapcsolat</th><th>Implementálási mód a prototípusban</th></tr>
+<tr><td>GameController - WorldState</td><td>1:1 közvetlen referencia; a WorldState a GameController tulajdonában van.</td></tr>
+<tr><td>WorldState - PlayerState, CreatureState, DirectorState, Inventory, Area</td><td>Kompozíció: a WorldState konstruktorában jönnek létre, és a világgal együtt szűnnek meg.</td></tr>
+<tr><td>Area - Interactable</td><td>Aggregáció: az Area listát tart az interakciós elemekről; az elemek az Area részei.</td></tr>
+<tr><td>Inventory - tárgy-mennyiség</td><td><code>Map&lt;itemId, quantity&gt;</code>; a mennyiség nem negatív, a kapacitás ellenőrzött.</td></tr>
+<tr><td>CreatureAIController - CreatureState</td><td>1:1; a LényMI a WorldState-en keresztül éri el a CreatureState-et.</td></tr>
+<tr><td>DirectorAIController - DirectorState</td><td>1:1; a rendező a WorldState-en keresztül módosítja.</td></tr>
+<tr><td>GameUIController - GameController</td><td>Nézet és vezérlő szétválasztása; a nézet csak olvas és továbbít.</td></tr>
+</table>
+
+<h3 id="s35">3.5 Osztályok leképezése az objektumtervezésre</h3>
+
+<table>
+<tr><th>Prototípus-osztály</th><th>Objektumtervezési megfelelő</th><th>Megjegyzés</th></tr>
+<tr><td>GameController</td><td>GameController</td><td>Fáziskezelés, játék indítása és lezárása, mentés és betöltés; a SimulationCoordinator szerepét is ellátja.</td></tr>
+<tr><td>WorldState</td><td>WorldState</td><td>Aggregátumgyökér: karakter, készlet, terület, lény, rendező, napló.</td></tr>
+<tr><td>PlayerState, Area</td><td>PlayerState, AreaState, StationGraph</td><td>Egyszerűsített: egyetlen terület, rácsalapú mozgás.</td></tr>
+<tr><td>Inventory, ItemDefinition</td><td>Inventory, InventoryService, ItemDefinition</td><td>Tárgyak és mennyiségek; a szolgáltatáslogika a GameControllerben van.</td></tr>
+<tr><td>PerceptionSystem</td><td>PerceptionSystem</td><td>Látás- és hallástávolság-alapú észlelés; nincs látótér-számítás.</td></tr>
+<tr><td>CreatureAIController, CreatureState</td><td>CreatureAIController, CreatureState</td><td>Négy viselkedésállapot, determinisztikus mozgás.</td></tr>
+<tr><td>DirectorAIController, DirectorState</td><td>DirectorAIController, TensionProfile</td><td>Feszültségszint és eseményütemezés; nem ad át játékoskoordinátát a lénynek.</td></tr>
+<tr><td>GameUIController</td><td>GameUIController, GameViewModel</td><td>Öt képernyőállapot; a UI csak olvas a WorldState-ből.</td></tr>
+<tr><td>WorldState.makeSnapshot, fromSnapshot</td><td>SaveService, SnapshotCodec, SaveSnapshot</td><td>Egyszerűsített: localStorage JSON, nincs SQLite; a pillanatkép-szerkezet megfelel a <code>SaveSnapshot</code> DTO-nak.</td></tr>
+</table>
+
+<h2 id="vezerles">4. A rendszer vezérlésének skeletonja</h2>
+
+<h3 id="v41">4.1 Játékéletciklus és képernyőállapotok</h3>
+
+<p>A prototípus öt képernyőállapotot különít el, amelyek a <code>GameController.phase</code> mezőben jelennek meg. Az állapotátmenetek a felhasználói bemenetre vagy a játéklogika eseményére következnek be.</p>
+
+<pre>
+[menu] -> [playing]    : Új játék vagy betöltés
+[playing] -> [paused]   : Esc
+[paused] -> [playing]   : Esc
+[playing] -> [inventory]: Tab
+[inventory] -> [playing]: Tab vagy Esc
+[playing] -> [ending]   : Kijárat elérése vagy életerő elfogyása
+[ending] -> [menu]      : R
+</pre>
+
+<p>A <code>GameController</code> nyilvános belépési pontjai: <code>startNew(seed)</code>, <code>pause()</code>, <code>resume()</code>, <code>openInventory()</code>, <code>movePlayer(dx, dy)</code>, <code>interact()</code>, <code>useItem(itemId)</code>, <code>update(dt)</code>, <code>save(slotId)</code>, <code>load(slotId)</code>, <code>hasSave(slotId)</code>. A <code>GameUIController.handleKey</code> a billentyűzeteseményeket alakítja ezekké a hívásokká.</p>
+
+<h3 id="v42">4.2 A fő vezérlési ciklus</h3>
+
+<p>A <code>requestAnimationFrame</code> által vezérelt ciklus minden frame-ben meghívja a <code>GameController.update(dt)</code> metódust, majd a <code>GameUIController.render()</code> metódust. Az <code>update</code> a <code>playing</code> fázison kívül nem tesz semmit.</p>
+
+<pre>
+update(dt):
+    if phase != 'playing':
+        return
+    world.gameTime += dt
+    player.noise = max(0, player.noise - dt * 0.5)
+    stimuli = PerceptionSystem.sample(world)
+    CreatureAIController.decide(stimuli, dt)
+    DirectorAIController.plan()
+    if player.health <= 0:
+        phase = 'ending'
+        world.goal = 'A lény legyőzött.'
+</pre>
+
+<p>A szimulációs idő <code>dt</code>-alapú, nem fix lépéses. Ez tudatos egyszerűsítés a prototípusban; az objektumtervezés fix lépéses logikai ciklust ír elő, és a prototípus ezt csak részben követi. A kézi ellenőrzés során a játékciklus folyamatosan fut, és a <code>paused</code> állapotban megáll.</p>
+
+<h3 id="v43">4.3 Mozgás, interakció és készlet</h3>
+
+<p>A <code>movePlayer(dx, dy)</code> egy cellányi mozgást végez, ha a célcella nem fal. A mozgás után a <code>player.noise</code> értéke 0.4-re áll, ami a lény hallási észlelését befolyásolja. A kijárat elérésekor a fázis <code>ending</code>-re vált, és a cél szövege frissül.</p>
+
+<p>Az <code>interact()</code> a játékos aktuális celláján megkeresi az interakciós objektumot. Ha tárgy, akkor a készletbe kerül (kapacitásellenőrzéssel); ha terminál, akkor a naplóba bejegyzés kerül. Az <code>useItem(itemId)</code> a tárgy típusától függő hatást alkalmaz: az elsősegélycsomag növeli az életerőt, a jelzőfény csökkenti a lény gyanúszintjét. A tárgy használata után a mennyiség csökken, nulla darabszám esetén a tárgy eltűnik.</p>
+
+<h3 id="v44">4.4 A lény-MI és a rendező-MI információs határai</h3>
+
+<p>A <code>PerceptionSystem.sample(world)</code> a játékos és a lény közötti távolság alapján állít elő <code>Stimulus</code> objektumokat. Látás legfeljebb 4 cella távolságig, hallás legfeljebb 3 cella távolságig érvényes, ha a játékos <code>noise</code> értéke 0.3 felett van. A <code>CreatureAIController</code> kizárólag ezeket a stimulusokat kapja meg; a játékos teljes világállapotához nem fér hozzá.</p>
+
+<p>A <code>DirectorAIController.plan()</code> kizárólag a feszültségszinttel és a játékidővel dolgozik. A feszültségszint növekedése vagy csökkenése alapján naplóbejegyzést hoz létre, de a lény viselkedésállapotát nem módosítja, és a lénynek nem ad át semmilyen játékospozíciót. Ez a prototípusban is betartja az objektumtervezés D-03 alapelvét.</p>
+
+<h3 id="v45">4.5 Történeti döntések és befejezés</h3>
+
+<p>A prototípusban két befejezés van: a kijárat elérése (sikeres kijutás) és az életerő elfogyása (a lény legyőzött). A <code>GameUIController.renderEnding()</code> a <code>world.goal</code> szövegét jeleníti meg. A prototípus nem tartalmaz több befejezést és nem tartalmaz döntési pontokat; ezek a teljes rendszerben a <code>StoryService</code> és az <code>EndingResolver</code> feladatai lesznek.</p>
+
+<h2 id="mentes">5. Mentés, betöltés és adatkonzisztencia</h2>
+
+<h3 id="m51">5.1 A mentési pillanatkép szerkezete</h3>
+
+<p>A mentés a <code>WorldState.makeSnapshot()</code> metódussal készül, és a böngésző <code>localStorage</code>-ában JSON-karakterláncként tárolódik. A pillanatkép logikai szerkezete megfelel az objektumtervezésben rögzített <code>SaveSnapshot</code> DTO-nak.</p>
+
+<pre>
+{
+  version: 1,
+  timestamp: szám,
+  gameTime: szám,
+  seed: szám,
+  player: { x, y, health },
+  inventory: [[itemId, mennyiség], ...],
+  creature: { x, y, mode, suspicion },
+  director: { tension, cooldownUntil },
+  interactables: [{ id, consumed }, ...],
+  goal: szöveg
+}
+</pre>
+
+<p>A pillanatkép nem tartalmaz futásidejű objektumreferenciát, csak azonosítókat és értékeket. A <code>version</code> mező a kompatibilitás ellenőrzéséhez szükséges; a <code>seed</code> a determinisztikus visszaállítás alapja; a <code>timestamp</code> a mentés azonosításához szolgál.</p>
+
+<h3 id="m52">5.2 Mentés és betöltés folyamata</h3>
+
+<pre>
+save(slotId):
+    if not world: return err('NO_WORLD')
+    snapshot = world.makeSnapshot()
+    localStorage.setItem('echo_save_' + slotId, JSON.stringify(snapshot))
+    return ok()
+
+load(slotId):
+    raw = localStorage.getItem('echo_save_' + slotId)
+    if not raw: return err('NO_SAVE')
+    try:
+        snapshot = JSON.parse(raw)
+        world = WorldState.fromSnapshot(snapshot)
+        phase = 'playing'
+        return ok()
+    catch:
+        return err('BAD_SAVE')
+</pre>
+
+<p>A mentés a szünetmenüből érhető el az <code>S</code> billentyűvel, a betöltés az <code>L</code> billentyűvel. A mentés a jelenlegi világállapot teljes pillanatképét rögzíti; a betöltés a <code>WorldState.fromSnapshot</code> segítségével állítja vissza a világot, és a fázist <code>playing</code>-re állítja.</p>
+
+<h3 id="m53">5.3 Biztonsági szabályok</h3>
+
+<p>A prototípus a következő biztonsági szabályokat követi:</p>
+
+<ol>
+<li>A mentés csak akkor jön létre, ha van aktív világállapot; enélkül <code>NO_WORLD</code> hibakód.</li>
+<li>A betöltés csak akkor indul el, ha a megadott mentési hely létezik; enélkül <code>NO_SAVE</code> hibakód.</li>
+<li>A JSON feldolgozása hibatűrő: érvénytelen JSON esetén <code>BAD_SAVE</code> hibakód, és az aktív világ változatlan marad.</li>
+<li>A betöltött világ a <code>WorldState.fromSnapshot</code> metóduson keresztül jön létre, és a fázis csak sikeres betöltés után vált <code>playing</code>-re.</li>
+<li>Az aktív világ csak akkor cserélődik le, ha a betöltés teljes egészében sikeres.</li>
+</ol>
+
+<p>A prototípus nem tartalmaz ellenőrzőösszeget és nem tartalmaz séma-migrációt. Ezek a teljes rendszerben a <code>SnapshotCodec</code> és a <code>SchemaMigrator</code> feladatai lesznek, és a rendszertervben rögzített SQLite-alapú megoldás részei.</p>
+
+<h3 id="m54">5.4 Eltérés a tervezett SQLite-megoldástól</h3>
+
+<table>
+<tr><th>Szempont</th><th>Rendszerterv (SQLite)</th><th>Prototípus (localStorage)</th></tr>
+<tr><td>Tároló</td><td>SQLite adatbázis, öt tábla</td><td>localStorage, egyetlen JSON-kulcs</td></tr>
+<tr><td>Tranzakció</td><td>Kötelező, ROLLBACK hiba esetén</td><td>Nincs; a localStorage írás atomikus</td></tr>
+<tr><td>Ellenőrzőösszeg</td><td>SHA-256 a payloadon</td><td>Nincs</td></tr>
+<tr><td>Séma-verzió</td><td>schema_version mező</td><td>version mező a JSON-ban</td></tr>
+<tr><td>Több mentési hely</td><td>Több slot, mindegyikhez több pillanatkép</td><td>Egyetlen slot, egy pillanatkép</td></tr>
+<tr><td>Hordozhatóság</td><td>Adatbázisfájl másolható</td><td>Böngészőhöz kötött</td></tr>
+</table>
+
+<p>A prototípus a localStorage-ot használja, mert az egyetlen HTML-fájlhoz illeszkedik, és külső függőség nélkül működik. A pillanatkép logikai szerkezete azonban megfelel a <code>SaveSnapshot</code> DTO-nak, így a későbbi SQLite-alapú implementáció ugyanerre a szerkezetre épülhet.</p>
+
+<h2 id="teszt">6. Tesztelési kapcsolódás</h2>
+
+<h3 id="t61">6.1 Kézi ellenőrzési lista</h3>
+
+<p>A prototípus nem tartalmaz automatikus teszteket. A működés kézi ellenőrzéssel vizsgálható; az alábbi lista a fő ellenőrzési pontokat tartalmazza. A lista egyben a képernyőképek elkészítésének ellenőrző listája is.</p>
+
+<table>
+<tr><th>#</th><th>Ellenőrzés</th><th>Elvárt eredmény</th></tr>
+<tr><td>1</td><td>A főmenü megjelenik az oldal betöltése után.</td><td>A VISSZHANG cím, a négy menüpont és az irányítási súgó látható.</td></tr>
+<tr><td>2</td><td>Az <code>1</code> billentyű új játékot indít.</td><td>A játékmenet képernyő jelenik meg; a játékos a P betű helyén áll.</td></tr>
+<tr><td>3</td><td>Mozgás a W/A/S/D billentyűkkel.</td><td>A játékos egy cellát lép a megadott irányba, ha a célcella nem fal.</td></tr>
+<tr><td>4</td><td>Interakció az <code>E</code> billentyűvel tárgy celláján.</td><td>A tárgy a készletbe kerül; a naplósávban megjelenik a felvétel üzenete.</td></tr>
+<tr><td>5</td><td>Interakció az <code>E</code> billentyűvel terminál celláján.</td><td>A naplósávban megjelenik a terminál aktiválásának üzenete.</td></tr>
+<tr><td>6</td><td>A <code>Tab</code> billentyű megnyitja a készletet.</td><td>A készletnézet a felvett tárgyakat mutatja, a tárgyak leírásával.</td></tr>
+<tr><td>7</td><td>Tárgy használata a készletnézetben az <code>1</code> billentyűvel.</td><td>Az elsősegélycsomag növeli az életerőt; a jelzőfény csökkenti a lény gyanúszintjét.</td></tr>
+<tr><td>8</td><td>Az <code>Esc</code> billentyű szünetet indít.</td><td>A szünetmenü megjelenik; a játékidő nem nő tovább.</td></tr>
+<tr><td>9</td><td>Az <code>S</code> billentyű mentést készít a szünetben.</td><td>A mentés a localStorage-ba kerül; hibaüzenet nem jelenik meg.</td></tr>
+<tr><td>10</td><td>Az <code>L</code> billentyű betölti a mentést.</td><td>A világállapot visszaáll; a fázis <code>playing</code>.</td></tr>
+<tr><td>11</td><td>A lény mozgásának megfigyelése a játékmenet során.</td><td>A lény járőrözik; a játékos közeledtére gyanakvás, majd üldözés állapotba kerül.</td></tr>
+<tr><td>12</td><td>A rendező-MI naplóbejegyzéseinek megfigyelése.</td><td>A feszültségszint változásakor a naplósávban megjelenik a megfelelő üzenet.</td></tr>
+<tr><td>13</td><td>A kijárat elérése.</td><td>A játékmenet <code>ending</code> fázisba vált; a "JÁTÉK VÉGE" képernyő jelenik meg.</td></tr>
+<tr><td>14</td><td>Az életerő elfogyása (a lény többszöri elkapása).</td><td>A játékmenet <code>ending</code> fázisba vált; a "JÁTÉK VÉGE" képernyő a vereség szövegével jelenik meg.</td></tr>
+<tr><td>15</td><td>Az <code>R</code> billentyű a befejezés képernyőn.</td><td>A főmenü jelenik meg; a világállapot törlődik.</td></tr>
+</table>
+
+<h3 id="t62">6.2 Részleges SRS-visszakövethetőség</h3>
+
+<table>
+<tr><th>SRS-azonosító</th><th>Prototípus-megfelelő</th><th>Lefedettség</th></tr>
+<tr><td>FR-02, FR-03</td><td>GameController.startNew, pause, resume</td><td>Fázisátmenetek működnek; szünetben nincs frissítés.</td></tr>
+<tr><td>FR-04, FR-08</td><td>GameController.movePlayer, Area.isWall</td><td>Mozgás és fal-ellenőrzés működik.</td></tr>
+<tr><td>FR-11–FR-13</td><td>Inventory, GameController.interact, useItem</td><td>Készlet és tárgyhasználat működik.</td></tr>
+<tr><td>FR-16–FR-18</td><td>PerceptionSystem, CreatureAIController</td><td>Egyszerű érzékelés és viselkedésállapot.</td></tr>
+<tr><td>FR-22–FR-25</td><td>DirectorAIController</td><td>Feszültségszint és naplóbejegyzés; a lénynek nincs koordinátaátadás.</td></tr>
+<tr><td>FR-28–FR-31</td><td>WorldState.goal, WorldState.log</td><td>Két befejezés; nincs döntési pont.</td></tr>
+<tr><td>FR-32–FR-34</td><td>WorldState.makeSnapshot, fromSnapshot</td><td>Mentés és betöltés localStorage-bal; nincs tranzakció és checksum.</td></tr>
+<tr><td>Többi FR és UC</td><td>Nincs implementáció</td><td>Nem része a skeleton hatókörének.</td></tr>
+</table>
+
+<h3 id="t63">6.3 Kapcsolat a nagyvonalú tesztelési tervvel</h3>
+
+<p>A H5 nagyvonalú tesztelési terv a teljes FR-01–FR-39 és UC-01–UC-16 készletet tervezi ellenőrizni. A jelen prototípus ehhez képest egy kisméretű metszetet valósít meg, és a 6.1 pont kézi ellenőrzési listája a terv egy részhalmazát fedi le. A prototípus nem helyettesíti a teljes tesztelési tervet, hanem annak egy korai, futtatható alapját adja.</p>
+
+<h2 id="futtatas">7. Futtatás és képernyőképek</h2>
+
+<h3 id="f71">7.1 Futtatási lépések</h3>
+
+<ol>
+<li>Mentse el a prototípust <code>skeleton.html</code> néven.</li>
+<li>Nyissa meg a fájlt böngészőben (Chrome, Firefox, Edge).</li>
+<li>A főmenü jelenik meg; az <code>1</code> billentyű új játékot indít, a <code>2</code> a legutóbbi mentést tölti be, ha van.</li>
+</ol>
+
+<p>Nincs szükség szerverre, telepítésre, internetkapcsolatra vagy külső könyvtárra.</p>
+
+<h3 id="f72">7.2 Irányítás</h3>
+
+<table>
+<tr><th>Művelet</th><th>Gomb</th><th>Hatás</th></tr>
+<tr><td>Mozgás</td><td>W/A/S/D vagy nyílbillentyűk</td><td>A karakter egy cellát lép a megadott irányba, ha nem fal.</td></tr>
+<tr><td>Interakció</td><td>E</td><td>Tárgyfelvétel vagy terminálaktiválás a karakter celláján.</td></tr>
+<tr><td>Készlet</td><td>Tab</td><td>Készletnézet megnyitása vagy bezárása.</td></tr>
+<tr><td>Tárgy használata</td><td>1-9 (készletnézetben)</td><td>A kiválasztott tárgy használata.</td></tr>
+<tr><td>Szünet</td><td>Esc</td><td>Szünetmenü megnyitása vagy bezárása.</td></tr>
+<tr><td>Mentés</td><td>S (szünetben)</td><td>Pillanatkép mentése.</td></tr>
+<tr><td>Betöltés</td><td>L (szünetben)</td><td>Legutóbbi mentés betöltése.</td></tr>
+<tr><td>Újrakezdés</td><td>R (befejezés képernyőn)</td><td>Visszatérés a főmenübe.</td></tr>
+</table>
+
+<h3 id="f73">7.3 Képernyőképek</h3>
+
+<p>A dokumentumhoz két képernyőkép tartozik, amelyek a prototípus futtatása közben készültek. A képek a HTML-fájllal azonos könyvtárban lévő <code>screenshots/</code> mappában találhatók.</p>
+
+<figure>
+<img src="screenshots/main-menu.png" alt="A prototípus főmenüje" style="max-width:100%; border:1px solid #777;">
+<figcaption>1. kép – A prototípus főmenüje: a játék címe, a négy menüpont és az irányítási súgó.</figcaption>
+</figure>
+
+<p>A főmenü a prototípus indítása után jelenik meg. A képernyőn a játék címe, a négy menüpont (Új játék, Betöltés, Beállítások, és a súgósor) és az irányítási súgó látható. Az <strong>Új játék</strong> menüpont indítja a játékmenetet, a <strong>Betöltés</strong> a legutóbbi mentést tölti be, ha van. A képernyőkép a teljes 640x480-as játékteret mutatja.</p>
+
+<figure>
+<img src="screenshots/gameplay.png" alt="A prototípus játékmenete" style="max-width:100%; border:1px solid #777;">
+<figcaption>2. kép – A prototípus játékmenete: pálya, játékos, lény, tárgyak és HUD.</figcaption>
+</figure>
+
+<p>Új játék indítása után a játékmenet képernyő jelenik meg. A képernyőn a 16x12-es pálya, a kék játékoskarakter, a lila lény, a sárga tárgyak, a zöld kijárat, valamint a felső HUD (cél, életerő, feszültség, lény állapota) és az alsó naplósáv látható. A HUD a játékos aktuális állapotát mutatja; a naplósáv az utolsó három eseményt jeleníti meg.</p>
+
+<h2 id="korlatok">8. Korlátok és további teendők</h2>
+
+<h3 id="k81">8.1 Tudatos egyszerűsítések</h3>
+
+<table>
+<tr><th>Terület</th><th>Egyszerűsítés</th><th>Indok</th></tr>
+<tr><td>Pálya</td><td>Egyetlen statikus rács, nincs StationGraph</td><td>A vezérlési lánc bemutatása; a teljes topológia a későbbi implementáció része.</td></tr>
+<tr><td>Interakciós objektumok</td><td>Csak tárgyak és egy terminál; ajtók, rejtekhelyek, kapcsolók nincsenek</td><td>A készlet- és interakciós mechanizmus demonstrációja.</td></tr>
+<tr><td>Lény-MI</td><td>Távolságalapú észlelés, nincs látótér és navigációs hálózat</td><td>Az MI határok és a viselkedésállapotok demonstrációja.</td></tr>
+<tr><td>Rendező-MI</td><td>Csak feszültségszint és naplóbejegyzés; nincs esemény-végrehajtó</td><td>A koordinátaátadás tilalmának demonstrációja.</td></tr>
+<tr><td>Időkezelés</td><td>Változó dt, nem fix lépés</td><td>Az <code>requestAnimationFrame</code> adottsága; a fix lépés a későbbi implementáció része.</td></tr>
+<tr><td>Perzisztencia</td><td>localStorage JSON, nem SQLite</td><td>Egyetlen HTML-fájl; a pillanatkép logikai szerkezete megfelel.</td></tr>
+<tr><td>Tesztelés</td><td>Kézi ellenőrzés, nincs automatikus teszt</td><td>A prototípus célja a bemutatás, nem a termelési minőség.</td></tr>
+<tr><td>Felület</td><td>Canvas-alapú, nem HTML-nézetek</td><td>A játéktér egyetlen felületen jelenik meg; a teljes UI a későbbi implementáció része.</td></tr>
+</table>
+
+<h3 id="k82">8.2 Következő implementációs lépések</h3>
+
+<ol>
+<li>SQLite-alapú <code>SaveRepository</code> és <code>SnapshotCodec</code> a localStorage helyett, tranzakcióval és ellenőrzőösszeggel.</li>
+<li>Statikus pályadefiníció betöltése erőforrásfájlból, <code>StationGraph</code> topológiával.</li>
+<li>Teljes tárgy- és feladatkatalógus, <code>IItemEffect</code> stratégiákkal.</li>
+<li>Érzékelési rendszer látótér-számítással és zajterjedéssel.</li>
+<li>Rendező-MI esemény-végrehajtó <code>WorldEventExecutor</code>-ral.</li>
+<li>HTML-alapú képernyőnézetek és hozzáférhetőségi opciók.</li>
+<li>Automatikus tesztek és folyamatos integráció.</li>
+<li>Végleges játékmotor és platform kiválasztása.</li>
+</ol>
+
+<h2 id="forrasok">9. Kapcsolódó dokumentumok</h2>
+
+<ul>
+<li>Software követelmény specifikáció: FR-01–FR-39, UC-01–UC-16</li>
+<li>Vízió dokumentum</li>
+<li>Projekt terv</li>
+<li>Szótár</li>
+<li>Felhasználói dokumentáció</li>
+<li>OO analízis modell</li>
+<li>OO rendszertervezés</li>
+<li>OO objektumtervezési dokumentum</li>
+<li>Nagyvonalú tesztelési terv</li>
+</ul>
+
+<p>Vissza a lap tetejére: <a href="#top">ugrás a címlapra</a>.</p>
+
+</body>
+</html>
